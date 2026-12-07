@@ -470,9 +470,9 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 html.k12{--ink:#010101;--w:#CFCBCA}
 html.k12 .ov-title{color:#CFCBCA}
 html.k12{--slate:#353535;--purple:#676767;--air:#F05A22;--water:#F05A22;--fire:#F05A22;--earth:#676767}
-html.k12,html.k12 body{background:#BBBBBB;color:#010101}
+html.k12,html.k12 body{background:#8B8B8B;color:#010101}
 html.k12 button,html.k12 label.btn{color:#CFCBCA}
-html.k12 .panel{background:#BBBBBB;box-shadow:inset 0 0 0 1px rgba(1,1,1,.16),inset 0 -2px 0 rgba(1,1,1,.10)}
+html.k12 .panel{background:#8B8B8B;box-shadow:inset 0 0 0 1px rgba(1,1,1,.16),inset 0 -2px 0 rgba(1,1,1,.10)}
 html.k12 .forge{color:#F05A22}
 html.k12 .bank{background:#353535}
 html.k12 .bank i{background:#676767}
@@ -485,7 +485,7 @@ html.k12 .pad[style*="url("]{color:#CFCBCA}
 html.k12 .pad::after{background:linear-gradient(180deg,rgba(1,1,1,0),rgba(1,1,1,.12))}
 html.k12 .pad.sel{box-shadow:inset 0 0 0 2px #F05A22,0 2px 0 rgba(1,1,1,.35)}
 html.k12 input[type=range]{accent-color:#F05A22}
-html.k12 #vidBlock{background:#BBBBBB;box-shadow:0 10px 14px -10px rgba(0,0,0,.25)}
+html.k12 #vidBlock{background:#8B8B8B;box-shadow:0 10px 14px -10px rgba(0,0,0,.25)}
 html.k12 .bpm{color:#CFCBCA}
 html.k12 .steps button{background:#353535}
 html.k12 .nudW>button,html.k12 .modeW>button{background:#353535}
@@ -493,7 +493,7 @@ html.k12 .nudW #snV{background:#676767}
 html.k12 #est{color:#010101}
 html.k12 .eqk{color:#CFCBCA}
 html.k12 #pTight{color:#010101}
-html.k12 .modal .mbox{background:#BBBBBB;color:#010101;box-shadow:0 0 0 1px rgba(1,1,1,.25)}
+html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba(1,1,1,.25)}
 /* the 16 to 12 change: a big count and the new color dripping down the screen */
 #morph{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 #morph .drip{position:absolute;top:0;height:0;border-radius:0 0 50% 50%/0 0 40px 40px;transition:height .9s cubic-bezier(.5,0,.2,1)}
@@ -722,7 +722,7 @@ html.k12 .modal .mbox{background:#BBBBBB;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.10</div>
+    <div class="ver">VBM-12 · VERSION 0.1.11</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -746,7 +746,7 @@ html.k12 .modal .mbox{background:#BBBBBB;color:#010101;box-shadow:0 0 0 1px rgba
 const $=id=>document.getElementById(id);
 const AC=window.AudioContext||window.webkitAudioContext;
 const PAL16={ink:'#313043',slate:'#424C60',purple:'#57556F',earth:'#7C5D48',air:'#ADCFDE',fire:'#DC7B78',water:'#7EB3D2',white:'#FFFFFF'};
-/* VBM-12 after the melt, TE palette: Signal Orange #F05A22, Light Gray #BBBBBB, Warm Off-White #CFCBCA, Medium Gray #676767, Charcoal #353535, Carbon Black #010101 */
+/* VBM-12 after the melt, TE palette: Signal Orange #F05A22, Main Gray #8B8B8B (background and panels), Light Gray #BBBBBB, Warm Off-White #CFCBCA, Medium Gray #676767, Charcoal #353535, Carbon Black #010101 */
 const PAL12={ink:'#010101',slate:'#353535',purple:'#676768',earth:'#676767',air:'#F05A22',fire:'#F05A21',water:'#F05A20',white:'#CFCBC9'};
 /* track colors after the melt: A gray, B orange, C off-white, D light gray */
 const TCOL12=['#676767','#F05A22','#CFCBCA','#BBBBBB','#CFCBCA'];let TCOL16=null;
@@ -2783,14 +2783,14 @@ function setPal(m){const to=m?PAL12:PAL16,map={};for(const k in COL)map[COL[k].t
   Object.assign(COL,to);document.querySelectorAll('[data-trk]').forEach(e=>{e.style.borderBottomColor=TCOL[+e.dataset.trk];});
   /* demo kit art is drawn in the colors of the moment, so draw it again */
   if(typeof pads!=='undefined')pads.forEach(p=>{if(p&&p.demo!=null&&p.frames){const n=p.frames.length;p.frames=p.frames.map((f,k)=>demoFrame(p.cat,p.name,p.demo,k/(n-1)));p.thumb=p.frames[0].toDataURL('image/jpeg',0.7);}});
-  const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=m?'#BBBBBB':PAL16.ink;}
+  const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=m?'#8B8B8B':PAL16.ink;}
 function applyMode(){const m=!!UI.m12;setPal(m);document.documentElement.classList.toggle('k12',m);document.querySelector('header .forge .tnum').textContent=m?'12':'16';
   document.title='VBM-12';document.querySelectorAll('#tpGrid .evenN span').forEach(x=>x.textContent='EVEN '+PPB());
   if(bank*16+PPB()<=selPad&&selPad%16>=PPB())selPad=bank*16;renderAll();}
 let morphing=false;
 /* bomb timer: the title digits tick 16 to 12 (or 12 to 16), speeding up, silent.
-   Then two drips: black drips down to blank the screen, then the new mode's color drips over the black */
-function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#BBBBBB':PAL16.ink,BLANK='#010101';
+   Then black drips down to blank the screen, the mode switches underneath, and the black drips away to reveal it */
+function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,BLANK='#010101';
   const t=document.querySelector('header .forge'),d=t.querySelector('.tnum');t.classList.add('armed');
   const seq=to12?[16,15,14,13,12]:[12,13,14,15,16],gaps=[0,520,420,320,230];let at=0;
   seq.forEach((v,k)=>{at+=gaps[k];const last=k===seq.length-1;
@@ -2798,16 +2798,17 @@ function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#
       if(!last)setTimeout(()=>d.classList.add('off'),Math.min(140,gaps[k+1]*0.45));},at);});
   /* at zero: the digits flash, then the drips */
   const end=at+60;[0,90,180,270,360].forEach((ms,k)=>setTimeout(()=>d.classList.toggle('off',k%2===0),end+ms));
-  const o=document.createElement('div');o.id='morph';
-  const drip=c=>{const cols=11,layer=[];for(let i=0;i<cols;i++){const e=document.createElement('div');e.className='drip';e.style.left=(i*100/cols-1)+'%';e.style.width=(100/cols+2)+'%';e.style.background=c;
-      e.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';e.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';o.appendChild(e);layer.push(e);}
-    requestAnimationFrame(()=>requestAnimationFrame(()=>layer.forEach(e=>e.style.height='122%')));};
+  const o=document.createElement('div');o.id='morph';const cols=11,cs=[];
+  for(let i=0;i<cols;i++){const e=document.createElement('div');e.className='drip';e.style.left=(i*100/cols-1)+'%';e.style.width=(100/cols+2)+'%';e.style.background=BLANK;
+    e.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';e.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';o.appendChild(e);cs.push(e);}
   const d1=end+450,d2=d1+1250;
-  setTimeout(()=>{d.classList.remove('off');document.body.appendChild(o);drip(BLANK);},d1);
-  /* screen is blank: switch modes underneath, then drip the new color */
-  setTimeout(()=>{t.classList.remove('armed');UI.m12=to12;saveUI();applyMode();drip(col);},d2);
-  setTimeout(()=>{o.style.transition='opacity .45s';o.style.opacity='0';},d2+1350);
-  setTimeout(()=>{o.remove();morphing=false;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},d2+1850);}
+  setTimeout(()=>{d.classList.remove('off');document.body.appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>cs.forEach(e=>e.style.height='122%')));},d1);
+  /* screen is black: switch modes underneath, then each black column drips off the bottom, top edge first */
+  setTimeout(()=>{t.classList.remove('armed');UI.m12=to12;saveUI();applyMode();
+    cs.forEach(e=>{e.style.transition='none';e.style.top='auto';e.style.bottom='-22%';e.style.height='122%';e.style.borderRadius='50% 50% 0 0/40px 40px 0 0';
+      e.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';e.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>cs.forEach(e=>{e.style.transitionProperty='height';e.style.transitionTimingFunction='cubic-bezier(.5,0,.2,1)';e.style.height='0';})));},d2);
+  setTimeout(()=>{o.remove();morphing=false;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},d2+1700);}
 {const t=document.querySelector('header .forge');let tm=null;t.style.cursor='pointer';
   t.addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(tm);tm=setTimeout(morph,700);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm)));}
