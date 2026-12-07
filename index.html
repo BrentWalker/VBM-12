@@ -128,6 +128,7 @@ button.hold.flash{background:var(--fire)!important;color:var(--ink)}
 .pad{position:relative;aspect-ratio:1.25;border-radius:12px;background:var(--slate) center/cover no-repeat;padding:0;overflow:hidden;transition:transform .05s}
 .pad::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,48,67,.15),rgba(49,48,67,.55))}
 .pad .n{position:absolute;left:6px;top:4px;font-size:11px;font-weight:700;z-index:1}
+html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .pad .i{position:absolute;right:4px;top:4px;width:19px;height:19px;border-radius:5px;z-index:1;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .pad .i svg{width:14px;height:14px}
 .tpGrid button i svg{width:18px;height:18px}
@@ -722,7 +723,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.13</div>
+    <div class="ver">VBM-12 · VERSION 0.1.14</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -895,7 +896,11 @@ if(UI.stageH===undefined)UI.stageH=0.235;
 function saveUI(){try{localStorage.setItem(KEY+'-ui',JSON.stringify(UI));}catch(e){}}
 let pads=Array(NP).fill(null);const hasPads=()=>pads.some(Boolean);
 let bank=0;
-const padLabel=g=>(Math.floor(g/16)+1)+':'+(g%16+1);
+/* VBM-12 names pads like the KO II keypad (7 8 9 / 4 5 6 / 1 2 3 / . 0 ENTER) and banks with letters */
+const KEY12=['7','8','9','4','5','6','1','2','3','.','0','ENTER'];
+const padTag=g=>UI.m12?(KEY12[g%16]||''):String(g%16+1);
+const bankLabel=b=>UI.m12?'ABCDEFGH'[b]:String(b+1);
+const padLabel=g=>UI.m12?bankLabel(Math.floor(g/16))+' '+padTag(g):(Math.floor(g/16)+1)+':'+(g%16+1);
 const PPB=()=>UI.m12?12:16;/* pads in use per bank */
 /* the k-th usable pad slot after slot i (skips 13 to 16 of each bank in VBM-12 mode) */
 function slotAfter(i,k){let j=i;while(k>0){j++;if(j%16>=PPB())j=Math.ceil(j/16)*16;if(j>=NP)return -1;k--;}return j;}
@@ -1381,7 +1386,7 @@ function finishSource(src,audio){
   const b=nextEmptyBank();
   if(b<0){estFlash('All 8 banks are full, so nothing was overwritten. Clear a bank first.',5000);return;}
   bank=b;renderBanks();
-  fillAll('auto').then(()=>{trim=null;trimLoad(selPad);toast('Bank '+(b+1)+' filled with 16 chops from '+src.name+'.'+keyMsg(src),3600);});
+  fillAll('auto').then(()=>{trim=null;trimLoad(selPad);toast('Bank '+bankLabel(b)+' filled with '+PPB()+' chops from '+src.name+'.'+keyMsg(src),3600);});
 }
 /* Real time fallback: play the clip through the audio graph and capture the PCM */
 function listenAudio(url,secs,onProg){
@@ -1438,7 +1443,7 @@ async function fillAll(mode){
   if(mode==='auto'&&(PROF[src.type]||PROF.DRUMS).sort)out.sort((p,q)=>CAT_ORDER.indexOf(p.cat)-CAT_ORDER.indexOf(q.cat)||p.t-q.t);
   const o=bank*16;for(let i=0;i<N;i++){pads[o+i]=out[i];typeDefaults(o+i,src);}
   vq=[[],[],[],[]];lastHit=[null,null,null,null];edBusy=false;selPad=o;save();padsChanged();
-  estFlash('Bank '+(bank+1)+' filled from '+src.name+'.',1800);
+  estFlash('Bank '+bankLabel(bank)+' filled from '+src.name+'.',1800);
   renderAll();
 }
 /* ---------- demo kit ---------- */
@@ -2462,7 +2467,7 @@ function openVel(gi){const row=S.patterns[editPat][selTrack],evs=cellEvs(row[gi]
   $('velTitle').textContent='VELOCITY · '+TL[selTrack]+' STEP '+(gi%16+1)+(tbars(editPat,selTrack)>1?' BAR '+(Math.floor(gi/16)+1):'');
   const box=$('velSl');box.innerHTML='';pushUndo();
   evs.forEach((ev,k)=>{const p=pads[ev.pad],c0=p?CATS[p.cat].c:COL.air,col=c0===COL.ink?COL.air:c0,w=document.createElement('div');w.className='vsl';
-    w.innerHTML='<output></output><div class="tr"><div class="fl"></div><div class="tp"></div><b class="pn">'+(Math.floor(ev.pad/16)===bank?String(ev.pad%16+1):padLabel(ev.pad))+'</b></div>';
+    w.innerHTML='<output></output><div class="tr"><div class="fl"></div><div class="tp"></div><b class="pn">'+(Math.floor(ev.pad/16)===bank?padTag(ev.pad):padLabel(ev.pad))+'</b></div>';
     const tr=w.querySelector('.tr'),fl=w.querySelector('.fl'),tp=w.querySelector('.tp'),out=w.querySelector('output'),pn=w.querySelector('.pn');fl.style.background=col;pn.style.color=lightCol(col)?COL.ink:'#fff';
     const show=()=>{const v=ev.v==null?100:ev.v;fl.style.height=v+'%';tp.style.bottom='calc('+v+'% - 2px)';out.textContent=v;};
     const setY=y=>{const r=tr.getBoundingClientRect();let v=Math.round((1-(y-r.top)/r.height)*100);v=Math.max(1,Math.min(100,v));if(v>=100)delete ev.v;else ev.v=v;show();renderSteps();};
@@ -2513,7 +2518,7 @@ function renderSteps(){renderBassLane();
   if(viewPage>=tbars(editPat,selTrack))viewPage=0;renderTracks();
   const row=S.patterns[editPat][selTrack],off=viewPage*16;
   stepEls.forEach((b,s)=>{const evs=cellEvs(row[off+s]),ev=evs[0];
-    const lab=e=>(Math.floor(e.pad/16)===bank?String(e.pad%16+1):padLabel(e.pad)),colOf=e=>{const p=pads[e.pad];return p?CATS[p.cat].c:COL.purple;};
+    const lab=e=>(Math.floor(e.pad/16)===bank?padTag(e.pad):padLabel(e.pad)),colOf=e=>{const p=pads[e.pad];return p?CATS[p.cat].c:COL.purple;};
     if(ev&&evs.length>1){/* stacked step: split into 2 (side by side), 3 (two on top, one below) or 4 (quarters), each sound in its own color */
       b.style.background=COL.ink;b.style.color='';b.style.border='';
       b.innerHTML='<span class="seg s'+evs.length+'">'+evs.map(e=>{const c=colOf(e);return '<i style="background:'+c+';color:'+(lightCol(c)?COL.ink:'#fff')+(c===COL.ink?';box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)':'')+'">'+lab(e)+'</i>';}).join('')+'</span>';}
@@ -2533,7 +2538,7 @@ function renderPads(){layoutStage();
     b.style.backgroundImage=p?'url('+p.thumb+')':'none';
     b.classList.toggle('erasing',eraseHeld.has(keys?selPad:bank*16+i));
     b.classList.toggle('duckPad',!!(duckMode&&duckStep===2&&!keys&&duckPads.includes(bank*16+i)));b.classList.toggle('duckPick',!!(duckMode&&duckStep===2&&!keys&&pads[bank*16+i]&&!duckPads.includes(bank*16+i)));
-    b.querySelector('.n').textContent=keys?'':(i+1);
+    b.querySelector('.n').textContent=keys?'':padTag(i);
     const ic=b.querySelector('.i'),ck=p&&!keys?CATS[p.cat]:null;ic.innerHTML=ck?ck.i:'';ic.style.background=ck?ck.c:'';ic.style.display=ck?'':'none';
     const r=Math.floor(i/4),c=i%4,semi=(3-r)*4+c;
     const kn=keys&&p?padNote(p):null;
@@ -2631,8 +2636,8 @@ function setClear(on){clearMode=on;$('secPads').classList.toggle('clearing',on);
   $('bHoldClr').textContent=clearLatch?'CLEAR ON':on?'CLEARING':'CLEAR';}
 function clearPad(g){if(!pads[g]){toast('Pad '+padLabel(g)+' is already empty.',1200);return;}
   pushUndo();pads[g]=null;for(const k in PAD_DEF)S[k][g]=PAD_DEF[k];save();padsChanged();renderAll();toast('Cleared pad '+padLabel(g)+'.',1200);}
-function clearBank(b){if(!pads.slice(b*16,b*16+16).some(Boolean)){toast('Bank '+(b+1)+' is already empty.',1200);return;}
-  pushUndo();for(let g=b*16;g<b*16+16;g++){pads[g]=null;for(const k in PAD_DEF)S[k][g]=PAD_DEF[k];}save();padsChanged();renderAll();toast('Cleared bank '+(b+1)+'. Undo brings it back.',1600);}
+function clearBank(b){if(!pads.slice(b*16,b*16+16).some(Boolean)){toast('Bank '+bankLabel(b)+' is already empty.',1200);return;}
+  pushUndo();for(let g=b*16;g<b*16+16;g++){pads[g]=null;for(const k in PAD_DEF)S[k][g]=PAD_DEF[k];}save();padsChanged();renderAll();toast('Cleared bank '+bankLabel(b)+'. Undo brings it back.',1600);}
 (()=>{const b=$('bHoldClr');
   b.addEventListener('pointerdown',e=>{e.preventDefault();const n=performance.now();
     if(clearLatch){clearLatch=false;setClear(false);return;}
@@ -2647,8 +2652,8 @@ function bankDown(e,d,strip,onPick){
   if(clearMode&&strip.id==='banks'){clearBank(d._b);return;}
   /* holding one bank and tapping another copies the held bank's pads there (asks first if the target has pads) */
   if(bDrag&&bDrag.strip.id==='banks'&&strip.id==='banks'&&!bDrag.moved&&d._b!==bDrag.from){const from=bDrag.from,to=d._b;bDrag.used=true;
-    if(!pads.slice(from*16,from*16+16).some(Boolean)){toast('Bank '+(from+1)+' is empty.',1200);return;}
-    if(pads.slice(to*16,to*16+16).some(Boolean))openPick('REPLACE BANK '+(to+1)+'?',[['REPLACE WITH BANK '+(from+1),()=>copyBank(from,to)]]);else copyBank(from,to);
+    if(!pads.slice(from*16,from*16+16).some(Boolean)){toast('Bank '+bankLabel(from)+' is empty.',1200);return;}
+    if(pads.slice(to*16,to*16+16).some(Boolean))openPick('REPLACE BANK '+bankLabel(to)+'?',[['REPLACE WITH BANK '+bankLabel(from),()=>copyBank(from,to)]]);else copyBank(from,to);
     return;}
   try{d.setPointerCapture(e.pointerId);}catch(_){}
   const st={d,strip,from:d._b,over:d._b,lifted:false,x0:e.clientX,y0:e.clientY,moved:false};bDrag=st;
@@ -2673,7 +2678,7 @@ function bankDown(e,d,strip,onPick){
 function copyBank(from,to){pushUndo();
   if(ctx)for(const list of voices)for(const o of list.slice())if(o.pad>=to*16&&o.pad<to*16+16)release(o,ctx.currentTime,0.01);
   for(let k=0;k<16;k++){const a=from*16+k,b=to*16+k;pads[b]=pads[a]?{...pads[a]}:null;for(const key in PAD_DEF)S[key][b]=S[key][a];}
-  save();renderAll();padsChanged();toast('Bank '+(from+1)+' copied to bank '+(to+1)+'.',1500);}
+  save();renderAll();padsChanged();toast('Bank '+bankLabel(from)+' copied to bank '+bankLabel(to)+'.',1500);}
 function moveBank(from,to){
   pushUndo();
   const order=[...Array(NB).keys()];order.splice(from,1);order.splice(to,0,from);
@@ -2685,7 +2690,7 @@ function moveBank(from,to){
   lastHit=lastHit.map(h=>h?{...h,pad:mapPad(h.pad)}:h);vq=[[],[],[],[]];
   selPad=mapPad(selPad);bank=newPos[bank];
   save();padsChanged();renderAll();
-  toast('Moved bank '+(from+1)+' to spot '+(to+1)+'. Patterns moved with it.',2200);
+  toast('Moved bank '+bankLabel(from)+' to spot '+bankLabel(to)+'. Patterns moved with it.',2200);
 }
 /* hold a pad, then drag it onto another pad (or a cell in the bank strip): an empty pad just gets a copy,
    a pad that is already filled asks SWAP or REPLACE */
@@ -2816,12 +2821,12 @@ function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,BLANK='#010
 {const t=document.querySelector('header .forge');let tm=null;t.style.cursor='pointer';
   t.addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(tm);tm=setTimeout(morph,700);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm)));}
-function renderBanks(){
+function renderBanks(){bankEls.forEach(d=>{const lb=d.querySelector(':scope>b');if(lb)lb.textContent=bankLabel(d._b);});
   bankEls.forEach(d=>{const b=d._b;d.classList.toggle('cur',b===bank);
     const cells=d._cells||bankCells.slice(b*16,b*16+16);
     cells.forEach((c,k)=>{const p=pads[b*16+k];c.style.background=p?CATS[p.cat].c:'';c.style.boxShadow=p&&CATS[p.cat].c===COL.ink?'inset 0 0 0 1px rgba(255,255,255,.5)':'';c.style.opacity=p?(b*16+k===selPad?1:.8):'';});});
   const n=pads.slice(bank*16,bank*16+PPB()).filter(Boolean).length;
-  $('bankName').textContent='BANK '+(bank+1)+' · '+n+'/'+PPB();
+  $('bankName').textContent='BANK '+bankLabel(bank)+' · '+n+'/'+PPB();
 }
 function renderFx(){FXL.forEach(([k])=>{fxEls[k].classList.toggle('fon',fx[k]&&!latched[k]);fxEls[k].classList.toggle('latch',latched[k]);});}
 function renderPats(){patEls.forEach((b,i)=>{b.classList.toggle('cur',i===editPat);b.classList.toggle('q',i===queued);b.classList.toggle('has',S.patterns[i].some(t=>t.slice(0,plen(i)).some(s=>s)));});}
@@ -3187,7 +3192,7 @@ const heldBank=()=>bDrag&&bDrag.strip.id==='banks'?(bDrag.used=true,bDrag.from):
 /* set one pad setting on the selected pad, or on all 16 pads of a held bank */
 function setPadParam(key,v,label,undoKey){
   const bk=heldBank();
-  if(bk>=0){pushUndo(undoKey?'b'+undoKey+bk:undefined);for(let k=0;k<16;k++)S[key][bk*16+k]=v;toast('Bank '+(bk+1)+': all 16 pads '+label+'.',900);}
+  if(bk>=0){pushUndo(undoKey?'b'+undoKey+bk:undefined);for(let k=0;k<16;k++)S[key][bk*16+k]=v;toast('Bank '+bankLabel(bk)+': all '+PPB()+' pads '+label+'.',900);}
   else{pushUndo(undoKey?undoKey+selPad:undefined);S[key][selPad]=v;}
   save();renderPadPanel();if(bk>=0)renderPads();
 }
@@ -3309,7 +3314,7 @@ document.querySelectorAll('#pChoke button').forEach(b=>{
     e.preventDefault();chokeSwallow=true;const bk=bDrag.from,g=+b.dataset.g;bDrag.used=true;
     pushUndo();for(let k=0;k<16;k++)S.padChoke[bk*16+k]=g;save();renderPadPanel();
     try{navigator.vibrate&&navigator.vibrate(20);}catch(_){}
-    toast('Bank '+(bk+1)+': all 16 pads '+(g?'in mute group '+g:'out of mute groups')+'.',1800);
+    toast('Bank '+bankLabel(bk)+': all '+PPB()+' pads '+(g?'in mute group '+g:'out of mute groups')+'.',1800);
   });
   b.onclick=()=>{if(chokeSwallow){chokeSwallow=false;return;}pushUndo();S.padChoke[selPad]=+b.dataset.g;save();renderPadPanel();};
 });
