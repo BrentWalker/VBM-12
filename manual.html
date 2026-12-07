@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VBM-12: Getting Started</title>
+<meta name="theme-color" content="#313043">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#313043;--panel:#3A3C51;--card:#424C60;--line:rgba(255,255,255,.1);--txt:#E9ECF2;--dim:#A7AEBF;
+  --coral:#DC7B78;--blue:#7EB3D2;--air:#ADCFDE;--earth:#7C5D48}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 40px)}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+header svg{width:44px;height:44px;flex:none}
+h1{margin:0;font-size:20px;letter-spacing:.2em;font-weight:700}
+h1 b{color:var(--coral)}
+.sub{color:var(--dim);font-size:13px;margin:0 0 18px}
+.hero{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,rgba(220,123,120,.22),rgba(126,179,210,.22));border:1px solid var(--line);margin-bottom:18px}
+.hero p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+nav a{font-size:12px;font-weight:600;color:var(--air);text-decoration:none;padding:6px 11px;border:1px solid rgba(173,207,222,.35);border-radius:999px}
+section{margin:0 0 22px}
+h2{font-size:11px;letter-spacing:.18em;color:var(--dim);margin:0 0 10px;font-weight:700;text-transform:uppercase}
+.step{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--bg);background:linear-gradient(135deg,var(--coral),var(--blue))}
+.step b{display:block;margin-bottom:2px}
+.step p{margin:0;color:var(--dim);font-size:14px}
+.step p strong{color:var(--txt)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.card b{display:block;margin-bottom:2px}
+.card p{margin:0;color:var(--dim);font-size:14px}
+.card p strong{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--txt);vertical-align:1px}
+.s{color:var(--coral);border-color:rgba(220,123,120,.45)}
+.l{color:var(--blue);border-color:rgba(126,179,210,.45)}
+.k{background:rgba(124,93,72,.55);border-color:var(--earth)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px;margin-bottom:8px}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--dim);width:34%}
+td:last-child{font-weight:600}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.note{font-size:13px;color:var(--dim);margin:8px 2px 0}
+a{color:var(--air)}
+.foot{text-align:center;color:var(--dim);font-size:12px;margin-top:28px}
+.back{display:block;text-align:center;margin:18px 0 0;padding:13px;border-radius:999px;font-weight:700;letter-spacing:.08em;color:var(--bg);text-decoration:none;background:linear-gradient(90deg,var(--coral),var(--blue))}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#313043"/>
+    <g transform="translate(4.2 4.2)"><rect x="0" y="0" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="4.2" y="0" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="8.4" y="0" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="12.6" y="0" width="3.3" height="3.3" rx=".7" fill="#7EB3D2"/>
+    <rect x="0" y="4.2" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="4.2" y="4.2" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="8.4" y="4.2" width="3.3" height="3.3" rx=".7" fill="#ADCFDE"/><rect x="12.6" y="4.2" width="3.3" height="3.3" rx=".7" fill="#57556F"/>
+    <rect x="0" y="8.4" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="4.2" y="8.4" width="3.3" height="3.3" rx=".7" fill="#DC7B78"/><rect x="8.4" y="8.4" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="12.6" y="8.4" width="3.3" height="3.3" rx=".7" fill="#57556F"/>
+    <rect x="0" y="12.6" width="3.3" height="3.3" rx=".7" fill="#7C5D48"/><rect x="4.2" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="8.4" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="12.6" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/></g></svg>
+  <h1>VBM<b>-12</b></h1>
+</header>
+<p class="sub">Getting started · Version 0.1.3 · BeatSmith</p>
+
+<div class="hero"><p>VBM-12 turns any video into a drum kit. Chop your clips onto pads, sequence a beat, and every hit plays its own piece of video. Export it as a music video that loops clean.</p></div>
+
+<nav>
+  <a href="#install">Install</a><a href="#beat">Make a beat</a><a href="#screen">The screen</a><a href="#types">Chopping</a><a href="#slicer">Loop and split</a><a href="#banks">Banks and pads</a><a href="#seq">Sequencer</a><a href="#fx">FX</a><a href="#video">Video</a><a href="#save">Save and export</a><a href="#tips">Tips</a><a href="#bass">Bass</a><a href="#master">Master FX</a>
+</nav>
+
+<section id="install">
+  <h2>Put it on your iPhone</h2>
+  <div class="step"><div class="n">1</div><div><b>Open the app in Safari</b><p><a href="https://brentwalker.github.io/VBM-12/">brentwalker.github.io/VBM-12</a></p></div></div>
+  <div class="step"><div class="n">2</div><div><b>Add to Home Screen</b><p>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</p></div></div>
+  <div class="step"><div class="n">3</div><div><b>Open it from the icon</b><p>It runs full screen, works without signal after the first open, and brings your last pads and patterns back.</p></div></div>
+
+  <h2 id="android" style="margin-top:22px">Put it on an Android phone (Pixel)</h2>
+  <div class="step"><div class="n">1</div><div><b>Open the app in Chrome</b><p><a href="https://brentwalker.github.io/VBM-12/">brentwalker.github.io/VBM-12</a></p></div></div>
+  <div class="step"><div class="n">2</div><div><b>Install it</b><p>Tap the <strong>three dots</strong> menu at the top right, then <strong>Add to Home screen</strong> (or <strong>Install app</strong>), then <strong>Install</strong>.</p></div></div>
+  <div class="step"><div class="n">3</div><div><b>Open it from the icon</b><p>It runs full screen, works without signal after the first open, and brings your last pads and patterns back.</p></div></div>
+</section>
+
+<section id="beat">
+  <h2>Make your first beat</h2>
+  <div class="step"><div class="n">1</div><div><b>Add a video</b><p>Tap the <strong>camera</strong> at the top. Film something or pick a clip from Photos or Files.</p></div></div>
+  <div class="step"><div class="n">2</div><div><b>Pick how to chop it</b><p>Choose <span class="btn">DRUMS</span>, <span class="btn">TRANSIENTS</span>, <span class="btn">EVEN 16</span> or <span class="btn">WHOLE</span>. VBM-12 listens to the clip, reads its key and fills the next empty bank with 16 chops (WHOLE puts the whole video on one pad).</p></div></div>
+  <div class="step"><div class="n">3</div><div><b>Pick a track and a pad</b><p>Tap track <span class="btn">A</span>, then tap a pad. You hear the hit and see its video.</p></div></div>
+  <div class="step"><div class="n">4</div><div><b>Place steps</b><p>Tap steps in the sequencer to drop that pad on the beat. Tap a step again to clear it.</p></div></div>
+  <div class="step"><div class="n">5</div><div><b>Play it</b><p>Tap <span class="btn">▶</span>. Turn on the <strong>metronome</strong> if you want a click. Set the tempo with <span class="btn">-</span> and <span class="btn">+</span>.</p></div></div>
+  <div class="step"><div class="n">6</div><div><b>Build it up</b><p>Put other sounds on tracks <span class="btn">B</span>, <span class="btn">C</span> and <span class="btn">D</span>. Pads from any bank can go on any track.</p></div></div>
+  <div class="step"><div class="n">7</div><div><b>Shape it</b><p>Hold an effect in the TRACK FX row, or hold a track slot under it to give a whole track reverb, drive or delay.</p></div></div>
+  <div class="step"><div class="n">8</div><div><b>Save and export</b><p>Tap the <strong>floppy disk</strong> to save your session. Tap <span class="btn s">EXPORT</span> to record your beat as a video.</p></div></div>
+</section>
+
+<section id="screen">
+  <h2>The screen, top to bottom</h2>
+  <div class="card"><b>iPad sideways</b><p>On an iPad (or any wide screen) held sideways, VBM-12 splits into two columns that scroll on their own. Left: the top bar, video, transport, VIDEO FX and FX. Right: sequencer, banks and the rest. Hold the left part of any panel title and drag to move it within a column or across to the other one. Hold the VIDEO title and drag left or right to swap the video to the other side; the top bar and transport go with it and stay on top. The WAVEFORM panel runs across the bottom. Turn it upright and it goes back to one column.</p></div>
+  <div class="card"><b>16 or 12</b><p>VBM-12 opens as VBM-16 with 16 pads a bank. Hold the title and it counts down from 16 to 12 like a timer, then the new colors drip down the screen: 12 pads a bank, hardware colors, and SAVE SAMPLES names the files A-01 to H-12. Hold the title again to go back to 16. It always opens as 16.</p></div>
+  <div class="card"><b>Top bar</b><p>Floppy disk opens the save window, with this guide at the top. Camera adds a video. <span class="btn">↶</span> undo and <span class="btn">↷</span> redo cover your last 60 changes. <span class="btn s">EXPORT</span> opens the export window.</p></div>
+  <div class="card"><b>Video</b><p>Shows your hits as they play. Pinch to zoom in, drag to look around, double tap to zoom back out. Drag the bar under it to resize, double tap the bar for small, medium, large and tall.</p></div>
+  <div class="card"><b>Transport</b><p><span class="btn">▶</span> play, red dot live record, tempo, metronome, <strong>keyboard</strong> turns on KEYS, <strong>eye</strong> picks the video view, and the red <strong>speaker with an X</strong> stops every sound at once (the beat, held pads, loops and echo or reverb tails).</p></div>
+  <div class="card"><b>VIDEO FX</b><p>FIT or FILL, MIX layout, WAVE, TAG, and the picture effects ZOOM, SHK, VHS and DUO.</p></div>
+  <div class="card"><b>TRACK FX panel</b><p>The top row punches effects into everything. The row under it holds 2 effects per track.</p></div>
+  <div class="card"><b>STEP SEQUENCER</b><p>Tracks A to D with mute, LNGTH, bar pages, CLEAR, the 16 steps and the nudge row. The bar pages always follow the beat while it plays. Hold CLEAR until its bar fills to clear the track on screen.</p></div>
+  <div class="card"><b>PAD BANKS</b><p>The 8 bank blocks, the 16 pads and the red clear button.</p></div>
+  <div class="card"><b>PAD EDIT, PATTERNS, GROOVE</b><p>Everything about the selected pad, the 16 patterns and the chain, BPM and swing. PAD EDIT has two parts that fold on their own: TRIM &amp; PLAY (waveform, pitch, level, reverse, mute group, play mode) and SHAPE (fades, decay, freeze, video slip, clear). Tap a part's name to fold or open it. The small arrow after SPLIT folds PAD EDIT down to just the waveform, the line buttons and LOCK, BARS and SPLIT, so PAD BANKS and the waveform fit on one screen. Tap it again for everything.</p></div>
+  <p class="note">Tap anywhere on a panel title to fold or open it. Panels with the six dot grip before the title can move. Hold the left part of the title (the grip and the first words) until it lifts, then drag it into a new order. This works open or folded. VIDEO and the transport always stay on top.</p>
+</section>
+
+<section id="types">
+  <h2>Chopping a video</h2>
+  <table>
+    <tr><td>DRUMS</td><td>Finds tight hits up to 1 s and sorts them kick, snare, hat</td></tr>
+    <tr><td>TRANSIENTS</td><td>Finds every hit or note across the whole clip and spreads 16 chops over it. Each chop runs to the next.</td></tr>
+    <tr><td>EVEN 16</td><td>Cuts the whole video into 16 equal parts</td></tr>
+    <tr><td>WHOLE</td><td>Puts the whole video on one pad: the selected pad if it is empty, otherwise the next empty pad. Trim it in PAD EDIT.</td></tr>
+  </table>
+  <p class="note">Chops fill the next empty bank and never overwrite one. The full video is kept with your session, so any pad can be trimmed longer later.</p>
+  <p class="note"><strong>Scale reader:</strong> every video gets its key read. Pads with a clear pitch also show their note.</p>
+</section>
+
+<section id="slicer">
+  <h2>Trim, loop and split a pad</h2>
+  <div class="step"><div class="n">1</div><div><b>The pad is a loop</b><p>Tap a pad. PAD EDIT shows its whole video: a small overview strip on top (drag it to jump), and the big wave below with the pad's loop bright and the rest dim. The red <b>S</b> line is the start, the blue <b>L</b> line is the end. The pills on the wave show the start time, the length and how many bars it is at your tempo, and the end time. Bar lines and numbers run from the start.</p></div></div>
+  <div class="step"><div class="n">2</div><div><b>Move the ends</b><p>Drag the S or L line from anywhere up its height. The lines can cross: whichever is on the left is the start, whichever is on the right is the end. If a line is off screen, pull in from that edge of the wave to grab it. Or use the nudge row: red arrows move the start, blue arrows move the end, <span class="btn">STEP</span> picks 1 frame, 10 ms, 1 ms or 0.1 ms, and holding an arrow repeats faster and faster. Every change saves to the pad.</p></div></div>
+  <div class="step"><div class="n">3</div><div><b>Divisions</b><p>The button under <span class="btn">1 FR</span> shows how many equal pieces a split makes: tap it to step through 2, 4, 6 and 8. Dashed lines from top to bottom of the loop show where the cuts will land. Around it: the magnifier buttons zoom in and out on the loop, and the bar buttons at each end jump the view to its start (red) or end (blue). The loop button at the end of the top row plays the selection over and over while it is on, so you can move the lines and hear the change on the next pass. Pressing play turns it off. Hold inside the loop and drag to slide it along.</p></div></div>
+  <div class="step"><div class="n">4</div><div><b>Split onto pads</b><p>Hold inside the loop and let go, then tap <span class="btn">SPLIT INTO 4</span> to confirm (tap outside to back out). The loop is cut into that many equal chops on this pad and the ones after it, into the next bank if needed. Full pads are replaced, Undo brings them back.</p></div></div>
+  <div class="step"><div class="n">5</div><div><b>Look around</b><p>Tap the wave to play the pad from where the lines are now, a white playhead follows it. Moving a line does not play on its own. Drag empty space to scroll, pinch to zoom, double tap to see the whole video and double tap again to go back.</p></div></div>
+  <div class="step"><div class="n">6</div><div><b>Copy the loop to a pad</b><p>Hold inside the loop, then drag up or down off the wave and drop it on any pad (or a tiny square in the bank strip). That pad gets the loop as it is, with this pad's settings. An empty pad just takes it, a filled pad asks first. The pad you are editing stays the same.</p></div></div>
+</section>
+
+<section id="banks">
+  <h2>Banks and pads</h2>
+  <div class="card"><b>8 banks of 16</b><p>128 chops in all. Tap a bank block to put it on the pads. Hold a block until it lifts, then drag it to reorder. Your patterns follow the sounds.</p></div>
+  <div class="card"><b>Copy a bank</b><p>Hold a bank block until it lifts, then tap another bank block with a second finger: all 16 pads and their settings are copied there. If that bank already has pads it asks first, and replaces all 16. Sequences do not change. The video is kept once and shared, so a copied bank adds very little to a saved session. Undo brings back what was there.</p></div>
+  <div class="card"><b>Move a pad</b><p>Hold a pad for half a second, then drag it onto another pad. Drop it on a tiny square in the bank strip to send it to another bank, or rest on a bank block to flip to it. On an empty pad it just copies. On a filled pad, pick <span class="btn l">SWAP</span> to trade places (the beat follows, so it sounds the same) or <span class="btn">REPLACE</span> to copy it over that pad (its steps play the new sound). To delete a pad, drag it down into the red bar at the bottom of the screen. Undo brings it back.</p></div>
+  <div class="card"><b>Clear</b><p>Hold the red button at the bottom of PAD BANKS and tap a bank block or a pad. Double tap the red button to keep clear mode on. Undo brings it back.</p></div>
+  <div class="card"><b>Every clear is a hold</b><p>CLEAR (step sequencer), CLEAR TRACK, CLEAR PATTERN, CLEAR PAD, and CLEAR PATTERNS, PADS or EVERYTHING in the INIT window: hold the button and a bar runs across it. Let go early and nothing happens. Hold until it fills and it clears. Undo brings it back. EVERYTHING is a fresh start: patterns, pads and videos go, every track effect and duck is cleared, MASTER FX goes back to its defaults, and the bass goes back to its defaults and back into hiding (hold GROOVE to bring it back). Every panel folds up except VIDEO, so you land on the import screen.</p></div>
+  <div class="card"><b>Tap tempo and count in</b><p>Tap the BPM number in the top bar (or <span class="btn">TAP TEMPO</span> in GROOVE) on the beat, a few times, and the tempo follows your taps. <span class="btn">COUNT IN</span> in GROOVE (on by default): with REC on, PLAY clicks one bar first, then the beat starts and recording begins.</p></div>
+  <div class="card"><b>Play modes</b><p>Hitting a pad again cuts its last hit, so sounds never pile up (pads in the same MUTE GRP cut each other too). <span class="btn">ONE SHOT</span> plays the whole chop. <span class="btn">GATE</span> stops when you let go, one step in the sequencer. <span class="btn">LOOP</span> is its own switch and works with either: ONE SHOT + LOOP starts looping on a tap and stops on the next tap (in the sequencer it loops until that pad plays again), GATE + LOOP loops while you hold it (one step in the sequencer). Long pads play the real video in step with the sound.</p></div>
+  <div class="card"><b>Mute groups</b><p>Pads ring over each other. Put pads in the same <span class="btn">MUTE GRP</span> 1 to 4 to make them cut each other off, like an open and closed hat. To set a whole bank at once, hold its block in the bank strip and tap a <span class="btn">MUTE GRP</span> button, or change any PAD EDIT setting (PITCH, LEVEL, REVERSE, ONE SHOT, GATE or LOOP, FADE IN, FADE OUT, DECAY, FREEZE): all 16 pads take that setting. VIDEO SLIP stays per pad.</p></div>
+  <div class="card"><b>Shape a pad</b><p>Pitch, level, reverse, fade in, fade out, decay, freeze frame and video slip. Trimming its start and end keeps its pitch, level and other settings.</p></div>
+</section>
+
+<section id="seq">
+  <h2>Sequencer and patterns</h2>
+  <div class="card"><b>Tracks</b><p>A to D. Pads play on the selected track. <span class="btn">M</span> mutes a track. Hold an M to SOLO that track (it shows S and every other track goes quiet); tap it again to put every mute back the way it was. A step shows bank:pad, like <span class="mono">2:4</span>, when the sound is from another bank.</p></div>
+  <div class="card"><b>Longer patterns</b><p>Each track has its own length. Tap <span class="btn">LNGTH</span> to make the selected track 1, 2, 4 or 8 bars, hold it to set all 4 tracks at once. The pattern runs as long as its longest track; shorter tracks loop inside it and every track restarts together, so chains and exports still loop clean. When tracks differ, the button reads LNGTH B 2 and each track letter shows its bars. New bars start as copies. The numbers pick which bar you edit, <span class="btn">FOLLOW</span> makes the view follow the playhead.</p></div>
+  <div class="card"><b>Live record</b><p>Arm the red dot and play pads while it runs. Hits snap to the nearest step.</p></div>
+  <div class="card"><b>Shorter bars (skip steps)</b><p>Hold a page box (1, 2 and so on) until it reads <span class="btn l">16 STEPS</span> and every step on that page lights up. Tap steps to turn them off, and the count drops (13 STEPS). Tap the box again to finish. Turned off steps go gray and the playhead jumps over them on every track, so the bar gets shorter for odd time and stutters. A box with skips shows its count, like 2 · 13. Skips save with each pattern, copy with COPY TO NEXT, and export loops on the shorter length. Undo brings them back.</p></div>
+  <div class="card"><b>Erase a pad</b><p>While the beat plays, hold the red dot and hold a pad. Every hit of that pad the playhead passes gets erased, on all 4 tracks, and the pad lights red. Let go to stop. Hold more than one pad to erase them together. In KEYS, any key erases the selected pad. Undo brings it back.</p></div>
+  <div class="card"><b>Nudge</b><p>Tap <span class="btn">NUDGE</span> so it lights up, then tap the steps you want to move; each one you tap gets a light blue dashed ring (tap it again to drop it). Push them early or late with <span class="btn">◀</span> and <span class="btn">▶</span>. <span class="btn">ALL</span> picks every step on the track; tap it again to drop them all. Tap NUDGE again when you are done.</p></div>
+  <div class="card"><b>Velocity</b><p>Turn on <span class="btn">V</span>, then tap a step. A window opens with a tall slider for each sound on that step; slide down to make it hit softer. A softer step shows a short bar along its bottom. Turn V off to go back to adding pads.</p></div>
+  <div class="card"><b>Eraser</b><p>Turn on the eraser next to V, then tap steps to clear them, whichever pad is selected. On a stacked step each tap takes off one sound, the last one added first. Undo brings it back.</p></div>
+  <div class="card"><b>Stacks</b><p>A step can hold up to 4 sounds. Pick another pad and tap the same step to add it. The step splits to show each one in its own color with its pad number: 2 sounds side by side, 3 with two on top and one below, 4 in quarters. Tap a step with one of its pads selected to take just that one out. <strong>Double tap</strong> a step to clear everything on it. Nudge moves the whole stack together.</p></div>
+  <div class="card"><b>KEYS and chords</b><p>The 16 pads become 16 notes of the selected pad, labeled with note names when it has a clear pitch. In KEYS, the chord row picks what one key plays: <span class="btn">OFF</span> single notes, <span class="btn">MAJ</span>, <span class="btn">MIN</span>, <span class="btn">7</span>, <span class="btn">m7</span>, <span class="btn">SUS</span>, or <span class="btn l">KEY</span>, which builds each chord from the key the scale reader found, so every chord fits the song. Tap a step to place the whole chord, and live record catches it too.</p></div>
+  <div class="card"><b>Patterns and chain</b><p>16 patterns. A new pattern starts when the current one ends. Turn on <span class="btn">CHAIN</span> and tap patterns in order to build a song. <span class="btn">COPY TO NEXT</span> duplicates one. Hold <span class="btn">CLEAR TRACK</span> or <span class="btn">CLEAR PATTERN</span> until the red bar fills to clear; let go early to cancel. Undo brings it back.</p></div>
+</section>
+
+<section id="fx">
+  <h2>TRACK FX</h2>
+  <table>
+    <tr><td>LOW · HIGH</td><td>Filters on everything</td></tr>
+    <tr><td>1/2</td><td>Slows the beat 25%, pitch stays</td></tr>
+    <tr><td>ECHO</td><td>Echo in time with the beat</td></tr>
+    <tr><td>ST8 · ST16</td><td>Stutter in 8th or 16th notes</td></tr>
+    <tr><td>REV</td><td>Hits play backwards</td></tr>
+    <tr><td>OCT↓</td><td>An octave down, slowed like tape</td></tr>
+  </table>
+  <p class="note">Hold to punch in, double tap to lock it on, tap again to release. Most of them change the picture too: LOW blurs, HIGH inverts, ECHO leaves trails, REV tints, OCT↓ slows the video.</p>
+  <h2 style="margin-top:16px">Track FX (2 per track)</h2>
+  <table>
+    <tr><td>DRV</td><td>Drive, light grit to heavy</td></tr>
+    <tr><td>LCUT · HCUT</td><td>Low cut and high cut</td></tr>
+    <tr><td>LBST · HBST</td><td>Low boost and high boost, up to +12 dB</td></tr>
+    <tr><td>VERB</td><td>Reverb</td></tr>
+    <tr><td>DLY</td><td>Delay in time with the beat</td></tr>
+    <tr><td>PAN</td><td>Auto pan, left to right in time with the beat. RATE sets how long one sweep takes (4 bars down to 1/16), AMOUNT sets how wide</td></tr>
+  </table>
+  <p class="note">Hold a track slot to pick up to 2 and set each one's amount. Tap the slot to turn them on and off. Every track also has a LEVEL slider at the bottom (-12 to +12 dB) that is always there and stays on even when the FX are off.</p>
+</section>
+
+<section id="bass">
+  <h2>Bass track (secret)</h2>
+  <div class="card"><b>Turn it on</b><p>Hold the right side of the GROOVE title for a second. The BASS panel shows up, and TRACK FX gets an E slot. Hold it again to hide the bass; its notes stay saved.</p></div>
+  <div class="card"><b>Key</b><p>Tap KEY. FROM A to FROM D reads the key from the pads that track plays, counting their pitch (pads pitched down 2 read 2 lower) (it works best on melodic sounds, drums alone give a rough guess). When the chops could be read two ways (F major and D minor are the same notes), it goes with the video's key, so it matches PAD EDIT. A key read this way follows the pads: pitch them later and the bass key moves with them, and your bass notes move the same amount so the line stays in key. Or pick a root note, then the scale; a key picked by hand stays put.</p></div>
+  <div class="card"><b>Sound and octave</b><p>SUB is a clean deep sine with soft harmonics. 808 has a click, a big pitch drop and grit, and glides when notes overlap. REZ is a saw through a squelchy resonant filter that snaps open on each note. FINGER is a plucked string, warm like a fingered electric bass. Changing the sound changes every recorded note too. OCT - and OCT + move the keyboard, C2 is the default.</p></div>
+  <div class="card"><b>SCALE</b><p>With SCALE on, keys outside the key turn gray and play nothing, so every key you can play is a different note in the key. Turn SCALE off to play all 12 notes. The red mark is the root.</p></div>
+  <div class="card"><b>Record</b><p>Turn on REC and play. Notes land on the nearest step and last as long as you hold the key.</p></div>
+  <div class="card"><b>Steps</b><p>The row under the keyboard is the bass for this pattern. Tap an empty step to put the last note there, tap a note to remove it, hold a note to change its note and length. Lighter steps are a note still holding. The bars button sets the bass length: 1, 2, 4 or 8 bars. Making it longer repeats what is there, and a bass longer than the pads makes the pattern that long while the pad tracks loop inside it. The page button (1/2 and so on) shows the other bars, and while playing the page always follows the playhead. MUTE silences the bass (the E in the STEP SEQUENCER track row has an M that does the same, right next to A to D), hold CLEAR to clear this pattern's bass.</p></div>
+  <div class="card"><b>Effects and ducking</b><p>Track E works like A to D: hold its slot in TRACK FX for drive, echo and the rest, and the ducker can duck it under your kick. It all runs through MASTER FX and into exports.</p></div>
+  <div class="card"><b>TUNE</b><p>Moves the bass up to half a semitone sharp or flat (50 cents), so it sits in tune with a sample that is a little off. Slide it while holding a key to hear it move. Double tap the number to reset to 0.</p></div>
+  <div class="card"><b>The string</b><p>A thin string fades in on the GROOVE title while the bass plays. Its shape is the real wave of the bass, slowed down so you can see it: SUB bends smooth, 808 flattens at the top, REZ squelches, FINGER rings like a string, and drive or ducking on track E change it too. Once the bass has notes it stays. With the bass on, the string shows on the video, or on the BASS title when VIDEO is folded. GROOVE only shows it while the bass is off, as the hint. Now and then it shows up by itself, plucks once and fades out.</p></div>
+  <div class="card"><b>On the video</b><p>The same string sits along the bottom of the video, just under the WAVE bars, and rings with the bass. It shows in exports too.</p></div>
+</section>
+
+<section id="master">
+  <h2>Master FX</h2>
+  <div class="card"><b>EQ</b><p>The same EQ as Loop Lock. LOW is a shelf at 150 Hz and HIGH a shelf at 8 kHz, each 18 dB up or down. MID is a bell at 2.5 kHz, 12 dB either way. Drag a knob up or down, double tap to reset it to 0, hold it to pick its frequency.</p></div>
+  <div class="card"><b>DRIVE</b><p>Saturation that rounds off peaks and adds warmth. It comes in gradually: barely there up to about 20%, clearly warm around 50 to 60%, heavy at 100%. Starts at 25%. Double tap resets it.</p></div>
+  <div class="card"><b>GLUE</b><p>A gentle 2:1 bus compressor that pulls the whole beat together. Higher squeezes more. Starts at 35%. Double tap resets it.</p></div>
+  <div class="card"><b>PITCH</b><p>Moves the beat down in pitch without changing the tempo, from 0 to 12 semitones in small steps (whole semitones are a little sticky). Drag down to lower it, double tap for 0. Hold the words beside the knob to pick which tracks get shifted; the others stay as they are and it shows NOT and their letters. It works on each track before its TRACK FX, so drive, echo and reverb play on the lowered sound. The performance FX are not shifted. At 0 it is fully off; while it is on, the sound comes out about 35 ms later and the picture waits to stay in sync. The keys shown in the app do not change.</p></div>
+  <div class="card"><p>Order: EQ, GLUE, DRIVE, then a safety limiter keeps peaks under 0 dB. PITCH is the exception: its knob lives here, but it works first on each track, before the track FX. It's on everything you hear and record.</p></div>
+</section>
+
+<section id="video">
+  <h2>Video views and VIDEO FX</h2>
+  <table>
+    <tr><td>MIX</td><td>Every sound playing gets its own piece of the screen</td></tr>
+    <tr><td>FOCUS</td><td>Big round eye: follows your selected track</td></tr>
+    <tr><td>1</td><td>Only the latest hit</td></tr>
+    <tr><td>4</td><td>One quarter per track; a track with nothing playing yet shows the VBM-16 pattern</td></tr>
+    <tr><td>RND</td><td>Rolling eye: on the beat it jumps between the views, MIX with a random layout, FOCUS on a random track that plays, the latest hit, or 4-up. It always changes at least every two bars</td></tr>
+  </table>
+  <div class="card"><b>Track meters</b><p>Each track slot in TRACK FX has a level light along its bottom in the track color. It moves with that track's sound after its FX, so you can see what is playing and how loud.</p></div>
+  <div class="card"><b>Track video</b><p>Each track has its own picture settings in VIDEO FX under TRACK VIDEO. Tap a track to switch its frame: <span class="btn">FILL</span> crops to fill (no black bars), <span class="btn">FIT</span> shows the whole frame, <span class="btn">BLUR</span> shows the whole frame over a blurred copy of itself. Hold a track for more: PLACE IN MIX (full screen, a half, a corner or a PIP box, so drums can fill the screen with vocals in a box), up to 2 FX (PUNCH, SHAKE, DRIFT, DUO, VHS), BLEND (SCREEN and MULTIPLY layer tracks over each other) and OPACITY. In FOCUS or 4-up view, drag the video to move a track's frame and pinch to zoom it; double tap resets. Past about 1.5x, the pads that track plays get sharper frames taken in the background, so a close crop stays clean (the first hit may still look soft). The FILL button above sets all 4 tracks at once.</p></div>
+  <div class="card"><b>Player shape</b><p>Tap the first button in VIDEO FX to pick the shape: 9:16 (TikTok, Reels), 4:5 (Instagram post), 1:1, 4:3, 16:9 (YouTube) or 1ST VID (matches your first video). It sets the export shape too. The player is always that shape, so there are no bars around it. Drag the handle under it and the whole picture grows or shrinks with it.</p></div>
+  <div class="card"><b>MIX layouts</b><p>STACK, GRID, PIP (new hits in corner windows), COLLAGE (hits land at random spots) and DIAGONAL.</p></div>
+  <div class="card"><b>Picture FX</b><p><span class="btn">ZOOM</span> punches in on hits, <span class="btn">SHK</span> shakes, <span class="btn">VHS</span> adds scanlines and wobble, <span class="btn">DUO</span> tints each track its own color.</p></div>
+  <div class="card"><b>WAVE and TAG</b><p>WAVE draws the playing sound's waveform over the video. TAG puts your producer tag on every frame, type it and tap the arrow to pick a corner. The bottom corners sit just above the WAVE bars, so tag, wave and the bass string never overlap.</p></div>
+  <p class="note">Everything you see is in your exports. Zooming the player is only for you and doesn't change exports.</p>
+</section>
+
+<section id="save">
+  <h2>Save and export</h2>
+  <div class="card"><b>Floppy disk</b><p><span class="btn l">SAVE SESSION</span> keeps every pad, pattern and setting in one .zip. <span class="btn l">INCLUDE VIDEOS: ON</span> (the default) also keeps the full videos, so EDIT SLICE and VIDEO SLIP still work after you open it. Turn it off for a much smaller file. <span class="btn">OPEN</span> brings it back. <span class="btn">SAVE SAMPLES</span> gives you WAV files for any DAW. <span class="btn">LOAD SAMPLES</span> puts your own audio on pads.</p></div>
+  <div class="card"><b>PURGE UNUSED</b><p>In the floppy disk window. Removes pads no pattern plays (a pad that ducks a track or is in a mute group is kept), then any video no remaining pad was chopped from, so saved sessions get smaller. It shows what it will remove first, and Undo brings it all back.</p></div>
+  <div class="card"><b>INIT</b><p>In the floppy disk window: clear just the patterns, just the pads, or everything (which also resets all track FX and FX). Undo brings pads and patterns back.</p></div>
+  <div class="card"><b>Export</b><p>Pick the length (pattern, 1 to 8 bars or the whole chain), how many times it loops (1× to 16×) and the shape (9:16, 1:1, 16:9 or your first video), then <span class="btn s">RECORD</span>. It starts on the downbeat and ends right on the bar.</p></div>
+  <p class="note">In the home screen app, tap the save button when the file is ready, then pick <strong>Save to Files</strong> or <strong>Save Video</strong>. Work also autosaves on your phone. Full original videos aren't saved, so add a video again to re-chop it.</p>
+</section>
+
+<section id="tips">
+  <h2>Tips for better beats</h2>
+  <div class="card"><b>Shoot at 30 fps</b><p>Steady light, phone still, the sound close to the mic. Clean hits chop better.</p></div>
+  <div class="card"><b>Chords that fit</b><p>Chop one clean note, turn on KEYS and pick <span class="btn l">KEY</span> in the chord row. Every key plays a chord that belongs to your video's key.</p></div>
+  <div class="card"><b>Match keys</b><p>Check the key on each video's tab before mixing samples, so your chops sit together.</p></div>
+  <div class="card"><b>Hats in a mute group</b><p>Put the open and closed hat in the same group so the closed one chokes the open one.</p></div>
+  <div class="card"><b>Fatten the low end</b><p>LBST on the 808 track and LCUT on the sample track keeps the bass clear.</p></div>
+  <div class="card"><b>Fix late video once</b><p>Phone cameras often show the picture a few frames late. Set VIDEO SLIP in PAD EDIT one frame at a time until the picture lines up.</p></div>
+  <div class="card"><b>Brand every export</b><p>Turn on TAG and every video you post carries your name.</p></div>
+</section>
+
+<a class="back" href="./">OPEN VBM-12</a>
+<p class="foot">VBM-12 Version 0.1.3 · BeatSmith Media</p>
+</div>
+</body>
+</html>
