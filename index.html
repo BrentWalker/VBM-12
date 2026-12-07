@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VBM-12">
 <meta name="theme-color" content="#313043">
-<link rel="apple-touch-icon" href="vbm12-icon-180.png">
-<link rel="icon" type="image/png" href="vbm12-icon-192.png">
+<link rel="apple-touch-icon" href="vbm12-te-icon-180.png">
+<link rel="icon" type="image/png" href="vbm12-te-icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>VBM-12</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -441,56 +441,59 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 
 /* ===== VBM-12: 12 pads, hardware colors (light grey body, charcoal keys, orange) ===== */
 /* VBM-12 after the melt: KO copies of every hard coded ES color */
-:where(html.k12) .zbadge{background:rgba(29,30,32,.8)}
-:where(html.k12) #tracks .tsel.sel{background:color-mix(in srgb,var(--tc,#45474b) 45%,#2c2d30)}
-:where(html.k12) #secSeq{--tc:#8a8c87}
-:where(html.k12) .pages button{background:#1d1e20}
-:where(html.k12) .steps button{background:#1d1e20}
-:where(html.k12) .steps button.beat{box-shadow:inset 0 0 0 1px rgba(255,106,26,.35)}
-:where(html.k12) .pad::after{background:linear-gradient(180deg,rgba(29,30,32,.15),rgba(29,30,32,.55))}
-:where(html.k12) .bkeys .wk{color:rgba(29,30,32,.45)}
-:where(html.k12) .panel{background:rgba(44,45,48,.45)}
-:where(html.k12) #psB .psh{border-top:1px solid rgba(255,106,26,.18)}
-:where(html.k12) #ptWave{background:#1d1e20}
-:where(html.k12) .bank{background:#1d1e20}
-:where(html.k12) .bank.cur{background:#1d1e20}
-:where(html.k12) .pats button{background:#1d1e20}
-:where(html.k12) .nudW,:where(html.k12) .modeW{box-shadow:inset 0 0 0 1px rgba(255,106,26,.14)}
-:where(html.k12) .nudW>button,:where(html.k12) .modeW>button{background:#2c2d30}
-:where(html.k12) .nudW>button+button,:where(html.k12) .modeW>button+button{border-left:1px solid rgba(29,30,32,.9)}
-:where(html.k12) .vsl .tr{background:#2c2d30;box-shadow:inset 0 0 0 1px rgba(255,106,26,.25)}
-:where(html.k12) .txt{background:#1d1e20}
-:where(html.k12) .modal{background:rgba(29,30,32,.92)}
-:where(html.k12) .padDel{background:rgba(29,30,32,.92)}
-:where(html.k12) .tfx button{background:#1d1e20}
-:where(html.k12) #duckPop .duck{background:#1d1e20}
-:where(html.k12) #duckCard{border-top:1px solid rgba(255,106,26,.2)}
-:where(html.k12) #tfxAmts .tlvl{border-top:1px solid rgba(255,106,26,.18)}
-:where(html.k12) a.guide{border:1px solid rgba(255,106,26,.45);background:rgba(255,106,26,.1)}
-html.k12{--ink:#1d1e20;--w:#f2f2ee}
-html.k12 .ov-title{color:#f2f2ee}
-html.k12{--slate:#2c2d30;--purple:#45474b;--air:#ff6a1a;--water:#f2a33a;--fire:#e2412f;--earth:#8a8c87}
-html.k12,html.k12 body{background:#bfc0bb;color:#1d1e20}
-html.k12 button,html.k12 label.btn{color:#f2f2ee}
-html.k12 .panel{background:#d6d7d2;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
-html.k12 .forge{color:#ff6a1a}
-html.k12 .bank{background:#2c2d30}
-html.k12 .bank i{background:#55575b}
+:where(html.k12) .zbadge{background:rgba(1,1,1,.8)}
+:where(html.k12) #tracks .tsel.sel{background:color-mix(in srgb,var(--tc,#676767) 45%,#353535)}
+:where(html.k12) #secSeq{--tc:#676767}
+:where(html.k12) .pages button{background:#010101}
+:where(html.k12) .steps button{background:#010101}
+:where(html.k12) .steps button.beat{box-shadow:inset 0 0 0 1px rgba(240,90,34,.35)}
+:where(html.k12) .pad::after{background:linear-gradient(180deg,rgba(1,1,1,.15),rgba(1,1,1,.55))}
+:where(html.k12) .bkeys .wk{color:rgba(1,1,1,.45)}
+:where(html.k12) .panel{background:rgba(53,53,53,.45)}
+:where(html.k12) #psB .psh{border-top:1px solid rgba(240,90,34,.18)}
+:where(html.k12) #ptWave{background:#010101}
+:where(html.k12) .bank{background:#010101}
+:where(html.k12) .bank.cur{background:#010101}
+:where(html.k12) .pats button{background:#010101}
+:where(html.k12) .nudW,:where(html.k12) .modeW{box-shadow:inset 0 0 0 1px rgba(240,90,34,.14)}
+:where(html.k12) .nudW>button,:where(html.k12) .modeW>button{background:#353535}
+:where(html.k12) .nudW>button+button,:where(html.k12) .modeW>button+button{border-left:1px solid rgba(1,1,1,.9)}
+:where(html.k12) .vsl .tr{background:#353535;box-shadow:inset 0 0 0 1px rgba(240,90,34,.25)}
+:where(html.k12) .txt{background:#010101}
+:where(html.k12) .modal{background:rgba(1,1,1,.92)}
+:where(html.k12) .padDel{background:rgba(1,1,1,.92)}
+:where(html.k12) .tfx button{background:#010101}
+:where(html.k12) #duckPop .duck{background:#010101}
+:where(html.k12) #duckCard{border-top:1px solid rgba(240,90,34,.2)}
+:where(html.k12) #tfxAmts .tlvl{border-top:1px solid rgba(240,90,34,.18)}
+:where(html.k12) a.guide{border:1px solid rgba(240,90,34,.45);background:rgba(240,90,34,.1)}
+html.k12{--ink:#010101;--w:#CFCBCA}
+html.k12 .ov-title{color:#CFCBCA}
+html.k12{--slate:#353535;--purple:#676767;--air:#F05A22;--water:#F05A22;--fire:#F05A22;--earth:#676767}
+html.k12,html.k12 body{background:#BBBBBB;color:#010101}
+html.k12 button,html.k12 label.btn{color:#CFCBCA}
+html.k12 .panel{background:#CFCBCA;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+html.k12 .forge{color:#F05A22}
+html.k12 .bank{background:#353535}
+html.k12 .bank i{background:#676767}
 html.k12 .pads{grid-template-columns:repeat(3,1fr)}
 html.k12 .pads .pad:nth-child(n+13){display:none}
 html.k12 .bank{grid-template-columns:repeat(3,1fr)}
 html.k12 .bank i:nth-child(n+13){display:none}
-html.k12 .pad{border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
-html.k12 input[type=range]{accent-color:#ff6a1a}
-html.k12 #vidBlock{background:#bfc0bb;box-shadow:0 10px 14px -10px rgba(0,0,0,.25)}
-html.k12 .bpm{color:#f2f2ee}
-html.k12 .steps button{background:#2c2d30}
-html.k12 .nudW>button,html.k12 .modeW>button{background:#3a3b3f}
-html.k12 .nudW #snV{background:#45474b}
-html.k12 #est{color:#1d1e20}
-html.k12 .eqk{color:#f2f2ee}
-html.k12 #pTight{color:#1d1e20}
-html.k12 .modal .mbox{background:#d6d7d2;color:#1d1e20}
+html.k12 .pad{border-radius:8px;background-color:#CFCBCA;color:#010101;box-shadow:0 2px 0 rgba(1,1,1,.35),inset 0 0 0 1px rgba(1,1,1,.14)}
+html.k12 .pad[style*="url("]{color:#CFCBCA}
+html.k12 .pad::after{background:linear-gradient(180deg,rgba(1,1,1,0),rgba(1,1,1,.12))}
+html.k12 .pad.sel{box-shadow:inset 0 0 0 2px #F05A22,0 2px 0 rgba(1,1,1,.35)}
+html.k12 input[type=range]{accent-color:#F05A22}
+html.k12 #vidBlock{background:#BBBBBB;box-shadow:0 10px 14px -10px rgba(0,0,0,.25)}
+html.k12 .bpm{color:#CFCBCA}
+html.k12 .steps button{background:#353535}
+html.k12 .nudW>button,html.k12 .modeW>button{background:#353535}
+html.k12 .nudW #snV{background:#676767}
+html.k12 #est{color:#010101}
+html.k12 .eqk{color:#CFCBCA}
+html.k12 #pTight{color:#010101}
+html.k12 .modal .mbox{background:#CFCBCA;color:#010101}
 /* the 16 to 12 change: a big count and the new color dripping down the screen */
 #morph{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 #morph .drip{position:absolute;top:0;height:0;border-radius:0 0 50% 50%/0 0 40px 40px;transition:height .9s cubic-bezier(.5,0,.2,1)}
@@ -719,7 +722,7 @@ html.k12 .modal .mbox{background:#d6d7d2;color:#1d1e20}
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.7</div>
+    <div class="ver">VBM-12 · VERSION 0.1.8</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -743,8 +746,10 @@ html.k12 .modal .mbox{background:#d6d7d2;color:#1d1e20}
 const $=id=>document.getElementById(id);
 const AC=window.AudioContext||window.webkitAudioContext;
 const PAL16={ink:'#313043',slate:'#424C60',purple:'#57556F',earth:'#7C5D48',air:'#ADCFDE',fire:'#DC7B78',water:'#7EB3D2',white:'#FFFFFF'};
-/* VBM-12 after the melt: KO II style colors, no ES colors */
-const PAL12={ink:'#1d1e20',slate:'#2c2d30',purple:'#45474b',earth:'#8a8c87',air:'#ff6a1a',fire:'#e2412f',water:'#f2a33a',white:'#f2f2ee'};
+/* VBM-12 after the melt, TE palette: Signal Orange #F05A22, Light Gray #BBBBBB, Warm Off-White #CFCBCA, Medium Gray #676767, Charcoal #353535, Carbon Black #010101 */
+const PAL12={ink:'#010101',slate:'#353535',purple:'#676768',earth:'#676767',air:'#F05A22',fire:'#F05A21',water:'#F05A20',white:'#CFCBC9'};
+/* track colors after the melt: A gray, B orange, C off-white, D light gray */
+const TCOL12=['#676767','#F05A22','#CFCBCA','#BBBBBB','#CFCBCA'];let TCOL16=null;
 const COL=Object.assign({},PAL16);
 /* rg('air')+'.5)' gives rgba of the current color at that alpha */
 const rg=k=>{const h=COL[k];return 'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+',';};
@@ -1462,7 +1467,7 @@ function demoKit(){
     const d=mk(len,fn),b=ctx.createBuffer(1,d.length,sr),rb=ctx.createBuffer(1,d.length,sr);
     b.getChannelData(0).set(d);const r=rb.getChannelData(0);for(let j=0;j<d.length;j++)r[j]=d[d.length-1-j];
     const n=8,frames=[];for(let k=0;k<n;k++)frames.push(demoFrame(cat,name,i,k/(n-1)));
-    return {buf:b,rbuf:rb,len,cat,name,frames,fps:n/len,thumb:frames[0].toDataURL('image/jpeg',0.7),srcId:null};
+    return {buf:b,rbuf:rb,len,cat,name,frames,fps:n/len,thumb:frames[0].toDataURL('image/jpeg',0.7),srcId:null,demo:i};
   });
   pushUndo();dk.forEach((p,i)=>{pads[i]=p;});bank=0;
   vq=[[],[],[],[]];lastHit=[null,null,null,null];padsChanged();
@@ -1482,7 +1487,7 @@ function demoFrame(cat,name,i,p){
   else if(cat==='SNARE'){g.rotate(p*0.8);for(let k=0;k<2;k++){g.rotate(Math.PI/4);g.fillRect(-62*s,-62*s,124*s,124*s);}}
   else if(cat==='HAT'){g.beginPath();g.moveTo(0,-85*s);g.lineTo(76*s,54*s);g.lineTo(-76*s,54*s);g.closePath();g.fill();}
   else{g.beginPath();for(let x=-115;x<=115;x+=4){const y=Math.sin(x/20+p*6+i)*48*s;x===-115?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();}
-  g.restore();g.fillStyle='#fff';g.font='bold 26px ui-monospace,Menlo,monospace';g.textAlign='center';g.fillText(name,160,288);
+  g.restore();g.fillStyle=COL.white;g.font='bold 26px ui-monospace,Menlo,monospace';g.textAlign='center';g.fillText(name,160,288);
   return c;
 }
 
@@ -2767,12 +2772,18 @@ $('padMoveWin').addEventListener('click',e=>{if(e.target.id==='padMoveWin')close
 function setBank(b){bank=b;renderPads();renderSteps();}
 /* VBM-16 to VBM-12 and back: hold the title. The number counts 16 to 12 while the new colors drip down the screen */
 /* swap every drawn color between the ES set (16) and the KO set (12) */
+const rgbOf=h=>'rgb('+parseInt(h.slice(1,3),16)+', '+parseInt(h.slice(3,5),16)+', '+parseInt(h.slice(5,7),16)+')';
 function setPal(m){const to=m?PAL12:PAL16,map={};for(const k in COL)map[COL[k].toLowerCase()]=to[k];const sw=c=>map[(c||'').toLowerCase()]||c;
-  Object.values(CATS).forEach(o=>{o.c=sw(o.c);});TCOL.forEach((c,i)=>{TCOL[i]=sw(c);});CHOPS.forEach(r=>{r[4]=sw(r[4]);});SCOL=sw(SCOL);LCOL=sw(LCOL);
+  if(!TCOL16){TCOL16=TCOL.slice();/* tag the track buttons built at startup so they follow their track color */
+    document.querySelectorAll('[style*="border-bottom-color"]').forEach(e=>{const c=e.style.borderBottomColor;TCOL16.forEach((t,i)=>{if(c===rgbOf(t))e.dataset.trk=i;});});}
+  Object.values(CATS).forEach(o=>{o.c=sw(o.c);});(m?TCOL12:TCOL16).forEach((c,i)=>{TCOL[i]=c;});CHOPS.forEach(r=>{r[4]=sw(r[4]);});SCOL=sw(SCOL);LCOL=sw(LCOL);
   /* colors already set inline on the page (track buttons, chop icons and so on) */
   const rgb=h=>'rgb('+parseInt(h.slice(1,3),16)+', '+parseInt(h.slice(3,5),16)+', '+parseInt(h.slice(5,7),16)+')';const pairs=[];for(const k in COL)if(COL[k].toLowerCase()!==to[k].toLowerCase())pairs.push([rgb(COL[k]),rgb(to[k])],[COL[k].toLowerCase(),to[k]]);
   document.querySelectorAll('[style]').forEach(e=>{if(e.closest('#morph'))return;let st=e.getAttribute('style'),o=st;for(const [f,t] of pairs)st=st.split(f).join(t).split(f.toUpperCase()).join(t);if(st!==o)e.setAttribute('style',st);});
-  Object.assign(COL,to);const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=m?'#bfc0bb':PAL16.ink;}
+  Object.assign(COL,to);document.querySelectorAll('[data-trk]').forEach(e=>{e.style.borderBottomColor=TCOL[+e.dataset.trk];});
+  /* demo kit art is drawn in the colors of the moment, so draw it again */
+  if(typeof pads!=='undefined')pads.forEach(p=>{if(p&&p.demo!=null&&p.frames){const n=p.frames.length;p.frames=p.frames.map((f,k)=>demoFrame(p.cat,p.name,p.demo,k/(n-1)));p.thumb=p.frames[0].toDataURL('image/jpeg',0.7);}});
+  const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=m?'#BBBBBB':PAL16.ink;}
 function applyMode(){const m=!!UI.m12;setPal(m);document.documentElement.classList.toggle('k12',m);document.querySelector('header .forge .tnum').textContent=m?'12':'16';
   document.title='VBM-12';document.querySelectorAll('#tpGrid .evenN span').forEach(x=>x.textContent='EVEN '+PPB());
   if(bank*16+PPB()<=selPad&&selPad%16>=PPB())selPad=bank*16;renderAll();}
@@ -2780,7 +2791,7 @@ let morphing=false;
 /* bomb timer: the title digits tick 16 to 12 (or 12 to 16), speeding up, then the new colors drip down */
 function tick(f,len,vol){try{initAudio();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='square';o.frequency.value=f;
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len+0.02);}catch(e){}}
-function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#bfc0bb':PAL16.ink;
+function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#BBBBBB':PAL16.ink;
   const t=document.querySelector('header .forge'),d=t.querySelector('.tnum');t.classList.add('armed');
   const seq=to12?[16,15,14,13,12]:[12,13,14,15,16],gaps=[0,520,420,320,230];let at=0;
   const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
