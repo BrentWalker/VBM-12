@@ -722,7 +722,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.12</div>
+    <div class="ver">VBM-12 · VERSION 0.1.13</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -888,6 +888,10 @@ let saveT=null;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{loc
 
 let UI={};try{UI=Object.assign(UI,JSON.parse(localStorage.getItem(KEY+'-ui')||'{}'));}catch(e){}
 UI.m12=false;/* always opens as VBM-16; hold the title to switch to VBM-12 */
+/* first load (nothing saved yet): panels closed, in this order, video window at this size */
+if(!Array.isArray(UI.order))UI.order=['secVfx','secFx','secPads','secPad','secSeq','secPat','secGroove','secMst','secBass'];
+['secVfx','secFx','secPads','secPad','secSeq','secPat','secGroove','secMst'].forEach(id=>{if(UI[id]===undefined)UI[id]=true;});
+if(UI.stageH===undefined)UI.stageH=0.235;
 function saveUI(){try{localStorage.setItem(KEY+'-ui',JSON.stringify(UI));}catch(e){}}
 let pads=Array(NP).fill(null);const hasPads=()=>pads.some(Boolean);
 let bank=0;
