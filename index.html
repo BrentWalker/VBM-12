@@ -722,7 +722,7 @@ html.k12 .modal .mbox{background:#BBBBBB;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.9</div>
+    <div class="ver">VBM-12 · VERSION 0.1.10</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -2788,30 +2788,26 @@ function applyMode(){const m=!!UI.m12;setPal(m);document.documentElement.classLi
   document.title='VBM-12';document.querySelectorAll('#tpGrid .evenN span').forEach(x=>x.textContent='EVEN '+PPB());
   if(bank*16+PPB()<=selPad&&selPad%16>=PPB())selPad=bank*16;renderAll();}
 let morphing=false;
-/* bomb timer: the title digits tick 16 to 12 (or 12 to 16), speeding up, then the new colors drip down */
-function tick(f,len,vol){try{initAudio();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='square';o.frequency.value=f;
-  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len+0.02);}catch(e){}}
-function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#BBBBBB':PAL16.ink;
+/* bomb timer: the title digits tick 16 to 12 (or 12 to 16), speeding up, silent.
+   Then two drips: black drips down to blank the screen, then the new mode's color drips over the black */
+function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,col=to12?'#BBBBBB':PAL16.ink,BLANK='#010101';
   const t=document.querySelector('header .forge'),d=t.querySelector('.tnum');t.classList.add('armed');
   const seq=to12?[16,15,14,13,12]:[12,13,14,15,16],gaps=[0,520,420,320,230];let at=0;
-  const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
   seq.forEach((v,k)=>{at+=gaps[k];const last=k===seq.length-1;
     setTimeout(()=>{d.textContent=v;d.classList.remove('off','hit');void d.offsetWidth;d.classList.add('hit');
-      if(last){tick(1760,0.42,0.09);buzz(60);}else{tick(2400,0.05,0.07);buzz(12);
-        setTimeout(()=>d.classList.add('off'),Math.min(140,gaps[k+1]*0.45));}},at);});
-  /* at zero: the digits flash, then the drip */
+      if(!last)setTimeout(()=>d.classList.add('off'),Math.min(140,gaps[k+1]*0.45));},at);});
+  /* at zero: the digits flash, then the drips */
   const end=at+60;[0,90,180,270,360].forEach((ms,k)=>setTimeout(()=>d.classList.toggle('off',k%2===0),end+ms));
-  const dripAt=end+450;
-  setTimeout(()=>{d.classList.remove('off');
-    const o=document.createElement('div');o.id='morph';const cols=11;
-    for(let i=0;i<cols;i++){const c=document.createElement('div');c.className='drip';c.style.left=(i*100/cols-1)+'%';c.style.width=(100/cols+2)+'%';c.style.background=col;
-      c.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';c.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';o.appendChild(c);}
-    document.body.appendChild(o);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>o.querySelectorAll('.drip').forEach(c=>c.style.height='122%')));
-    setTimeout(()=>{t.classList.remove('armed');UI.m12=to12;saveUI();applyMode();},1150);
-    setTimeout(()=>{o.style.transition='opacity .45s';o.style.opacity='0';},1350);
-    setTimeout(()=>{o.remove();morphing=false;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},1850);
-  },dripAt);}
+  const o=document.createElement('div');o.id='morph';
+  const drip=c=>{const cols=11,layer=[];for(let i=0;i<cols;i++){const e=document.createElement('div');e.className='drip';e.style.left=(i*100/cols-1)+'%';e.style.width=(100/cols+2)+'%';e.style.background=c;
+      e.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';e.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';o.appendChild(e);layer.push(e);}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>layer.forEach(e=>e.style.height='122%')));};
+  const d1=end+450,d2=d1+1250;
+  setTimeout(()=>{d.classList.remove('off');document.body.appendChild(o);drip(BLANK);},d1);
+  /* screen is blank: switch modes underneath, then drip the new color */
+  setTimeout(()=>{t.classList.remove('armed');UI.m12=to12;saveUI();applyMode();drip(col);},d2);
+  setTimeout(()=>{o.style.transition='opacity .45s';o.style.opacity='0';},d2+1350);
+  setTimeout(()=>{o.remove();morphing=false;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},d2+1850);}
 {const t=document.querySelector('header .forge');let tm=null;t.style.cursor='pointer';
   t.addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(tm);tm=setTimeout(morph,700);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm)));}
