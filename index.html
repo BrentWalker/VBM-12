@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>VBM-12 LAB</title>
+<title>VBM-12</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{--ink:#313043;--slate:#424C60;--purple:#57556F;--earth:#7C5D48;--air:#ADCFDE;--fire:#DC7B78;--water:#7EB3D2;--w:#fff}
@@ -690,7 +690,7 @@ html.k12 .modal .mbox{background:#d6d7d2;color:#1d1e20}
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 LAB · VERSION 0.1.4</div>
+    <div class="ver">VBM-12 · VERSION 0.1.5</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -2733,7 +2733,7 @@ $('padMoveWin').addEventListener('click',e=>{if(e.target.id==='padMoveWin')close
 function setBank(b){bank=b;renderPads();renderSteps();}
 /* VBM-16 to VBM-12 and back: hold the title. The number counts 16 to 12 while the new colors drip down the screen */
 function applyMode(){const m=!!UI.m12;document.documentElement.classList.toggle('k12',m);document.querySelector('header .forge .tnum').textContent=m?'12':'16';
-  document.title=(m?'VBM-12':'VBM-16')+' LAB';document.querySelectorAll('#tpGrid .evenN span').forEach(x=>x.textContent='EVEN '+PPB());
+  document.title='VBM-12';document.querySelectorAll('#tpGrid .evenN span').forEach(x=>x.textContent='EVEN '+PPB());
   if(bank*16+PPB()<=selPad&&selPad%16>=PPB())selPad=bank*16;renderAll();}
 let morphing=false;
 /* bomb timer: the title digits tick 16 to 12 (or 12 to 16), speeding up, then the new colors drip down */
