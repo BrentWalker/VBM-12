@@ -17,6 +17,8 @@
 :root{--ink:#313043;--slate:#424C60;--purple:#57556F;--earth:#7C5D48;--air:#ADCFDE;--fire:#DC7B78;--water:#7EB3D2;--w:#fff}
 header{display:flex;align-items:center;gap:6px;padding:2px 0 8px}
 .forge{flex:0 0 auto;font-weight:800;letter-spacing:.02em;font-size:clamp(24px,7.4vw,32px);line-height:1;color:var(--air);margin-right:4px}
+/* testing builds: the version, tiny, under the title */
+.forge{position:relative}.forge::after{content:attr(data-v);position:absolute;left:0;right:0;top:100%;margin-top:2px;text-align:center;font-size:8px;font-weight:600;letter-spacing:.14em;opacity:.4;pointer-events:none}
 .hic{background:var(--slate);color:var(--air)}
 .ur{font-size:18px;background:var(--slate)}
 #bExp{flex:1.7 1 0;font-size:12px;background:var(--fire);color:var(--ink);font-weight:700}
@@ -27,8 +29,7 @@ html,body{margin:0;background:var(--ink);color:var(--w);font-family:ui-monospace
 input[type=text],input:not([type]),textarea{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 /* while a popup is open the page behind it cannot move */
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
-.modal{touch-action:none}.modal .mbox{touch-action:pan-y}
-#dkCurve{touch-action:none}
+.modal .mbox{touch-action:pan-y}
 button,label.btn{touch-action:manipulation;font:inherit;color:var(--w);background:var(--slate);border:0;border-radius:10px;padding:8px 6px;font-size:12px;letter-spacing:.04em;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 button:disabled{opacity:.35}
 .wrap{max-width:560px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
@@ -78,14 +79,13 @@ body.wide #panelsL,body.wide #colR>:last-child{margin-bottom:40px}
 @media (prefers-reduced-motion:reduce){#bView .roll{animation:none}}
 #bView .vb{position:absolute;right:4px;bottom:3px;font-size:8px;font-weight:700;opacity:.8}
 #tracks .track{display:flex;flex:1;border-radius:10px;overflow:hidden}
-#tracks .tsel{flex:1;border-radius:0;font-weight:700;font-size:13px;border-bottom:3px solid transparent}
+#tracks .tsel{flex:1;border-radius:0;font-weight:700;font-size:13px;border-bottom:3px solid transparent;position:relative}
 #tracks .tmute{flex:0 0 30px;border-radius:0;background:var(--purple);font-size:10px}
 #tracks .tmute.solo{background:var(--air);color:var(--ink);font-weight:800}
 #tracks .tmute.mu{background:var(--fire);color:var(--ink)}
 #tracks .tsel.sel{background:var(--purple);background:color-mix(in srgb,var(--tc,#57556F) 45%,#424C60)}
 /* small light across the top of the selected track button, in its color */
 #secSeq{position:relative;--tc:#7C5D48}
-#tracks .tsel{position:relative}
 #tracks .tsel.sel::before{content:"";position:absolute;left:22%;right:22%;top:3px;height:3px;border-radius:3px;background:var(--tc);box-shadow:0 0 8px 1px var(--tc)}
 #tracks .tsel.hit{filter:brightness(1.5)}
 .pageRow{display:flex;gap:6px;margin-top:8px;align-items:center}
@@ -139,13 +139,12 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .mst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 /* readouts keep one width while they change, so knobs never shift under your finger */
 .eqt span{font-variant-numeric:tabular-nums}
-.eqk{min-width:0;overflow:hidden}
 /* MASTER FX: slimmer knobs and tighter readouts so -18.00 dB and -12.00 st fit on small phones */
 #secMst .eqk{padding:7px 6px;gap:6px}
 #secMst .knob{width:32px;height:32px}
 #secMst .eqt span{font-size:10.5px;letter-spacing:-.02em}
 @media (max-width:370px){#secMst .knob{width:26px;height:26px}#secMst .eqk{padding:7px 5px;gap:5px}#secMst .eqt span{font-size:9.5px}}
-.eqk{display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--slate);touch-action:none;-webkit-user-select:none;user-select:none;cursor:ns-resize}
+.eqk{min-width:0;overflow:hidden;display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--slate);touch-action:none;-webkit-user-select:none;user-select:none;cursor:ns-resize}
 .knob{width:38px;height:38px;flex:none;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,var(--purple),var(--ink) 75%);border:1px solid rgba(255,255,255,.14);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .knob i{position:absolute;left:50%;top:4px;width:3px;height:11px;margin-left:-1.5px;border-radius:2px;background:var(--air);transform-origin:50% 15px}
 .eqk[data-k="lo"] .knob i,.eqk[data-k="drive"] .knob i{background:var(--fire)} .eqk[data-k="hi"] .knob i{background:var(--water)}
@@ -157,8 +156,8 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 #secBass .row button.on{background:var(--air);color:var(--ink)}
 #secBass .val{flex:1.4;background:var(--purple)}
 .bkeys{position:relative;display:flex;gap:3px;height:96px;margin-top:8px;touch-action:none;-webkit-user-select:none;user-select:none}
-.bkeys .wk{flex:1;border-radius:0 0 8px 8px;background:var(--w);border:0;padding:0;position:relative}
-.bkeys .bk{position:absolute;top:0;height:58%;border-radius:0 0 6px 6px;background:var(--ink);border:1px solid rgba(255,255,255,.18);padding:0;z-index:2}
+.bkeys .wk{flex:1;border-radius:0 0 8px 8px;background:var(--w);border:0;padding:0 0 16px;position:relative;color:rgba(49,48,67,.45)}
+.bkeys .bk{position:absolute;top:0;height:58%;border-radius:0 0 6px 6px;background:var(--ink);border:1px solid rgba(255,255,255,.18);padding:0 0 11px;z-index:2;color:rgba(255,255,255,.4);font-size:8px}
 .bkeys .wk.out{background:var(--slate)}
 .bkeys .bk.out{background:var(--slate);border-color:var(--ink)}
 .bkeys .root::after{content:'';position:absolute;left:22%;right:22%;bottom:6px;height:4px;border-radius:2px;background:var(--fire)}
@@ -167,8 +166,6 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 /* note names, kept quiet */
 .bkeys button{display:flex;align-items:flex-end;justify-content:center;font-size:9px;letter-spacing:0;line-height:1;padding-bottom:16px;color:var(--ink)}
 .bkeys button>*{pointer-events:none}
-.bkeys .wk{color:rgba(49,48,67,.45);padding-bottom:16px}
-.bkeys .bk{color:rgba(255,255,255,.4);font-size:8px;padding-bottom:11px}
 .bkeys .out{color:rgba(255,255,255,.24)!important}
 .blane{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-top:8px;touch-action:pan-y}
 .blane button{height:30px;padding:0;border-radius:4px;font-size:7.5px;letter-spacing:0;background:var(--ink);color:var(--w);overflow:hidden}
@@ -176,6 +173,24 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .blane button.nt{background:var(--w);color:var(--ink);font-weight:800}
 .blane button.tl{background:rgba(255,255,255,.32);border-radius:0}
 .blane button.ph{box-shadow:inset 0 0 0 2px var(--air)}
+/* bass velocity: V lights up like the sequencer's, the steps get the same dashed outline, softer notes show a bar */
+/* the bass's V and tuning fork sit in a column before LEVEL and TUNE; they light up like the sequencer's V */
+.bctl .bmode{flex:0 0 auto;width:42px;height:34px;padding:0;font-weight:800;display:grid;place-items:center}
+.bctl .bmode.on{background:var(--water);color:var(--ink)}
+.bctl label{width:50px}
+/* a retuned note gets a thin line along its top */
+.blane button.tn{background-image:linear-gradient(var(--fire),var(--fire));background-size:calc(100% - 6px) 3px;background-position:50% 3px;background-repeat:no-repeat}
+/* the horizontal slider in the TUNE window: 0 in the middle, fills toward sharp or flat */
+.hsl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:700}
+.hsl .tr{position:relative;width:min(78vw,300px);height:48px;border-radius:12px;background:#424C60;box-shadow:inset 0 0 0 1px rgba(173,207,222,.25);overflow:hidden;touch-action:none}
+.hsl .mid{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(173,207,222,.35)}
+.hsl .fl{position:absolute;top:0;bottom:0;background:var(--air)}
+.hsl .tp{position:absolute;top:6px;bottom:6px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.4)}
+.hsl .pn{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;pointer-events:none;color:#fff}
+.hsl output{font-variant-numeric:tabular-nums;font-size:13px;padding:4px 12px}
+.blane button{position:relative}
+#secBass.vMode .blane button::before{content:"";position:absolute;inset:2px;border:1.5px dashed var(--water);border-radius:3px;pointer-events:none;opacity:.9}
+.blane button.vl::after{content:"";position:absolute;left:3px;bottom:3px;height:3px;width:calc((100% - 6px) * var(--v));border-radius:2px;background:currentColor;opacity:.75}
 .fx button{font-size:9px;padding:10px 0;background:var(--purple)}
 .fx button.fon{background:var(--air);color:var(--ink)}
 .fx button.latch{background:var(--fire);color:var(--ink)}
@@ -210,7 +225,6 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .bStr canvas{display:block;width:100%;height:100%}
 /* the WAVEFORM panel */
 #tdWaveW{position:relative;height:122px}
-#ptWave{border-radius:4px 4px 10px 10px}
 #ptWave.held{box-shadow:0 0 0 2px var(--fire)}
 .lpRow{display:grid;grid-template-columns:.8fr .8fr 1.2fr .8fr .8fr 26px;gap:4px;margin-top:5px}
 #lpGoS,#lpZo,#lpZi,#lpGoE{color:var(--air)}
@@ -300,7 +314,6 @@ body.wide #vidBlock{position:sticky;top:0;margin-top:0;padding-top:0}
 .nudW #snV.pick small{opacity:.75}
 /* a step played softer shows a short bar along its bottom */
 .steps button.vl::after{content:"";position:absolute;left:4px;bottom:3px;height:3px;width:calc((100% - 8px) * var(--v));border-radius:2px;background:currentColor;opacity:.75}
-.steps button{position:relative}
 #velSl{display:flex;justify-content:center;gap:18px;padding:6px 0 14px}
 .vsl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:700}
 .vsl .tr{position:relative;width:46px;height:200px;border-radius:12px;background:#424C60;box-shadow:inset 0 0 0 1px rgba(173,207,222,.25);overflow:hidden;touch-action:none}
@@ -324,7 +337,7 @@ button.hl{background:var(--water);color:var(--ink);font-weight:700}
 select{font:inherit;font-size:12px;background:var(--slate);color:var(--w);border:0;border-radius:10px;padding:8px}
 .help{font-size:11px;line-height:1.6;opacity:.85}
 .help p{margin:4px 0}
-.modal{overscroll-behavior:contain;position:fixed;inset:0;background:rgba(49,48,67,.92);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{touch-action:none;overscroll-behavior:contain;position:fixed;inset:0;background:rgba(49,48,67,.92);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .mbox{background:var(--ink);border:1px solid var(--purple);border-radius:16px;padding:14px;width:100%;max-width:420px;text-align:center}
 #saveWin,#expWin,#initWin,#tfxWin,#padMoveWin{z-index:15}
 .pad.lift{opacity:.35;outline:2px dashed var(--air);outline-offset:-2px}
@@ -347,29 +360,41 @@ select{font:inherit;font-size:12px;background:var(--slate);color:var(--w);border
 #tfx button.duckPick{animation:duckBlink .6s steps(2,end) infinite}
 #tfx button.duckOn{background:var(--air)!important;color:var(--ink)}
 @keyframes duckBlink{50%{background:var(--fire);color:var(--ink)}}
-#duckPop{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:18px;padding:8px 10px 8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 2px var(--air);width:min(94vw,420px);animation:duckIn .45s cubic-bezier(.3,1.6,.5,1)}
-#duckPop.bye{animation:duckOut .35s ease-in forwards}
-#duckPop .duck{width:64px;height:58px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#313043}
-#duckPop .duck svg{width:100%;height:100%}
-#duckPop{flex-wrap:wrap}
+#duckPop,#favPop{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:18px;padding:8px 10px 8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 2px var(--air);width:min(94vw,420px);animation:duckIn .45s cubic-bezier(.3,1.6,.5,1);flex-wrap:wrap;max-height:calc(100vh - 20px);overflow-y:auto}
+#duckPop.bye,#favPop.bye{animation:duckOut .35s ease-in forwards}
+#duckPop .duck,#favPop .duck{width:64px;height:58px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#313043}
+#duckPop .duck svg,#favPop .duck svg{width:100%;height:100%}
 /* the ducker picks right in its own box: tracks first, then pads (bank strip plus that bank's 16 pads) */
-#dkPick{flex:1 0 100%;display:flex;flex-direction:column;gap:6px}
-#dkPick .dkT,#dkPick .dkB{display:grid;gap:4px}
-#dkPick .dkT button{padding:10px 0;font-size:12px;font-weight:800;background:var(--slate);border-bottom:3px solid transparent}
-#dkPick .dkB button{padding:6px 0;font-size:10px;background:var(--slate)}
-#dkPick .dkG{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-#dkPick .dkG button{aspect-ratio:1.6;padding:0;font-size:10px;background:var(--slate) center/cover no-repeat}
-#dkPick .dkG button:disabled{opacity:.25}
-#dkPick button.on{background-color:var(--air);color:var(--ink);box-shadow:inset 0 0 0 2px var(--air)}
+#dkPick,#fvPick{flex:1 0 100%;display:flex;flex-direction:column;gap:6px}
+#dkPick .dkT,#dkPick .dkB,#fvPick .dkT,#fvPick .dkB{display:grid;gap:4px}
+#dkPick .dkT button,#fvPick .dkT button{padding:10px 0;font-size:12px;font-weight:800;background:var(--slate);border-bottom:3px solid transparent}
+#dkPick .dkB button,#fvPick .dkB button{padding:6px 0;font-size:10px;background:var(--slate)}
+#dkPick .dkG,#fvPick .dkG{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#dkPick .dkG button,#fvPick .dkG button{aspect-ratio:1.6;padding:0;font-size:10px;background:var(--slate) center/cover no-repeat}
+#dkPick .dkG button:disabled,#fvPick .dkG button:disabled{opacity:.25}
+#dkPick button.on,#fvPick button.on{background-color:var(--air);color:var(--ink);box-shadow:inset 0 0 0 2px var(--air)}
 #dkPick .dkG button.on{box-shadow:inset 0 0 0 3px var(--air)}
+/* favorites: a ring for a favorite, filled with a drawn star for a star */
+#fvPick .dkS{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#fvPick .dkS button{padding:7px 0;font-size:10px;font-weight:700;background:var(--slate)}
+#fvPick .dkS button.on{background:var(--air);color:var(--ink)}
+#fvPick .dkT button,#fvPick .dkG button{position:relative}
+#fvPick button.f1{box-shadow:inset 0 0 0 3px var(--air)}
+#fvPick button.f2{box-shadow:inset 0 0 0 3px var(--fire)}
+#fvPick .dkT button.f2{background:var(--fire);color:var(--ink)}
+#fvPick .st{position:absolute;top:3px;right:3px;width:11px;height:11px;color:var(--fire);pointer-events:none}
+#fvPick .dkT .st{color:var(--ink)}
+#favPop .eye{width:64px;height:58px;flex:0 0 auto;border-radius:12px;background:#313043;display:grid;place-items:center;color:var(--air)}
+#favPop .eye svg{width:40px;height:40px}
+/* favorites on: the eye's iris turns red */
+#bView.fav svg circle{stroke:var(--fire)}#bView.fav svg circle[fill=currentColor]{fill:var(--fire)}
 /* pads sounding right now light up while you pick, and so does their bank */
-#dkPick .dkG button,#dkPick .dkB button{position:relative}
-#dkPick .dkG button.hit::after,#dkPick .dkB button.hit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fire);opacity:.55;pointer-events:none}
-#dkPick .dkB button.hit::after{opacity:.4}
-#duckPop .dtxt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px}
-#duckPop .dtxt b{letter-spacing:.14em;color:var(--air)}
-#duckPop{max-height:calc(100vh - 20px);overflow-y:auto}
-#duckPop>button{flex:0 0 auto;padding:10px 12px;font-size:11px}
+#dkPick .dkG button,#dkPick .dkB button,#fvPick .dkG button,#fvPick .dkB button{position:relative}
+#dkPick .dkG button.hit::after,#dkPick .dkB button.hit::after,#fvPick .dkG button.hit::after,#fvPick .dkB button.hit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fire);opacity:.55;pointer-events:none}
+#dkPick .dkB button.hit::after,#fvPick .dkB button.hit::after{opacity:.4}
+#duckPop .dtxt,#favPop .dtxt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px}
+#duckPop .dtxt b,#favPop .dtxt b{letter-spacing:.14em;color:var(--air)}
+#duckPop>button,#favPop>button{flex:0 0 auto;padding:10px 12px;font-size:11px}
 #duckCard{margin-top:12px;padding-top:10px;border-top:1px solid rgba(173,207,222,.2)}
 #duckCard .dkHead{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em}
 #duckCard .dkHead .dk{width:18px;height:18px;color:var(--air)}
@@ -450,6 +475,8 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 :where(html.k12) .steps button.beat{box-shadow:inset 0 0 0 1px rgba(240,90,34,.35)}
 :where(html.k12) .pad::after{background:linear-gradient(180deg,rgba(1,1,1,.15),rgba(1,1,1,.55))}
 :where(html.k12) .bkeys .wk{color:rgba(1,1,1,.45)}
+:where(html.k12) .hsl .tr{background:#353535;box-shadow:inset 0 0 0 1px rgba(240,90,34,.25)}
+:where(html.k12) .hsl .mid{background:rgba(240,90,34,.35)}
 :where(html.k12) .panel{background:rgba(53,53,53,.45)}
 :where(html.k12) #psB .psh{border-top:1px solid rgba(240,90,34,.18)}
 :where(html.k12) #ptWave{background:#010101}
@@ -464,7 +491,8 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 :where(html.k12) .modal{background:rgba(1,1,1,.92)}
 :where(html.k12) .padDel{background:rgba(1,1,1,.92)}
 :where(html.k12) .tfx button{background:#010101}
-:where(html.k12) #duckPop .duck{background:#010101}
+:where(html.k12) #duckPop .duck,:where(html.k12) #favPop .duck{background:#010101}
+:where(html.k12) #favPop .eye{background:#010101}
 :where(html.k12) #duckCard{border-top:1px solid rgba(240,90,34,.2)}
 :where(html.k12) #tfxAmts .tlvl{border-top:1px solid rgba(240,90,34,.18)}
 :where(html.k12) a.guide{border:1px solid rgba(240,90,34,.45);background:rgba(240,90,34,.1)}
@@ -478,6 +506,7 @@ html.k12 .forge{color:#F05A22}
 html.k12 .bank{background:#353535}
 html.k12 .bank i{background:#676767}
 html.k12 .pads{grid-template-columns:repeat(3,1fr)}
+html.k12 #dkPick .dkG,html.k12 #fvPick .dkG{grid-template-columns:repeat(3,1fr)}
 html.k12 .pads .pad:nth-child(n+13){display:none}
 html.k12 .bank{grid-template-columns:repeat(3,1fr)}
 html.k12 .bank i:nth-child(n+13){display:none}
@@ -511,14 +540,14 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 <div class="cols"><div id="colL">
 <div id="vidBlock">
   <header>
-    <span class="forge">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
+    <span class="forge" data-v="0.2.0">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
     <button class="ur" id="bUndo">↶</button><button class="ur" id="bRedo">↷</button><button id="bExp">EXPORT</button>
   </header>
 
   <div class="row transport">
     <button id="bPlay" aria-label="Play"></button>
     <button id="bRec" aria-label="Record"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/></svg></button>
-    <div class="bpm"><button id="bpmDn">-</button><span id="bpmV">92</span><button id="bpmUp">+</button></div>
+    <div class="bpm"><button id="bpmDn">-</button><span id="bpmV">80</span><button id="bpmUp">+</button></div>
     <button id="bMet" aria-label="Metronome"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 3.5h5.6L19 20.5H5z"/><g id="metArm"><path d="M12 16.5V5.2"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/></g><path d="M7.2 15.5h9.6"/></svg></button>
         <button id="bKeys" aria-label="Keys"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.5" width="20" height="13" rx="2"/><path d="M7 5.5v13M12 5.5v13M17 5.5v13"/><rect x="5.6" y="5.5" width="2.8" height="7" fill="currentColor" stroke="none"/><rect x="10.6" y="5.5" width="2.8" height="7" fill="currentColor" stroke="none"/><rect x="15.6" y="5.5" width="2.8" height="7" fill="currentColor" stroke="none"/></svg></button>
     <button id="bView" aria-label="View"></button>
@@ -624,7 +653,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 
   <section class="panel" id="secGroove">
     <h3>GROOVE<i class="bStr" aria-hidden="true"><canvas id="bStrC"></canvas></i></h3>
-    <div class="ctl"><label>BPM</label><input type="range" id="gBpm" min="60" max="180" step="1" value="92"><output id="oBpm">92</output></div>
+    <div class="ctl"><label>BPM</label><input type="range" id="gBpm" min="60" max="180" step="1" value="80"><output id="oBpm">80</output></div>
     <div class="ctl"><label>SWING</label><input type="range" id="gSw" min="0" max="60" step="1" value="0"><output id="oSw">0%</output></div>
     <div class="row"><button id="gTap" class="tapB">TAP TEMPO</button><button id="gCount">COUNT IN</button></div>
   </section>
@@ -634,8 +663,8 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <div class="bkeys" id="bsKeys"></div>
     <div class="blane" id="bLane"></div>
     <div class="row"><button id="bBars">1 BAR</button><button id="bPg">1/1</button><button id="bMute">MUTE</button><button id="bClr">CLEAR</button></div>
-    <div class="ctl"><label>LEVEL</label><input type="range" id="bVol" min="0" max="100" step="1" value="80"><output id="oBVol">80</output></div>
-    <div class="ctl"><label>TUNE</label><input type="range" id="bTune" min="-50" max="50" step="1" value="0"><output id="oBTune">0</output></div>
+    <div class="ctl bctl"><button id="bVel" class="bmode" aria-label="Note velocity">V</button><label>LEVEL</label><input type="range" id="bVol" min="0" max="100" step="1" value="80"><output id="oBVol">80</output></div>
+    <div class="ctl bctl"><button id="bTn" class="bmode" aria-label="Tune a note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v5.5"/><circle cx="12" cy="20.5" r="1.4" fill="currentColor"/></svg></button><label>TUNE</label><input type="range" id="bTune" min="-50" max="50" step="1" value="0"><output id="oBTune">0</output></div>
   </section>
 
 
@@ -667,6 +696,8 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 <g id="dkHead"><circle cx="16" cy="-30" r="20" style="fill:var(--air)"/><path d="M33-31c8-3 16-1 20 4-5 5-13 6-20 3z" style="fill:var(--fire)"/><circle cx="22" cy="-36" r="3.8" style="fill:var(--ink)"/><circle cx="23.2" cy="-37.3" r="1.3" fill="#fff"/></g>
 </g></g><path d="M0 74q7.5-6 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0V110H0z" style="fill:var(--water)"/></svg></div><div class="dtxt"><b>DUCKER</b><span class="dmsg"></span></div><button id="duckOk" class="hl">OK</button><button id="duckX" aria-label="Close ducker">CLOSE</button>
 <div id="dkPick"></div></div>
+<div id="favPop" class="hidden"><div class="eye"></div><div class="dtxt"><b>FAVORITES</b><span class="dmsg"></span></div><button id="favClr">CLEAR</button><button id="favOk" class="hl">DONE</button>
+<div id="fvPick"></div></div>
 <div id="padMoveWin" class="modal hidden">
   <div class="mbox sw">
     <div class="swT"><span>MOVE PAD</span></div>
@@ -691,7 +722,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <div class="tvH">PLACE IN MIX</div><div class="tvGrid" id="tvPos"></div>
     <div class="tvH">FX</div><div class="tvGrid c5" id="tvFx"></div>
     <div class="tvH">BLEND</div><div class="tvGrid c3" id="tvBlend"></div>
-    <div class="ctl"><label>OPACITY</label><input type="range" id="tvOp" min="10" max="100" step="1"><output id="tvOpV"></output></div>
+    <div class="ctl"><label>OPACITY</label><input type="range" id="tvOp" min="10" max="100" step="1" value="100"><output id="tvOpV"></output></div>
     <div class="row"><button id="tvReset">RESET FRAME</button><button id="tvDone" class="hl">DONE</button></div>
   </div>
 </div>
@@ -710,9 +741,9 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <div class="dkHead"><svg class="dk" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="8.5" ry="5.5" fill="currentColor"/><circle cx="15.5" cy="8" r="4.5" fill="currentColor"/><path d="M19.5 8.2l4-0.4-3.8 2.4z" style="fill:var(--fire)"/></svg><b>DUCK</b><span id="dkBy"></span></div>
     <div class="dkH">SHAPE</div><div class="dkRow" id="dkPre"></div>
     <canvas id="dkCurve"></canvas>
-    <div class="ctl"><label>DEPTH</label><input type="range" id="dkDepth" min="0" max="100" step="1"><output id="dkDepthV"></output></div>
-    <div class="ctl"><label>HOLD</label><input type="range" id="dkHold" min="0" max="200" step="1"><output id="dkHoldV"></output></div>
-    <div class="ctl"><label>RELEASE</label><input type="range" id="dkRel" min="20" max="1000" step="5"><output id="dkRelV"></output></div>
+    <div class="ctl"><label>DEPTH</label><input type="range" id="dkDepth" min="0" max="100" step="1" value="85"><output id="dkDepthV"></output></div>
+    <div class="ctl"><label>HOLD</label><input type="range" id="dkHold" min="0" max="200" step="1" value="30"><output id="dkHoldV"></output></div>
+    <div class="ctl"><label>RELEASE</label><input type="range" id="dkRel" min="20" max="1000" step="5" value="260"><output id="dkRelV"></output></div>
     <div class="dkH">SYNC RELEASE TO THE BEAT</div><div class="dkRow" id="dkSync"></div>
     <div class="dkRow"><button id="dkRemove">REMOVE DUCK</button></div>
   </div>
@@ -723,7 +754,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.1.14</div>
+    <div class="ver">VBM-12 · VERSION 0.2.0</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -781,12 +812,12 @@ const TFX=[['DRV','DRV','DRIVE'],['LCUT','LCUT','LOW CUT'],['HCUT','HCUT','HIGH 
 const PAN_IV=[['4 BAR',64],['2 BAR',32],['1 BAR',16],['1/2',8],['1/4',4],['1/8',2],['1/16',1]];
 const panIv=v=>PAN_IV[Math.min(PAN_IV.length-1,Math.floor(v/100*PAN_IV.length))];
 const TFX_OLD={LOW:'HCUT',HIGH:'LCUT',ECHO:'DLY',DRIVE:'DRV',VERB:'VERB'};
-const PAD_DEF={padChoke:0,padSemi:0,padVol:1,padRev:false,padFi:0,padFo:0,padDecay:100,padMode:'one',padLoop:false,padFreeze:-1};
+const PAD_DEF={padChoke:0,padSemi:0,padVol:1,padRev:false,padFi:0,padFo:0,padDecay:100,padMode:'one',padLoop:false,padFreeze:-1,padFav:0};
 function padDefaults(){const o={};for(const k in PAD_DEF)o[k]=Array(NP).fill(PAD_DEF[k]);return o;}
 const mkTrack=()=>Array(MAXST).fill(null);
 const mkPat=()=>Array.from({length:4},mkTrack);
 const mkPats=()=>Array.from({length:16},mkPat);
-const S={bpm:92,swing:0,format:'9:16',trackFx:[[],[],[],[]],trackFxOn:[true,true,true,true],patterns:mkPats(),patLen:Array(16).fill(1),chain:[],...padDefaults()};
+const S={bpm:80,swing:0,format:'9:16',trackFx:[[],[],[],[]],trackFxOn:[true,true,true,true],patterns:mkPats(),patLen:Array(16).fill(1),chain:[],...padDefaults()};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.patterns)Object.assign(S,j);}catch(e){}
 S.patterns.forEach(P=>P.forEach(t=>{while(t.length<MAXST)t.push(null);}));
 if(!Array.isArray(S.patLen)||S.patLen.length!==16)S.patLen=Array(16).fill(1);
@@ -915,7 +946,9 @@ function saveVO(){UI.fit=VO.fit;UI.layout=VO.layout;UI.vfx=VO.fx;UI.tag=VO.tag;U
 /* video view: 'mix' gives every sounding pad screen space, 1 shows the latest hit, 4 gives each track a quarter */
 let view=[1,4,'mix','focus','rand'].includes(UI.view)?UI.view:'mix';
 /* RANDOM view: on the beat it jumps to a random mode (MIX with a random layout, FOCUS on a random track that plays, LATEST, or 4-up) */
-const rv={v:'mix',lay:'stack',t:0,last:0};
+const rv={v:'mix',lay:'stack',t:0,last:0,bars:0,lvl:0};
+/* RANDOM favorites (saved with the session): speed, and a level per track (0 off, 1 favorite, 2 star); pads keep theirs in padFav */
+const fixRnd=()=>{const r=S.rnd&&typeof S.rnd==='object'?S.rnd:{};S.rnd={spd:['slow','med','fast'].includes(r.spd)?r.spd:'med',tf:[0,1,2,3].map(t=>[0,1,2].includes(r.tf&&r.tf[t])?r.tf[t]:0)};};fixRnd();
 let sources=[],curSrc=-1,srcSeq=0,edBusy=false;
 
 /* ---------- audio ---------- */
@@ -1140,7 +1173,7 @@ function scheduleStep(s,t){
   }
   /* secret bass track: a note can hold for several steps; the one being played live right now is not played twice */
   if(S.bass.on&&!muted[4]){const bs=s%blen(curPat),c=S.bassPat[curPat][bs];
-    if(c&&!(bassRec&&bassRec.p===curPat&&bassRec.s===bs))bassNote(c.n,t,Math.max(0.03,c.l*playStep()-0.004));}
+    if(c&&!(bassRec&&bassRec.p===curPat&&bassRec.s===bs))bassNote(c.n,t,Math.max(0.03,c.l*playStep()-0.004),c.v,c.t);}
   if(eraseDirty){eraseDirty=false;save();if(curPat===editPat)renderSteps();renderPats();}
   const e={s,t,p:curPat};uiQ.push(e);sched.push(e);if(sched.length>48)sched.shift();
 }
@@ -1579,7 +1612,7 @@ function drawVoice(v,x,y,w,h,now,clip){
 }
 /* MIX layouts for 2 to 4 sounding pads */
 function drawMix(show,W,H,now){
-  const n=show.length,L=view==='rand'?rv.lay:VO.layout,gap=()=>{g2.fillStyle=COL.ink;};
+  const n=show.length,L=view==='rand'?rv.lay:VO.layout;
   const border=(x,y,w,h)=>{g2.strokeStyle=COL.ink;g2.lineWidth=Math.max(3,W*0.006);g2.strokeRect(x,y,w,h);};
   if(L==='pip'){
     const byAge=[...show].sort((a,b)=>a.start-b.start),main=byAge[0],small=byAge.slice(1).reverse().slice(0,3);
@@ -1701,23 +1734,23 @@ setTimeout(pondGo,4000+Math.random()*8000);
 function placeBassStr(){try{const h=$('secBass').querySelector('h3'),sp=$('bassName');h.style.setProperty('--dkL',(gripW()+8)+'px');h.style.setProperty('--dkR',(h.clientWidth-sp.offsetLeft+10)+'px');}catch(e){}}
 function placeDuck(){try{const L=(gripW()+8)+'px';$('secFx').querySelector('h3').style.setProperty('--dkL',L);$('secGroove').querySelector('h3').style.setProperty('--dkL',L);placeBassStr();}catch(e){}}
 window.addEventListener('resize',placeDuck);setTimeout(placeDuck,0);
-const duckTracks=()=>S.bass.on?[0,1,2,3,4]:[0,1,2,3];
+const liveTracks=()=>S.bass.on?[0,1,2,3,4]:[0,1,2,3];
 /* the secret ducker lives just past the grip in the TRACK FX title */
 function duckZone(h3,x){const r=h3.getBoundingClientRect();return x>r.left+gripW()+8&&x<r.right-48;}
 /* step 1: tap tracks to duck (they blink, a duck lands on each one picked), OK. Step 2: tap the pads that duck them, DONE. */
 var duckStep=1,duckPads=[];
 function duckStart(){
-  duckMode=true;duckSel=duckTracks().filter(t=>S.duckBy[t].length);duckPads=[];duckStep=1;dkBank=bank;
+  duckMode=true;duckSel=liveTracks().filter(t=>S.duckBy[t].length);duckPads=[];duckStep=1;dkBank=bank;
   const d=$('duckPop');d.classList.remove('hidden','bye');duckMsg();
   try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(_){}
   renderTfx();renderPads();
 }
 let dkBank=0;
 function duckPick(){const box=$('dkPick');if(!box)return;box.innerHTML='';dkHitKey='';
-  if(duckStep===1){const row=document.createElement('div');row.className='dkT';const tr=duckTracks();row.style.gridTemplateColumns='repeat('+tr.length+',1fr)';
+  if(duckStep===1){const row=document.createElement('div');row.className='dkT';const tr=liveTracks();row.style.gridTemplateColumns='repeat('+tr.length+',1fr)';
     tr.forEach(t=>{const b=document.createElement('button');b.textContent=TL[t];b.style.borderBottomColor=TCOL[t];b.classList.toggle('on',duckSel.includes(t));b.onclick=()=>duckTrack(t);row.appendChild(b);});box.appendChild(row);return;}
   const bk=document.createElement('div');bk.className='dkB';bk.style.gridTemplateColumns='repeat('+NB+',1fr)';
-  for(let k=0;k<NB;k++){const b=document.createElement('button');b.textContent=k+1;b.dataset.bk=k;b.classList.toggle('on',k===dkBank);b.onclick=()=>{dkBank=k;duckPick();};bk.appendChild(b);}
+  for(let k=0;k<NB;k++){const b=document.createElement('button');b.textContent=bankLabel(k);b.dataset.bk=k;b.classList.toggle('on',k===dkBank);b.onclick=()=>{dkBank=k;duckPick();};bk.appendChild(b);}
   const g=document.createElement('div');g.className='dkG';
   for(let i=0;i<PPB();i++){const pi=dkBank*16+i,p=pads[pi],b=document.createElement('button');b.textContent=padLabel(pi);b.disabled=!p;
     if(p&&p.thumb)b.style.backgroundImage='linear-gradient('+rg('ink')+'.45),'+rg('ink')+'.45)),url('+p.thumb+')';
@@ -1762,6 +1795,46 @@ $('tfx').addEventListener('pointerdown',e=>{if(!duckMode)return;const b=e.target
 $('tfx').addEventListener('pointerup',e=>{if(duckMode)e.stopImmediatePropagation();},true);
 $('pads').addEventListener('pointerdown',e=>{if(!duckMode)return;const b=e.target.closest('.pad');if(!b)return;e.stopImmediatePropagation();e.preventDefault();duckPad(bank*16+padEls.indexOf(b));},true);
 $('duckX').onclick=()=>duckEnd('Ducker closed.');$('duckOk').onclick=duckOk;
+/* RANDOM favorites: hold the eye. Tap a track or pad once for a favorite, again for a star, again to clear */
+let favOpen=false,favBank=0,favUndo=false,fvHitKey='';
+const STAR='<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>';
+function favStart(){if(duckMode)duckEnd();favOpen=true;favBank=bank;favUndo=false;
+  const d=$('favPop');d.querySelector('.eye').innerHTML=ICON_EYE;d.classList.remove('hidden','bye');favRender();
+  try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(_){}}
+function favEnd(){favOpen=false;fvHitKey='';const d=$('favPop');d.classList.add('bye');setTimeout(()=>d.classList.add('hidden'),350);renderTransport();}
+function favSet(fn){if(!favUndo){pushUndo('fav');favUndo=true;}fn();save();favRender();renderTransport();try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}}
+function favRender(){const box=$('fvPick');box.innerHTML='';fvHitKey='';
+  const sp=document.createElement('div');sp.className='dkS';
+  [['slow','SLOW'],['med','MED'],['fast','FAST']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.classList.toggle('on',S.rnd.spd===k);b.onclick=()=>favSet(()=>{S.rnd.spd=k;});sp.appendChild(b);});
+  const tr=document.createElement('div');tr.className='dkT';tr.style.gridTemplateColumns='repeat(4,1fr)';
+  [0,1,2,3].forEach(t=>{const b=document.createElement('button'),l=S.rnd.tf[t];b.innerHTML=TL[t]+(l===2?STAR:'');b.style.borderBottomColor=TCOL[t];b.classList.toggle('f1',l===1);b.classList.toggle('f2',l===2);
+    b.onclick=()=>favSet(()=>{S.rnd.tf[t]=(l+1)%3;});tr.appendChild(b);});
+  const bk=document.createElement('div');bk.className='dkB';bk.style.gridTemplateColumns='repeat('+NB+',1fr)';
+  for(let k=0;k<NB;k++){const b=document.createElement('button');b.textContent=bankLabel(k);b.dataset.bk=k;b.classList.toggle('on',k===favBank);
+    b.classList.toggle('f1',k!==favBank&&S.padFav.slice(k*16,k*16+16).some(x=>x));b.onclick=()=>{favBank=k;favRender();};bk.appendChild(b);}
+  const g=document.createElement('div');g.className='dkG';
+  for(let i=0;i<PPB();i++){const pi=favBank*16+i,p=pads[pi],l=S.padFav[pi]||0,b=document.createElement('button');b.innerHTML=padLabel(pi)+(l===2?STAR:'');b.disabled=!p&&!l;
+    if(p&&p.thumb)b.style.backgroundImage='linear-gradient('+rg('ink')+'.45),'+rg('ink')+'.45)),url('+p.thumb+')';
+    b.dataset.pi=pi;b.classList.toggle('f1',l===1);b.classList.toggle('f2',l===2);b.onclick=()=>favSet(()=>{S.padFav[pi]=(l+1)%3;});g.appendChild(b);}
+  box.append(sp,tr,bk,g);
+  const nT=S.rnd.tf.filter(x=>x).length,nP=S.padFav.filter(x=>x).length;
+  $('favPop').querySelector('.dmsg').textContent=S.rnd.spd.toUpperCase()+' · '+(nT||nP?[nT?nT+' TRACK'+(nT>1?'S':''):'',nP?nP+' PAD'+(nP>1?'S':''):''].filter(Boolean).join(', '):'NO FAVORITES');
+  $('favClr').disabled=!nT&&!nP;}
+/* while it is open, pads sounding right now light up, and so does their bank */
+function favPlayInd(now){if(!favOpen||!ctx){if(fvHitKey){fvHitKey='';document.querySelectorAll('#fvPick .hit').forEach(b=>b.classList.remove('hit'));}return;}
+  const on=new Set();voices.forEach(l=>l.forEach(v=>{if(v.start<=now&&!v.released)on.add(v.pad);}));
+  const key=[...on].sort((a,b)=>a-b).join(',');if(key===fvHitKey)return;fvHitKey=key;
+  document.querySelectorAll('#fvPick .dkG button').forEach(b=>b.classList.toggle('hit',on.has(+b.dataset.pi)));
+  const bks=new Set([...on].map(pi=>Math.floor(pi/16)));document.querySelectorAll('#fvPick .dkB button').forEach(b=>b.classList.toggle('hit',bks.has(+b.dataset.bk)));}
+$('favOk').onclick=()=>{const on=anyFav();favEnd();
+  if(on&&view!=='rand'){view='rand';randView(true);UI.view=view;saveUI();renderTransport();toast('RND view on. Favorites get more screen time.',1800);}};
+$('favClr').onclick=()=>favSet(()=>{S.rnd.tf=[0,0,0,0];S.padFav=S.padFav.map(()=>0);});
+{let hT=0,held=false,x0=0,y0=0;const b=$('bView');
+  b.addEventListener('pointerdown',e=>{held=false;x0=e.clientX;y0=e.clientY;clearTimeout(hT);hT=setTimeout(()=>{held=true;favStart();},480);});
+  b.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)clearTimeout(hT);});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>clearTimeout(hT)));
+  b.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault();}},true);
+  b.addEventListener('contextmenu',e=>e.preventDefault());}
 /* duck settings: presets, a curve to drag, exact sliders, tempo sync */
 var duckCard=null;
 function openDuckCard(tr){duckCard=tr;$('duckCard').classList.remove('hidden');$('dkBy').textContent='DUCKED BY PAD'+(S.duckBy[tr[0]].length>1?'S ':' ')+S.duckBy[tr[0]].map(padLabel).join(', ');renderDuckCard();}
@@ -1808,7 +1881,7 @@ $('dkRemove').onclick=()=>{if(!duckCard)return;pushUndo();const tr=duckCard;tr.f
 let dkIdle=0;
 function duckAnim(){
   const pop=$('duckPop');if(pop.classList.contains('hidden'))return;
-  let g=1;const tr=duckSel.length?duckSel:duckTracks().filter(t=>S.duckBy[t].length);
+  let g=1;const tr=duckSel.length?duckSel:liveTracks().filter(t=>S.duckBy[t].length);
   if(ctx&&TN.length)tr.forEach(t=>{if(TN[t]&&TN[t].dk)g=Math.min(g,TN[t].dk.gain.value);});
   dkIdle+=0.05;const d=1-g,float=Math.sin(dkIdle)*1.6;
   $('dkBob').setAttribute('transform','translate(0 '+(d*22+float).toFixed(2)+') rotate('+(-d*8).toFixed(2)+' 60 66)');
@@ -1840,7 +1913,7 @@ addEventListener('pointermove',()=>{lastInput=performance.now();},{passive:true,
 function loop(){
   requestAnimationFrame(loop);meters();duckAnim();bassLevel();strDraw();padHead();idleVids();
   const now=ctx?ctx.currentTime-psLat():0;/* with PITCH on the sound comes out a little later, so the picture waits for it */
-  duckPlayInd(now);
+  duckPlayInd(now);favPlayInd(now);
   while(uiQ.length&&uiQ[0].t<=now){const u=uiQ.shift();bassStep(u);randBeat(u);
     let redraw=false;
     if(playing&&u.p!==editPat){editPat=u.p;viewPage=0;renderPats();redraw=true;}
@@ -1951,7 +2024,7 @@ document.querySelectorAll('#vfxRow button').forEach(b=>b.onclick=()=>{VO.fx[b.da
   const key=()=>document.body.classList.contains('wide')?'stageHW':'stageH';
   const setH=f=>{f=Math.max(0.2,Math.min(0.85,f));st.style.height=Math.round(f*window.innerHeight)+'px';UI[key()]=f;saveUI();layoutStage();};
   window.applyStageH=()=>{const f=UI[key()]||(key()==='stageHW'?0.5:0);st.style.height=f?Math.round(f*window.innerHeight)+'px':'';layoutStage();};
-  applyStageH();
+  window.applyStageH();
   gr.addEventListener('pointerdown',e=>{e.preventDefault();const n=performance.now();
     if(n-lastTap<300){const cur=st.offsetHeight/window.innerHeight;const nx=PRE.find(p=>p>cur+0.02);setH(nx!=null?nx:PRE[0]);lastTap=0;return;}
     lastTap=n;drag=true;y0=e.clientY;h0=st.offsetHeight;try{gr.setPointerCapture(e.pointerId);}catch(_){}});
@@ -2039,9 +2112,9 @@ function fingerBuf(f){const sr=ctx.sampleRate,key=sr+':'+Math.round(f*100);if(fi
 let bassLastN=null,bassPage=0,bassPH=-1,bassLv=0,bassPk=0,bassZ=0;const bassBuf=new Float32Array(2048);
 const bassSat=(()=>{const c=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/2047*2-1;c[i]=Math.tanh(3.6*x)/Math.tanh(3.6);}return c;})();/* the 808's grit: hard enough to be heard on a phone speaker */
 /* one bass voice at a time: a new note cuts the last one; the 808 glides from a note that is still sounding */
-function bassNote(n,t,dur){
+function bassNote(n,t,dur,vel,ct){
   if(!ctx||!trackG[4])return null;
-  const f=440*Math.pow(2,(n-69+(S.bass.tune||0)/100)/12),snd=S.bass.snd,vol=S.bass.vol/100*0.85,out=ctx.createGain(),src=[];
+  const f=440*Math.pow(2,(n-69+((S.bass.tune||0)+(ct||0))/100)/12),snd=S.bass.snd,vol=S.bass.vol/100*0.85*velGain(vel),out=ctx.createGain(),src=[];
   const prev=bassV&&!bassV.done&&bassV.end>t?bassV:null;if(bassV)bassEnd(bassV,t,bassFade(bassV.f));
   const osc=(type,fq)=>{const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(fq,t);src.push(o);return o;};
   let A=0.005,Rl=0.12;/* SUB and 808 fade out gently: on a phone speaker a quick fade of a deep note is heard as a click */
@@ -2179,15 +2252,31 @@ function bassDown(n){if(S.bass.quant&&!inScale(n))return null;audioReady();if(!c
 function bassUp(h){if(!h)return;if(ctx&&h.v&&bassV===h.v)bassEnd(h.v,ctx.currentTime,0.03);
   if(h.rec){const r=h.rec,b=nearestSched(),L=blen(r.p);let l=Math.round((b.t-r.g)/playStep());l=Math.max(1,Math.min(L,l));
     const c=S.bassPat[r.p][r.s];if(c&&c.n===h.n)c.l=l;if(bassRec===r)bassRec=null;save();renderBassLane();}}
-function randView(force){
-  const P=S.patterns[curPat]||[],playsT=[0,1,2,3].filter(t=>P[t]&&P[t].some(c=>cellEvs(c).length));
-  const r=Math.random(),opts=r<0.35?'mix':r<0.6?'focus':r<0.85?1:4;
-  if(!force&&opts===rv.v&&opts!=='mix'&&opts!=='focus')return randView(false);
+/* favorites: a track's level is its own, or the highest of the favored pads it plays in this pattern.
+   A favorite comes up 3 times as often as the rest, a star 6 times, and RANDOM stays on them longer */
+const FAV_W=[1,3,6],FAV_HOLD=[1,1.5,2];
+const anyFav=()=>S.rnd.tf.some(x=>x)||S.padFav.some(x=>x);
+function trackLvl(t,P){let l=S.rnd.tf[t]||0;if(P&&P[t])P[t].forEach(c=>cellEvs(c).forEach(ev=>{l=Math.max(l,S.padFav[ev.pad]||0);}));return l;}
+function randView(force,pickT){
+  const P=S.patterns[curPat]||[],playsT=[0,1,2,3].filter(t=>P[t]&&P[t].some(c=>cellEvs(c).length)),fav=anyFav();
+  const r=Math.random(),opts=pickT!=null?'focus':fav?(r<0.3?'mix':r<0.7?'focus':r<0.85?1:4):(r<0.35?'mix':r<0.6?'focus':r<0.85?1:4);
+  if(!force&&pickT==null&&opts===rv.v&&opts!=='mix'&&opts!=='focus')return randView(false);
   rv.v=opts;rv.lay=LAYOUTS[Math.floor(Math.random()*LAYOUTS.length)][0];
-  rv.t=playsT.length?playsT[Math.floor(Math.random()*playsT.length)]:selTrack;rv.last=performance.now();}
-/* on each beat there is a chance to jump; it always jumps after two bars without one */
-function randBeat(u){if(view!=='rand'||u.s%4)return;const bar=4*(60/S.bpm);
-  if(Math.random()<0.35||performance.now()-rv.last>bar*2000)randView(false);}
+  if(pickT!=null)rv.t=pickT;
+  else if(playsT.length){const w=playsT.map(t=>FAV_W[trackLvl(t,P)]);let k=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<w.length-1&&(k-=w[i])>0)i++;rv.t=playsT[i];}
+  else rv.t=selTrack;
+  rv.lvl=opts==='focus'?trackLvl(rv.t,P):0;rv.last=performance.now();rv.bars=0;}
+/* RANDOM only cuts on the first beat of a bar: never before the shortest hold, always by the longest,
+   in between a coin toss each bar (about every 2 bars) */
+const RSPD={slow:[2,8,.35],med:[1,4,.5],fast:[1,2,.75]};
+function randBeat(u){if(view!=='rand'||u.s%4)return;
+  const [mn0,mx0,ch]=RSPD[S.rnd.spd]||RSPD.med,k=FAV_HOLD[rv.lvl],mn=Math.ceil(mn0*k),mx=Math.ceil(mx0*k);
+  /* cut on hit: a favored pad landing on a beat pulls RANDOM onto its track, once the shortest hold has passed */
+  if(rv.bars>=mn&&S.padFav.some(x=>x)){const P=S.patterns[u.p]||[];let best=-1,bl=0;
+    for(let t=0;t<4;t++){if(!P[t])continue;cellEvs(P[t][tIdx(u.p,t,u.s)]).forEach(ev=>{const l=S.padFav[ev.pad]||0;if(l>bl||(l&&l===bl&&Math.random()<.5)){bl=l;best=t;}});}
+    if(best>=0&&!(rv.v==='focus'&&rv.t===best)&&Math.random()<(bl>1?.9:.6)){randView(false,best);return;}}
+  if(u.s%16)return;rv.bars++;
+  if(rv.bars>=mx||(rv.bars>=mn&&Math.random()<ch))randView(false);}
 function bassStep(u){if(!S.bass.on)return;const L=blen(u.p);bassPH=u.p===editPat?u.s%L:-1;
   if(playing&&bassPH>=0){const pg=Math.floor(bassPH/16);if(pg!==bassPage){bassPage=pg;}}renderBassLane();}
 function renderBassLane(){
@@ -2195,7 +2284,8 @@ function renderBassLane(){
   if(bassPage>=pages)bassPage=0;$('bPg').textContent=(bassPage+1)+'/'+pages;
   /* which steps are held by an earlier note */
   const tail=new Array(L).fill(false);for(let i=0;i<L;i++){const c=row[i];if(c)for(let k=1;k<c.l&&i+k<L;k++){if(row[i+k])break;tail[i+k]=true;}}
-  [...lane.children].forEach((b,k)=>{const i=bassPage*16+k,c=row[i];b.className=c?'nt':tail[i]?'tl':'';b.textContent=c?noteName(c.n):'';b.classList.toggle('ph',i===bassPH);});
+  [...lane.children].forEach((b,k)=>{const i=bassPage*16+k,c=row[i];b.className=c?'nt':tail[i]?'tl':'';b.textContent=c?noteName(c.n):'';b.classList.toggle('ph',i===bassPH);
+    const lo=c&&c.v!=null&&c.v<100?c.v:100;b.classList.toggle('vl',lo<100);b.classList.toggle('tn',!!(c&&c.t));if(lo<100)b.style.setProperty('--v',lo/100);});
 }
 function renderBass(){
   const on=!!S.bass.on;$('secBass').classList.toggle('hidden',!on);renderTfx();if($('trkE'))$('trkE').classList.toggle('hidden',!on);if(!on)return;
@@ -2239,12 +2329,14 @@ function buildBass(){
   /* TUNE: up to half a semitone either way; a held note follows while you slide, double tap the number to reset */
   $('bTune').oninput=e=>{pushUndo('btune');S.bass.tune=+e.target.value;save();$('oBTune').textContent=tuneTxt();
     if(ctx&&bassV&&!bassV.done){const f=440*Math.pow(2,(bassV.n-69+S.bass.tune/100)/12);bassV.src.forEach(o=>{if(o.frequency&&o.frequency.value>20)o.frequency.setTargetAtTime(o.type==='triangle'?f*2:f,ctx.currentTime,0.02);});}};
-  {let lt=0;$('oBTune').addEventListener('pointerdown',()=>{const n=performance.now();if(n-lt<320){pushUndo();S.bass.tune=0;save();renderBass();}lt=n;});}
   holdToClear($('bClr'),700,()=>{pushUndo();S.bassPat[editPat]=[];save();renderBassLane();});
+  const setBassMode=m=>{bassMode=bassMode===m?null:m;$('bVel').classList.toggle('on',bassMode==='vel');$('bTn').classList.toggle('on',bassMode==='tune');$('secBass').classList.toggle('vMode',!!bassMode);};
+  $('bVel').onclick=()=>setBassMode('vel');$('bTn').onclick=()=>setBassMode('tune');
   /* steps: tap an empty step to put the last note there, tap a note to remove it, hold a note to change its note and length */
   const lane=$('bLane');
   for(let k=0;k<16;k++){const b=document.createElement('button');let tm=null,held=false;
     b.onpointerdown=e=>{e.preventDefault();held=false;clearTimeout(tm);const i=bassPage*16+k;
+      if(bassMode){held=true;(bassMode==='vel'?openBassVel:openBassTune)(i);return;}
       if(S.bassPat[editPat][i])tm=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}bassEditStep(i);},450);};
     b.onpointerup=()=>{clearTimeout(tm);if(held)return;const i=bassPage*16+k,row=S.bassPat[editPat];pushUndo();
       if(row[i])row[i]=null;else{const n=bassLastN!=null?bassLastN:quantNote(bassLow()+S.bass.root);row[i]={n,l:1};
@@ -2258,6 +2350,24 @@ function buildBass(){
     h3.addEventListener('contextmenu',e=>e.preventDefault());}
   renderBass();
 }
+/* bass velocity: the same VELOCITY window as the sequencer, one slider for the note on that step */
+let bassMode=null;/* 'vel' or 'tune': a tap on a note opens its window */
+function openBassVel(i){const c=S.bassPat[editPat][i];if(!c)return;
+  const box=velPop('VELOCITY · BASS STEP '+(i%16+1)+(S.bassLen[editPat]>1?' BAR '+(Math.floor(i/16)+1):''));
+  velSlider(box,noteName(c.n),COL.air,()=>c.v==null?100:c.v,v=>{if(v==null)delete c.v;else c.v=v;renderBassLane();});}
+/* bass note tune: the same window with one horizontal slider, -50 to +50 cents on top of the track's TUNE. Double tap the number for 0 */
+function openBassTune(i){const c=S.bassPat[editPat][i];if(!c)return;
+  const box=velPop('TUNE · BASS STEP '+(i%16+1)+(S.bassLen[editPat]>1?' BAR '+(Math.floor(i/16)+1):'')),w=document.createElement('div');w.className='hsl';
+  w.innerHTML='<div class="tr"><div class="mid"></div><div class="fl"></div><div class="tp"></div><b class="pn">'+noteName(c.n)+'</b></div><output></output>';
+  const tr=w.querySelector('.tr'),fl=w.querySelector('.fl'),tp=w.querySelector('.tp'),out=w.querySelector('output');
+  const show=()=>{const v=c.t||0;fl.style.left=(50+Math.min(0,v))+'%';fl.style.width=Math.abs(v)+'%';tp.style.left=(50+v)+'%';out.textContent=(v>0?'+':'')+v+' c';};
+  const setX=x=>{const r=tr.getBoundingClientRect();let v=Math.round(((x-r.left)/r.width)*100-50);v=Math.max(-50,Math.min(50,v));if(v)c.t=v;else delete c.t;show();renderBassLane();};
+  tr.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{tr.setPointerCapture(e.pointerId);}catch(_){}setX(e.clientX);
+    const mv=m=>setX(m.clientX),up=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',up);tr.removeEventListener('pointercancel',up);save();};
+    tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);});
+  {let lt=0;out.addEventListener('pointerdown',()=>{const n=performance.now();if(n-lt<320){delete c.t;save();show();renderBassLane();}lt=n;});}
+  {let lt=0;tr.addEventListener('pointerdown',()=>{const n=performance.now();if(n-lt<320){delete c.t;save();show();renderBassLane();lt=0;}else lt=n;});}
+  show();box.appendChild(w);}
 function bassEditStep(i){const c=S.bassPat[editPat][i];if(!c)return;
   const notes=[];for(let n=bassLow();n<=bassLow()+12;n++)if(!S.bass.quant||inScale(n))notes.push(n);
   openPick('NOTE',notes.map(n=>[noteName(n),()=>{pushUndo();c.n=n;bassLastN=n;save();renderBassLane();
@@ -2326,7 +2436,6 @@ function buildMst(){
 /* M buttons: tap mutes or unmutes that track. Hold one to SOLO it (every other track muted); tap (or hold) the S again to put
    every mute back the way it was. Holding another M while soloed moves the solo there */
 let solo=null;/* {t, prev: mutes before the solo} */
-const liveTracks=()=>S.bass.on?[0,1,2,3,4]:[0,1,2,3];
 function setMute(t,on){if(t===4)bassMute(on);else{muted[t]=on;renderTracks();}}
 function unsolo(){const p=solo.prev;solo=null;liveTracks().forEach(k=>setMute(k,!!p[k]));toast('SOLO OFF',900);renderTracks();}
 function muteBtn(m,t){let tm=null,held=false;
@@ -2358,7 +2467,7 @@ function buildUI(){
   for(let s=0;s<16;s++){const b=document.createElement('button');if(s%4===0)b.classList.add('beat');stepPress(b,s);$('steps').append(b);stepEls.push(b);}
   for(let i=0;i<16;i++){const b=document.createElement('button');b.className='pad';b.innerHTML='<span class="n"></span><span class="i"></span><span class="k"></span>';b.onpointerdown=e=>{e.preventDefault();if(clearMode){clearPad(bank*16+i);return;}if(recHeld){const ep=keys?selPad:bank*16+i;b._ep=ep;eraseStart(ep);return;}b._u=tapPad(i);dragDown(e,i);};
     b.onpointermove=e=>dragMove(e,i);
-    b.onpointerup=e=>{if(b._ep!=null){eraseEnd(b._ep);b._ep=null;return;}dragUp(e,i);endLive(i);};
+    b.onpointerup=()=>{if(b._ep!=null){eraseEnd(b._ep);b._ep=null;return;}dragUp();endLive(i);};
     b.onpointercancel=()=>{if(b._ep!=null){eraseEnd(b._ep);b._ep=null;return;}dragCancel();endLive(i);untap(b._u);b._u=null;};
     $('pads').append(b);padEls.push(b);}
   FXL.forEach(([k,l])=>{
@@ -2462,21 +2571,26 @@ function setStepMode(m){stepMode=stepMode===m?null:m;if(stepMode!=='nudge')nudSe
   $('secSeq').classList.toggle('vMode',stepMode==='vel');$('secSeq').classList.toggle('eMode',stepMode==='erase');}
 function eraseStep(gi){const row=S.patterns[editPat][selTrack],evs=cellEvs(row[gi]);if(!evs.length)return;
   pushUndo();row[gi]=packCell(evs.slice(0,-1).map(e=>({...e})));if(!row[gi])nudSel.delete(gi);save();renderSteps();renderPats();}
-let velGi=-1;
-function openVel(gi){const row=S.patterns[editPat][selTrack],evs=cellEvs(row[gi]);if(!evs.length)return;velGi=gi;
-  $('velTitle').textContent='VELOCITY · '+TL[selTrack]+' STEP '+(gi%16+1)+(tbars(editPat,selTrack)>1?' BAR '+(Math.floor(gi/16)+1):'');
-  const box=$('velSl');box.innerHTML='';pushUndo();
-  evs.forEach((ev,k)=>{const p=pads[ev.pad],c0=p?CATS[p.cat].c:COL.air,col=c0===COL.ink?COL.air:c0,w=document.createElement('div');w.className='vsl';
-    w.innerHTML='<output></output><div class="tr"><div class="fl"></div><div class="tp"></div><b class="pn">'+(Math.floor(ev.pad/16)===bank?padTag(ev.pad):padLabel(ev.pad))+'</b></div>';
-    const tr=w.querySelector('.tr'),fl=w.querySelector('.fl'),tp=w.querySelector('.tp'),out=w.querySelector('output'),pn=w.querySelector('.pn');fl.style.background=col;pn.style.color=lightCol(col)?COL.ink:'#fff';
-    const show=()=>{const v=ev.v==null?100:ev.v;fl.style.height=v+'%';tp.style.bottom='calc('+v+'% - 2px)';out.textContent=v;};
-    const setY=y=>{const r=tr.getBoundingClientRect();let v=Math.round((1-(y-r.top)/r.height)*100);v=Math.max(1,Math.min(100,v));if(v>=100)delete ev.v;else ev.v=v;show();renderSteps();};
-    tr.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{tr.setPointerCapture(e.pointerId);}catch(_){}setY(e.clientY);
-      const mv=m=>setY(m.clientY),up=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',up);tr.removeEventListener('pointercancel',up);save();
-        if(!playing&&ctx){trigger(selTrack,ev.pad,ev.semi,ctx.currentTime+0.01,true,ev.v);}};
-      tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);});
-    show();box.appendChild(w);});
-  $('velWin').classList.remove('hidden');}
+/* the VELOCITY window (also used by the bass's V and tuning fork): set its title, clear it, one undo step for the visit */
+function velPop(title){$('velTitle').textContent=title;const box=$('velSl');box.innerHTML='';pushUndo();$('velWin').classList.remove('hidden');return box;}
+/* one upright velocity slider, 1 to 100 (100 is stored as no value) */
+function velSlider(box,label,col,get,set,end){const w=document.createElement('div');w.className='vsl';
+  w.innerHTML='<output></output><div class="tr"><div class="fl"></div><div class="tp"></div><b class="pn"></b></div>';
+  const tr=w.querySelector('.tr'),fl=w.querySelector('.fl'),tp=w.querySelector('.tp'),out=w.querySelector('output'),pn=w.querySelector('.pn');
+  pn.textContent=label;fl.style.background=col;pn.style.color=lightCol(col)?COL.ink:'#fff';
+  const show=()=>{const v=get();fl.style.height=v+'%';tp.style.bottom='calc('+v+'% - 2px)';out.textContent=v;};
+  const setY=y=>{const r=tr.getBoundingClientRect();let v=Math.round((1-(y-r.top)/r.height)*100);v=Math.max(1,Math.min(100,v));set(v>=100?null:v);show();};
+  let lt=0;
+  tr.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{tr.setPointerCapture(e.pointerId);}catch(_){}
+    const n=performance.now();if(n-lt<320){lt=0;set(null);show();save();return;}lt=n;setY(e.clientY);
+    const mv=m=>{lt=0;setY(m.clientY);},up=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',up);tr.removeEventListener('pointercancel',up);save();if(end)end();};
+    tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);});
+  show();box.appendChild(w);}
+function openVel(gi){const row=S.patterns[editPat][selTrack],evs=cellEvs(row[gi]);if(!evs.length)return;
+  const box=velPop('VELOCITY · '+TL[selTrack]+' STEP '+(gi%16+1)+(tbars(editPat,selTrack)>1?' BAR '+(Math.floor(gi/16)+1):''));
+  evs.forEach(ev=>{const p=pads[ev.pad],c0=p?CATS[p.cat].c:COL.air,col=c0===COL.ink?COL.air:c0;
+    velSlider(box,Math.floor(ev.pad/16)===bank?padTag(ev.pad):padLabel(ev.pad),col,()=>ev.v==null?100:ev.v,
+      v=>{if(v==null)delete ev.v;else ev.v=v;renderSteps();},()=>{if(!playing&&ctx)trigger(selTrack,ev.pad,ev.semi,ctx.currentTime+0.01,true,ev.v);});});}
 function tapStep(s){
   if(skipEdit>=0){toggleSkip(s);return;}
   initAudio();if(!hasPads())return;
@@ -2620,12 +2734,12 @@ function renderTfx(){
   const box=$('tfxAmts');if(!box)return;box.innerHTML='';
   const slid=(t,k,lab,fmt,undo)=>{const row=document.createElement('div');row.className='ctl';
     row.innerHTML='<label>'+lab+'</label><input type="range" min="0" max="100" step="1"><output></output>';
-    const inp=row.querySelector('input'),out=row.querySelector('output');inp.value=tAmt(t,k);const show=()=>{out.textContent=fmt(tAmt(t,k));};
+    const inp=row.querySelector('input'),out=row.querySelector('output');inp.defaultValue=k==='PANR'?36:50;inp.value=tAmt(t,k);const show=()=>{out.textContent=fmt(tAmt(t,k));};
     inp.oninput=()=>{pushUndo(undo+t+k);S.trackFxAmt[t][k]=+inp.value;save();applyTrackFx(t);show();};show();return row;};
   S.trackFx[tfxEdit].forEach(k=>{const t=tfxEdit,d=TFX.find(x=>x[0]===k),row=document.createElement('div');row.className='ctl';
     if(k==='PAN'){row.className='ctl2';row.append(slid(t,'PANR','RATE',v=>panIv(v)[0],'tamt'),slid(t,'PAN','AMOUNT',v=>v+'%','tamt'));box.appendChild(row);return;}
     row.innerHTML='<label>'+d[2]+'</label><input type="range" min="0" max="100" step="1"><output></output>';
-    const inp=row.querySelector('input'),out=row.querySelector('output');inp.value=tAmt(t,k);
+    const inp=row.querySelector('input'),out=row.querySelector('output');inp.defaultValue=50;inp.value=tAmt(t,k);
     const show=()=>{const v=tAmt(t,k);out.textContent=k==='LCUT'?Math.round(40*Math.pow(2,v/100*5.3))+'Hz':k==='HCUT'?(20000*Math.pow(2,-v/100*5.3)/1000).toFixed(1)+'k':(k==='LBST'||k==='HBST')?'+'+(v/100*12).toFixed(1)+'dB':v+'%';};
     inp.oninput=()=>{pushUndo('tamt'+t+k);S.trackFxAmt[t][k]=+inp.value;save();applyTrackFx(t);show();};show();box.appendChild(row);});
   const lv=slid(tfxEdit,'LVL','LEVEL',v=>{const d=(v-50)*0.24;return (d>0?'+':'')+d.toFixed(1)+'dB';},'tlvl');lv.classList.add('tlvl');box.appendChild(lv);
@@ -2744,7 +2858,7 @@ function dragCancel(){
   if(pdOver){pdOver.classList.remove('dropT');pdOver=null;}
   padEls.forEach(x=>x.classList.remove('lift'));pd=null;if($('padDelZ'))delZone(false);
 }
-function dragUp(e,i){
+function dragUp(){
   const d=pd;dragCancel();
   if(d&&d.lifted&&d.del){clearPad(d.src);toast('Deleted pad '+padLabel(d.src)+'. Undo brings it back.',1600);return;}
   if(!d||!d.lifted||d.tgt==null)return;
@@ -2837,7 +2951,7 @@ function pageDown(i){
   viewPage=i;renderSteps();setPlayhead(playing&&playPage===i?curStep:-1);
   pgT=setTimeout(()=>{skipEdit=i;viewPage=i;pushUndo();try{navigator.vibrate&&navigator.vibrate(20);}catch(_){}renderSteps();},450);
 }
-function pageUp(i){clearTimeout(pgT);}
+function pageUp(){clearTimeout(pgT);}
 function toggleSkip(s){
   const p=editPat,g=viewPage*16+s,a=S.skip[p],k=a.indexOf(g);
   if(k>=0)a.splice(k,1);
@@ -2846,7 +2960,7 @@ function toggleSkip(s){
 }
 function renderPages(){
   const n=tbars(editPat,selTrack),el=$('pages'),tl=S.trkLen[editPat],same=tl.every(x=>x===tl[0]);$('bLen').textContent='LNGTH '+(same?'':TL[selTrack]+' ')+n;
-  if(el.childElementCount!==n){el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('button');b.textContent=i+1;b.onpointerdown=e=>{e.preventDefault();pageDown(i);};b.onpointerup=b.onpointercancel=()=>pageUp(i);el.appendChild(b);}}
+  if(el.childElementCount!==n){el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('button');b.textContent=i+1;b.onpointerdown=e=>{e.preventDefault();pageDown(i);};b.onpointerup=b.onpointercancel=()=>pageUp();el.appendChild(b);}}
   [...el.children].forEach((b,i)=>{
     const sk=S.skip[editPat].filter(x=>Math.floor(x/16)===i).length;
     b.textContent=skipEdit===i?(16-sk)+' STEPS':sk?(i+1)+' · '+(16-sk):String(i+1);
@@ -2859,7 +2973,7 @@ function renderChain(){
 function renderTransport(){
   $('bPlay').innerHTML=playing?ICON_STOP:ICON_PLAY;$('bPlay').classList.toggle('on',playing);$('bMet').classList.toggle('on',!!UI.metro);
   $('bRec').classList.toggle('on',recArm);$('bKeys').classList.toggle('on',keys);
-  $('bView').innerHTML=(view==='focus'?ICON_EYE_FOCUS:view==='rand'?ICON_EYE_ROLL:ICON_EYE)+'<span class="vb">'+(view==='mix'?'MIX':view==='focus'?TL[selTrack]:view==='rand'?'RND':view)+'</span>';$('bView').classList.toggle('focus',view==='focus');$('bpmV').textContent=S.bpm;$('gBpm').value=S.bpm;$('oBpm').textContent=S.bpm;
+  $('bView').innerHTML=(view==='focus'?ICON_EYE_FOCUS:view==='rand'?ICON_EYE_ROLL:ICON_EYE)+'<span class="vb">'+(view==='mix'?'MIX':view==='focus'?TL[selTrack]:view==='rand'?'RND':view)+'</span>';$('bView').classList.toggle('focus',view==='focus');$('bView').classList.toggle('fav',anyFav());$('bpmV').textContent=S.bpm;$('gBpm').value=S.bpm;$('oBpm').textContent=S.bpm;
   $('gSw').value=Math.round(S.swing*100);$('oSw').textContent=Math.round(S.swing*100)+'%';$('eFmt').value=S.format;
 }
 /* ---------- pad looper: PAD EDIT shows the selected pad as a loop on its whole video, Loop Lock style.
@@ -3101,20 +3215,35 @@ const isText=el=>el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|se
 document.addEventListener('selectstart',e=>{if(!isText(e.target))e.preventDefault();},true);
 document.addEventListener('contextmenu',e=>{if(!isText(e.target))e.preventDefault();},true);
 /* sliders: grab anywhere on the track, not only the knob. A sideways move drags it from where your finger is,
-   a tap jumps it there, an up or down move scrolls the page and leaves the slider alone */
+   a tap jumps it there, an up or down move scrolls the page and leaves the slider alone.
+   The phone's own slider is switched off (it moved the knob too, so the two fought and the knob jumped back and forth);
+   that also stops the page scrolling by itself, so an up or down move scrolls it here, with a little glide when you let go */
+document.addEventListener('touchstart',e=>{const r=e.target;if(r instanceof HTMLInputElement&&r.type==='range')e.preventDefault();},{passive:false,capture:true});
+/* every slider: a double tap on it, or on its number, puts it back to its default */
+function resetRange(r){if(r._reset){r._reset();return;}r.value=r.defaultValue;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));
+  try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}}
+document.addEventListener('dblclick',e=>{const r=e.target;if(r instanceof HTMLInputElement&&r.type==='range'&&!r.disabled)resetRange(r);});
+{let lt=0,lo=null;document.addEventListener('pointerdown',e=>{const o=e.target.closest&&e.target.closest('.ctl output');if(!o)return;
+  const r=o.parentElement.querySelector('input[type=range]');if(!r||r.disabled)return;const n=performance.now();if(lo===o&&n-lt<320){resetRange(r);lt=0;lo=null;}else{lt=n;lo=o;}});}
+const scrollerOf=el=>{for(let x=el.parentElement;x&&x!==document.body;x=x.parentElement){const o=getComputedStyle(x).overflowY;if((o==='auto'||o==='scroll')&&x.scrollHeight>x.clientHeight+1)return x;}return document.scrollingElement||document.documentElement;};
 document.addEventListener('pointerdown',e=>{const r=e.target;if(!(r instanceof HTMLInputElement)||r.type!=='range'||r.disabled||e.pointerType==='mouse')return;
   e.preventDefault();/* the slider waits to see which way the finger goes before it moves */
-  const st={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,v0:r.value};
+  const st={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,v0:r.value,sc:null,ly:0,lt:0,vy:0};
   const setFrom=x=>{const b=r.getBoundingClientRect(),min=r.min===''?0:+r.min,max=r.max===''?100:+r.max,step=r.step==='any'?0:(+r.step||1);
     let v=min+(max-min)*Math.min(1,Math.max(0,(x-b.left-10)/Math.max(1,b.width-20)));if(step)v=Math.round((v-min)/step)*step+min;v=+v.toFixed(6);
     if(String(v)!==r.value){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));}};
   const end=()=>{removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',scroll,true);};
-  /* the page scrolled instead: put the slider back exactly where it was (some phones jump it on touch) */
-  const scroll=()=>{end();const back=()=>{if(r.value!==st.v0){r.value=st.v0;r.dispatchEvent(new Event('input',{bubbles:true}));}};back();setTimeout(back,0);setTimeout(back,120);};
+  /* the touch was taken away: the slider stays exactly where it was */
+  const scroll=()=>{end();if(r.value!==st.v0){r.value=st.v0;r.dispatchEvent(new Event('input',{bubbles:true}));}};
   const mv=ev=>{if(ev.pointerId!==st.id)return;const dx=ev.clientX-st.x,dy=ev.clientY-st.y;
-    if(!st.drag){if(Math.abs(dx)>5&&Math.abs(dx)>=Math.abs(dy)){st.drag=true;try{r.setPointerCapture(st.id);}catch(_){}}else if(Math.abs(dy)>8){scroll();return;}else return;}
+    if(st.sc){const now=performance.now(),d=ev.clientY-st.ly;st.sc.scrollTop-=d;st.vy=d/Math.max(1,now-st.lt);st.ly=ev.clientY;st.lt=now;ev.preventDefault();return;}
+    if(!st.drag){if(Math.abs(dx)>5&&Math.abs(dx)>=Math.abs(dy)){st.drag=true;try{r.setPointerCapture(st.id);}catch(_){}}
+      else if(Math.abs(dy)>8){st.sc=scrollerOf(r);st.sc.scrollTop-=dy;st.ly=ev.clientY;st.lt=performance.now();ev.preventDefault();return;}else return;}
     ev.preventDefault();setFrom(ev.clientX);};
-  const up=ev=>{if(ev.pointerId!==st.id)return;if(!st.drag)setFrom(ev.clientX);r.dispatchEvent(new Event('change',{bubbles:true}));end();};
+  const up=ev=>{if(ev.pointerId!==st.id)return;end();
+    if(st.sc){let v=st.vy*16;const sc=st.sc,glide=()=>{if(Math.abs(v)<0.5)return;sc.scrollTop-=v;v*=0.94;requestAnimationFrame(glide);};if(performance.now()-st.lt<80)requestAnimationFrame(glide);return;}
+    if(!st.drag){const n=performance.now();if(n-(r._lt||0)<320){r._lt=0;resetRange(r);return;}r._lt=n;setFrom(ev.clientX);}else r._lt=0;
+    r.dispatchEvent(new Event('change',{bubbles:true}));};
   addEventListener('pointermove',mv,{capture:true,passive:false});addEventListener('pointerup',up,true);addEventListener('pointercancel',scroll,true);
 },true);
 {const pops=[...document.querySelectorAll('.modal')],lock=()=>document.documentElement.classList.toggle('lock',pops.some(m=>!m.classList.contains('hidden')));
@@ -3259,7 +3388,7 @@ $('bKill').onclick=stopAll;
 /* ---------- undo ---------- */
 const undoS=[],redoS=[];let lastPush={k:null,t:0};
 function snap(){return {tv:JSON.stringify(S.tv),duck:JSON.stringify(S.duckBy),duckCfg:JSON.stringify(S.duckCfg),pat:JSON.stringify(S.patterns),len:[...S.patLen],tlen:JSON.stringify(S.trkLen),skip:JSON.stringify(S.skip),chain:[...S.chain],
-  pp:JSON.stringify({trackFx:S.trackFx,trackFxOn:S.trackFxOn,trackFxAmt:S.trackFxAmt,padChoke:S.padChoke,padSemi:S.padSemi,padVol:S.padVol,padRev:S.padRev,padFi:S.padFi,padFo:S.padFo,padDecay:S.padDecay,padMode:S.padMode,padLoop:S.padLoop,padFreeze:S.padFreeze}),
+  pp:JSON.stringify({trackFx:S.trackFx,trackFxOn:S.trackFxOn,trackFxAmt:S.trackFxAmt,padChoke:S.padChoke,padSemi:S.padSemi,padVol:S.padVol,padRev:S.padRev,padFi:S.padFi,padFo:S.padFo,padDecay:S.padDecay,padMode:S.padMode,padLoop:S.padLoop,padFreeze:S.padFreeze,padFav:S.padFav,rnd:S.rnd}),
   bass:JSON.stringify({bass:S.bass,bassPat:S.bassPat,bassLen:S.bassLen,patLen:S.patLen}),
   pads:[...pads],srcs:sources.map(x=>({id:x.id,slip:x.slip||0})),srcList:[...sources]};}
 function pushUndo(k){
@@ -3268,7 +3397,7 @@ function pushUndo(k){
   lastPush={k,t:n};undoS.push(snap());if(undoS.length>60)undoS.shift();redoS.length=0;renderUndo();
 }
 function restore(x){
-  if(x.tv)S.tv=JSON.parse(x.tv);fixTv();if(x.duck)S.duckBy=JSON.parse(x.duck);if(x.duckCfg)S.duckCfg=JSON.parse(x.duckCfg);fixDuck();S.patterns=JSON.parse(x.pat);S.patLen=[...x.len];S.trkLen=x.tlen?JSON.parse(x.tlen):null;fixTrkLen();S.skip=x.skip?JSON.parse(x.skip):Array.from({length:16},()=>[]);S.chain=[...x.chain];Object.assign(S,JSON.parse(x.pp));if(x.bass)Object.assign(S,JSON.parse(x.bass));fixTrackFx();fixBass();for(let t=0;t<5;t++)applyTrackFx(t);
+  if(x.tv)S.tv=JSON.parse(x.tv);fixTv();if(x.duck)S.duckBy=JSON.parse(x.duck);if(x.duckCfg)S.duckCfg=JSON.parse(x.duckCfg);fixDuck();S.patterns=JSON.parse(x.pat);S.patLen=[...x.len];S.trkLen=x.tlen?JSON.parse(x.tlen):null;fixTrkLen();S.skip=x.skip?JSON.parse(x.skip):Array.from({length:16},()=>[]);S.chain=[...x.chain];Object.assign(S,JSON.parse(x.pp));fixRnd();fixPadArrays();if(x.bass)Object.assign(S,JSON.parse(x.bass));fixTrackFx();fixBass();for(let t=0;t<5;t++)applyTrackFx(t);
   pads=[...x.pads];pads.forEach(p=>{if(p)p.slipTarget=null;});
   /* undo brings back videos that PURGE UNUSED took out (it never takes away a video added since) */
   if(x.srcList)x.srcList.forEach(sc=>{if(!sources.includes(sc)){sources.push(sc);sc.stored=false;try{if(sc.video&&!sc.video.isConnected)$('vHold').appendChild(sc.video);}catch(e){}if(curSrc<0)curSrc=0;}});
@@ -3323,6 +3452,7 @@ $('pFi').oninput=e=>setPadParam('padFi',+e.target.value,'fade in '+e.target.valu
 $('pFo').oninput=e=>setPadParam('padFo',+e.target.value,'fade out '+e.target.value+' ms','fo');
 $('pDec').oninput=e=>setPadParam('padDecay',+e.target.value,'decay '+e.target.value+'%','dec');
 $('pFrzPos').oninput=e=>setPadParam('padFreeze',+e.target.value,'freeze at '+e.target.value+'%','frz');
+$('pFrzPos')._reset=()=>{$('pFrzPos').value=0;setPadParam('padFreeze',-1,'freeze off');};
 const frzTog=()=>{const v=S.padFreeze[selPad]>=0?-1:+$('pFrzPos').value;setPadParam('padFreeze',v,'freeze '+(v>=0?'on':'off'));};
 $('pFrz').onclick=frzTog;bankBtn($('pFrz'),frzTog);
 
@@ -3369,15 +3499,15 @@ async function padFromRecord(rec){
   const p={buf,rbuf:reverseOf(buf),cat:m.cat||'TONE',name:m.name||undefined,len,start:m.start||0,slip:m.slip||0,srcId:null,srcName:m.srcName,srcKey:m.srcKey||null,frames,fps:frames.length/len,thumb:thumbOf(frames[0],0.6)};
   return p;/* not cached: its blobs can point into an opened file or the phone's storage, which iPhone may stop letting us read later */
 }
-function stateJSON(){return {bpm:S.bpm,swing:S.swing,format:S.format,trackFx:S.trackFx,trackFxOn:S.trackFxOn,trackFxAmt:S.trackFxAmt,tv:S.tv,duckBy:S.duckBy,duckCfg:S.duckCfg,mst:S.mst,bass:S.bass,bassPat:S.bassPat,bassLen:S.bassLen,patterns:S.patterns,patLen:S.patLen,trkLen:S.trkLen,skip:S.skip,chain:S.chain,padChoke:S.padChoke,padSemi:S.padSemi,padVol:S.padVol,padRev:S.padRev,padFi:S.padFi,padFo:S.padFo,padDecay:S.padDecay,padMode:S.padMode,padLoop:S.padLoop,padFreeze:S.padFreeze};}
+function stateJSON(){return {bpm:S.bpm,swing:S.swing,format:S.format,trackFx:S.trackFx,trackFxOn:S.trackFxOn,trackFxAmt:S.trackFxAmt,tv:S.tv,duckBy:S.duckBy,duckCfg:S.duckCfg,mst:S.mst,bass:S.bass,bassPat:S.bassPat,bassLen:S.bassLen,patterns:S.patterns,patLen:S.patLen,trkLen:S.trkLen,skip:S.skip,chain:S.chain,padChoke:S.padChoke,padSemi:S.padSemi,padVol:S.padVol,padRev:S.padRev,padFi:S.padFi,padFo:S.padFo,padDecay:S.padDecay,padMode:S.padMode,padLoop:S.padLoop,padFreeze:S.padFreeze,padFav:S.padFav,rnd:S.rnd};}
 function applyState(st){
-  const keys=['bpm','swing','format','trackFx','trackFxOn','trackFxAmt','tv','duckBy','duckCfg','mst','bass','bassPat','bassLen','patterns','patLen','trkLen','skip','chain','padChoke','padSemi','padVol','padRev','padFi','padFo','padDecay','padMode','padLoop','padFreeze'];
-  keys.forEach(k=>{if(st[k]!=null)S[k]=st[k];});
+  const keys=['bpm','swing','format','trackFx','trackFxOn','trackFxAmt','tv','duckBy','duckCfg','rnd','mst','bass','bassPat','bassLen','patterns','patLen','trkLen','skip','chain','padChoke','padSemi','padVol','padRev','padFi','padFo','padDecay','padMode','padLoop','padFreeze','padFav'];
+  S.rnd=null;S.padFav=null;keys.forEach(k=>{if(st[k]!=null)S[k]=st[k];});
   fixPadArrays();loopMigrate();
   S.patterns.forEach(P=>P.forEach(t=>{while(t.length<MAXST)t.push(null);}));
   if(!Array.isArray(S.patLen)||S.patLen.length!==16)S.patLen=Array(16).fill(1);
   if(!Array.isArray(S.skip)||S.skip.length!==16)S.skip=Array.from({length:16},()=>[]);
-  fixTrkLen();fixTv();fixDuck();fixMst();applyMst();renderMst();
+  fixTrkLen();fixTv();fixDuck();fixRnd();fixMst();applyMst();renderMst();
   fixPadArrays();fixTrackFx();fixBass();
   for(let t=0;t<5;t++)applyTrackFx(t);viewPage=0;save();applyFormat();
 }
@@ -3427,7 +3557,7 @@ async function openZip(file){
   const tail=Math.min(file.size,65557),tb=new DataView(await file.slice(file.size-tail).arrayBuffer());let e=-1;
   for(let i=tail-22;i>=0;i--)if(tb.getUint32(i,true)===0x06054b50){e=i;break;}
   if(e<0)throw new Error('not a zip');
-  const n=tb.getUint16(e+10,true),cs=tb.getUint32(e+12,true),co=tb.getUint32(e+16,true),cdv=new DataView(await file.slice(co,co+cs).arrayBuffer()),td=new TextDecoder(),map=new Map();let p=0,packed=false;
+  const cs=tb.getUint32(e+12,true),co=tb.getUint32(e+16,true),cdv=new DataView(await file.slice(co,co+cs).arrayBuffer()),td=new TextDecoder(),map=new Map();let p=0,packed=false;
   /* walk the whole list by its size, not its count (samples zips from 0.5.20 wrote a count of 0) */
   for(let k=0;p+46<=cs&&cdv.getUint32(p,true)===0x02014b50;k++){const m=cdv.getUint16(p+10,true),sz=cdv.getUint32(p+20,true),nl=cdv.getUint16(p+28,true),xl=cdv.getUint16(p+30,true),cl=cdv.getUint16(p+32,true),lo=cdv.getUint32(p+42,true);
     const name=td.decode(new Uint8Array(cdv.buffer,p+46,nl));if(m!==0)packed=true;map.set(name,{lo,sz});p+=46+nl+xl+cl;}
@@ -3561,7 +3691,7 @@ function clearEverything(){
   if(duckMode)duckEnd();
   if(ctx){const now=ctx.currentTime;bassAll.forEach(v=>bassEnd(v,now,0.02));}
   S.bass={...BASS_DEF};S.bassPat=null;S.bassLen=null;fixBass();bassPage=0;bassLastN=null;
-  S.trackFx=null;S.trackFxOn=null;S.trackFxAmt=null;fixTrackFx();S.duckBy=null;S.duckCfg=null;fixDuck();
+  S.trackFx=null;S.trackFxOn=null;S.trackFxAmt=null;fixTrackFx();S.duckBy=null;S.duckCfg=null;fixDuck();S.rnd=null;fixRnd();if(favOpen)favEnd();
   for(let t=0;t<5;t++)applyTrackFx(t);renderTfx();
   S.mst={...MST_DEF};applyMst();renderMst();
   muted.fill(false);solo=null;renderTracks();renderBass();
@@ -3730,9 +3860,10 @@ if(Array.isArray(UI.order))UI.order.forEach(id=>{const el=$(id);if(el&&el.parent
 let pDrag=null;
 document.addEventListener('touchmove',e=>{if((pDrag&&pDrag.lifted)||(pd&&pd.armed))e.preventDefault();},{passive:false});
 document.querySelectorAll('section.panel[id]').forEach(sec=>{
-  sec.classList.toggle('min',!!UI[sec.id]);
+  /* first open: every panel but VIDEO starts folded */
+  sec.classList.toggle('min',sec.id in UI?!!UI[sec.id]:sec.id!=='secVid');
   const h3=sec.querySelector('h3');
-  h3.addEventListener('click',e=>{if(sec._skipClick){sec._skipClick=false;return;}const m=!sec.classList.contains('min');sec.classList.toggle('min',m);UI[sec.id]=m;saveUI();});
+  h3.addEventListener('click',()=>{if(sec._skipClick){sec._skipClick=false;return;}const m=!sec.classList.contains('min');sec.classList.toggle('min',m);UI[sec.id]=m;saveUI();});
   if(sec.id==='secVid'){
     /* VIDEO stays on top with the title bar and transport. Sideways on a wide screen, hold its title and drag left or right to switch columns. */
     h3.addEventListener('pointerdown',e=>{
@@ -3794,7 +3925,7 @@ function layoutCols(){
     [...panelsL.children].forEach(el=>panelsEl.appendChild(el));
   }
   const vb=$('vidBlock'),col=w&&UI.vidSide==='R'?$('colR'):$('colL');if(vb.parentNode!==col||col.firstElementChild!==vb)col.insertBefore(vb,col.firstElementChild);
-  if(window.applyStageH)applyStageH();try{window.dispatchEvent(new Event('resize'));}catch(_){}
+  if(window.applyStageH)window.applyStageH();try{window.dispatchEvent(new Event('resize'));}catch(_){}
 }
 wideMQ.addEventListener?wideMQ.addEventListener('change',layoutCols):wideMQ.addListener(layoutCols);
 window.addEventListener('orientationchange',()=>setTimeout(layoutCols,250));

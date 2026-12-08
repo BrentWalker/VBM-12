@@ -38,7 +38,6 @@ h2{font-size:11px;letter-spacing:.18em;color:var(--dim);margin:0 0 10px;font-wei
 .btn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--txt);vertical-align:1px}
 .s{color:var(--coral);border-color:rgba(220,123,120,.45)}
 .l{color:var(--blue);border-color:rgba(126,179,210,.45)}
-.k{background:rgba(124,93,72,.55);border-color:var(--earth)}
 table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px;margin-bottom:8px}
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
@@ -62,7 +61,7 @@ a{color:var(--air)}
     <rect x="0" y="12.6" width="3.3" height="3.3" rx=".7" fill="#7C5D48"/><rect x="4.2" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="8.4" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/><rect x="12.6" y="12.6" width="3.3" height="3.3" rx=".7" fill="#57556F"/></g></svg>
   <h1>VBM<b>-12</b></h1>
 </header>
-<p class="sub">Getting started · Version 0.1.14 · BeatSmith</p>
+<p class="sub">Getting started · Version 0.2.0 · BeatSmith</p>
 
 <div class="hero"><p>VBM-12 turns any video into a drum kit. Chop your clips onto pads, sequence a beat, and every hit plays its own piece of video. Export it as a music video that loops clean.</p></div>
 
@@ -137,6 +136,7 @@ a{color:var(--air)}
   <div class="card"><b>Copy a bank</b><p>Hold a bank block until it lifts, then tap another bank block with a second finger: all 16 pads and their settings are copied there. If that bank already has pads it asks first, and replaces all 16. Sequences do not change. The video is kept once and shared, so a copied bank adds very little to a saved session. Undo brings back what was there.</p></div>
   <div class="card"><b>Move a pad</b><p>Hold a pad for half a second, then drag it onto another pad. Drop it on a tiny square in the bank strip to send it to another bank, or rest on a bank block to flip to it. On an empty pad it just copies. On a filled pad, pick <span class="btn l">SWAP</span> to trade places (the beat follows, so it sounds the same) or <span class="btn">REPLACE</span> to copy it over that pad (its steps play the new sound). To delete a pad, drag it down into the red bar at the bottom of the screen. Undo brings it back.</p></div>
   <div class="card"><b>Clear</b><p>Hold the red button at the bottom of PAD BANKS and tap a bank block or a pad. Double tap the red button to keep clear mode on. Undo brings it back.</p></div>
+  <div class="card"><b>Double tap resets</b><p>Double tap any slider, or the number beside it, to put it back to its default: TEMPO to 80, swing, pitch, fades and TUNE to 0, levels and decay to where they start, track FX amounts to the middle, FREEZE off. In the VELOCITY window a double tap sets the step back to 100, and in the bass TUNE window back to 0. MASTER FX knobs reset the same way.</p></div>
   <div class="card"><b>Every clear is a hold</b><p>CLEAR (step sequencer), CLEAR TRACK, CLEAR PATTERN, CLEAR PAD, and CLEAR PATTERNS, PADS or EVERYTHING in the INIT window: hold the button and a bar runs across it. Let go early and nothing happens. Hold until it fills and it clears. Undo brings it back. EVERYTHING is a fresh start: patterns, pads and videos go, every track effect and duck is cleared, MASTER FX goes back to its defaults, and the bass goes back to its defaults and back into hiding (hold GROOVE to bring it back). Every panel folds up except VIDEO, so you land on the import screen.</p></div>
   <div class="card"><b>Tap tempo and count in</b><p>Tap the BPM number in the top bar (or <span class="btn">TAP TEMPO</span> in GROOVE) on the beat, a few times, and the tempo follows your taps. <span class="btn">COUNT IN</span> in GROOVE (on by default): with REC on, PLAY clicks one bar first, then the beat starts and recording begins.</p></div>
   <div class="card"><b>Play modes</b><p>Hitting a pad again cuts its last hit, so sounds never pile up (pads in the same MUTE GRP cut each other too). <span class="btn">ONE SHOT</span> plays the whole chop. <span class="btn">GATE</span> stops when you let go, one step in the sequencer. <span class="btn">LOOP</span> is its own switch and works with either: ONE SHOT + LOOP starts looping on a tap and stops on the next tap (in the sequencer it loops until that pad plays again), GATE + LOOP loops while you hold it (one step in the sequencer). Long pads play the real video in step with the sound.</p></div>
@@ -190,6 +190,8 @@ a{color:var(--air)}
   <div class="card"><b>SCALE</b><p>With SCALE on, keys outside the key turn gray and play nothing, so every key you can play is a different note in the key. Turn SCALE off to play all 12 notes. The red mark is the root.</p></div>
   <div class="card"><b>Record</b><p>Turn on REC and play. Notes land on the nearest step and last as long as you hold the key.</p></div>
   <div class="card"><b>Steps</b><p>The row under the keyboard is the bass for this pattern. Tap an empty step to put the last note there, tap a note to remove it, hold a note to change its note and length. Lighter steps are a note still holding. The bars button sets the bass length: 1, 2, 4 or 8 bars. Making it longer repeats what is there, and a bass longer than the pads makes the pattern that long while the pad tracks loop inside it. The page button (1/2 and so on) shows the other bars, and while playing the page always follows the playhead. MUTE silences the bass (the E in the STEP SEQUENCER track row has an M that does the same, right next to A to D), hold CLEAR to clear this pattern's bass.</p></div>
+  <div class="card"><b>V (velocity)</b><p>The V button sits before LEVEL. It works like V in the STEP SEQUENCER, for the bass only. Tap V, then tap a note to set how hard it plays (1 to 100) in the VELOCITY window. Softer notes show a small bar. Tap V again to go back to placing notes.</p></div>
+  <div class="card"><b>Tuning fork</b><p>The fork sits before TUNE and works like V, for tuning single notes. Tap the fork, then tap a note: the TUNE window has a sideways slider from 50 cents flat to 50 cents sharp, added on top of the track's TUNE. Double tap the number to set it back to 0. A retuned note shows a thin red line along its top. Only one of V or the fork is on at a time.</p></div>
   <div class="card"><b>Effects and ducking</b><p>Track E works like A to D: hold its slot in TRACK FX for drive, echo and the rest, and the ducker can duck it under your kick. It all runs through MASTER FX and into exports.</p></div>
   <div class="card"><b>TUNE</b><p>Moves the bass up to half a semitone sharp or flat (50 cents), so it sits in tune with a sample that is a little off. Slide it while holding a key to hear it move. Double tap the number to reset to 0.</p></div>
   <div class="card"><b>The string</b><p>A thin string fades in on the GROOVE title while the bass plays. Its shape is the real wave of the bass, slowed down so you can see it: SUB bends smooth, 808 flattens at the top, REZ squelches, FINGER rings like a string, and drive or ducking on track E change it too. Once the bass has notes it stays. With the bass on, the string shows on the video, or on the BASS title when VIDEO is folded. GROOVE only shows it while the bass is off, as the hint. Now and then it shows up by itself, plucks once and fades out.</p></div>
@@ -212,7 +214,8 @@ a{color:var(--air)}
     <tr><td>FOCUS</td><td>Big round eye: follows your selected track</td></tr>
     <tr><td>1</td><td>Only the latest hit</td></tr>
     <tr><td>4</td><td>One quarter per track; a track with nothing playing yet shows the VBM-16 pattern</td></tr>
-    <tr><td>RND</td><td>Rolling eye: on the beat it jumps between the views, MIX with a random layout, FOCUS on a random track that plays, the latest hit, or 4-up. It always changes at least every two bars</td></tr>
+    <tr><td>RND</td><td>Rolling eye: it jumps between the views, MIX with a random layout, FOCUS on a random track that plays, the latest hit, or 4-up. It only cuts on the first beat of a bar, about every 2 bars, never sooner than 1 bar and always by 4</td></tr>
+    <tr><td>Hold the eye</td><td>FAVORITES for RND. Speed: SLOW (about every 4 bars), MED (about 2), FAST (about 1). Tap a track or pad once for a favorite (ring), twice for a star, three times to clear. Favorites come up about 3 times as often and a star about 6 times, RANDOM stays on them longer, and a favorite pad hitting on a beat can pull the view straight to its track. CLEAR removes them all. DONE turns on RND if favorites are set. The eye's iris turns red while favorites are on. Favorites save with the session</td></tr>
   </table>
   <div class="card"><b>Track meters</b><p>Each track slot in TRACK FX has a level light along its bottom in the track color. It moves with that track's sound after its FX, so you can see what is playing and how loud.</p></div>
   <div class="card"><b>Track video</b><p>Each track has its own picture settings in VIDEO FX under TRACK VIDEO. Tap a track to switch its frame: <span class="btn">FILL</span> crops to fill (no black bars), <span class="btn">FIT</span> shows the whole frame, <span class="btn">BLUR</span> shows the whole frame over a blurred copy of itself. Hold a track for more: PLACE IN MIX (full screen, a half, a corner or a PIP box, so drums can fill the screen with vocals in a box), up to 2 FX (PUNCH, SHAKE, DRIFT, DUO, VHS), BLEND (SCREEN and MULTIPLY layer tracks over each other) and OPACITY. In FOCUS or 4-up view, drag the video to move a track's frame and pinch to zoom it; double tap resets. Past about 1.5x, the pads that track plays get sharper frames taken in the background, so a close crop stays clean (the first hit may still look soft). The FILL button above sets all 4 tracks at once.</p></div>
@@ -244,7 +247,7 @@ a{color:var(--air)}
 </section>
 
 <a class="back" href="./">OPEN VBM-12</a>
-<p class="foot">VBM-12 Version 0.1.14 · BeatSmith Media</p>
+<p class="foot">VBM-12 Version 0.2.0 · BeatSmith Media</p>
 </div>
 </body>
 </html>
