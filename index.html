@@ -233,8 +233,10 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 #lpGoS{color:var(--fire)}#lpGoE{color:var(--water)}
 .lpRow button{height:34px;padding:0;font-size:11px;display:flex;align-items:center;justify-content:center}
 .lpRow .lpStep{font-size:9px;letter-spacing:.06em}
-#pickG{display:grid;gap:6px;margin:10px 0}
-#pickG button{height:40px;font-size:11px}
+#pickG,#fitG{display:grid;gap:6px;margin:10px 0}
+.fitM{font-size:12px;line-height:1.5;margin:8px 0 0;opacity:.85}
+#fitG button:disabled{opacity:.35}
+#pickG button,#fitG button{height:40px;font-size:11px}
 #secPads .est{margin:0 0 8px}
 #ptHead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ptWave{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:10px;background:#313043;touch-action:none}
@@ -540,7 +542,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 <div class="cols"><div id="colL">
 <div id="vidBlock">
   <header>
-    <span class="forge" data-v="0.2.0">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
+    <span class="forge" data-v="0.2.1">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
     <button class="ur" id="bUndo">↶</button><button class="ur" id="bRedo">↷</button><button id="bExp">EXPORT</button>
   </header>
 
@@ -672,6 +674,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 </div></div>
 </div>
 
+<div id="fitWin" class="modal hidden"><div class="mbox"><div class="tpT" id="fitT"></div><p class="fitM" id="fitM"></p><div id="fitG"></div></div></div>
 <div id="pickWin" class="modal hidden"><div class="mbox"><div class="tpT" id="pickT"></div><div id="pickG"></div><div class="row"><button id="pickX">CANCEL</button></div></div></div>
 <div id="modal" class="modal hidden">
   <div class="mbox">
@@ -754,7 +757,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.2.0</div>
+    <div class="ver">VBM-12 · VERSION 0.2.1</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
@@ -2931,7 +2934,7 @@ function morph(){if(morphing)return;morphing=true;const to12=!UI.m12,BLANK='#010
     cs.forEach(e=>{e.style.transition='none';e.style.top='auto';e.style.bottom='-22%';e.style.height='122%';e.style.borderRadius='50% 50% 0 0/40px 40px 0 0';
       e.style.transitionDuration=(0.7+Math.random()*0.5).toFixed(2)+'s';e.style.transitionDelay=(Math.random()*0.3).toFixed(2)+'s';});
     requestAnimationFrame(()=>requestAnimationFrame(()=>cs.forEach(e=>{e.style.transitionProperty='height';e.style.transitionTimingFunction='cubic-bezier(.5,0,.2,1)';e.style.height='0';})));},d2);
-  setTimeout(()=>{o.remove();morphing=false;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},d2+1700);}
+  setTimeout(()=>{o.remove();morphing=false;if(to12&&fitCheck())return;toast(to12?'VBM-12: 12 pads a bank.':'VBM-16: 16 pads a bank.',1600);},d2+1700);}
 {const t=document.querySelector('header .forge');let tm=null;t.style.cursor='pointer';
   t.addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(tm);tm=setTimeout(morph,700);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm)));}
@@ -3719,6 +3722,40 @@ function doPurge(){const {padsOut,srcOut}=purgeScan();if(playing)stop();pushUndo
   curSrc=Math.min(curSrc,sources.length-1);if(curSrc<0&&sources.length)curSrc=0;
   trim=null;trimLoad(selPad);save();padsChanged();renderAll();
   toast('Removed '+padsOut.length+' pad'+(padsOut.length===1?'':'s')+(srcOut.length?' and '+srcOut.length+' video'+(srcOut.length>1?'s':''):'')+'. Undo brings them back.',2600);}
+/* 16 TO 12: pads in spots 13 to 16 don't fit in VBM-12.
+   Unused ones (no pattern, duck or mute group): a heads up, they stay hidden and come back in 16.
+   Used ones are a conflict: VBM-12 stays locked behind this window until they're repacked, purged, or you go back to 16. */
+function fitScan(){const {padsOut}=purgeScan(),out=new Set(padsOut),extra=[],idle=[];let used=0;
+  for(let i=0;i<NP;i++){if(!pads[i])continue;const u=!out.has(i);if(u)used++;if(i%16>=12)(u?extra:idle).push(i);}
+  const room=[];for(let i=0;i<NP;i++)if(i%16<12&&!pads[i])room.push(i);
+  return {extra,idle,used,room};}
+function fitWin(title,msg,items){$('fitT').textContent=title;$('fitM').textContent=msg;const g=$('fitG');g.innerHTML='';
+  items.forEach(([lb,fn,on,cls])=>{const b=document.createElement('button');b.textContent=lb;if(cls)b.className=cls;b.disabled=on===false;b.onclick=fn;g.appendChild(b);});
+  $('fitWin').classList.remove('hidden');}
+const fitClose=()=>$('fitWin').classList.add('hidden');
+const plural=(n,w)=>n+' '+w+(n===1?'':'S');
+function fitCheck(){if(!UI.m12){fitClose();return false;}const f=fitScan();
+  if(!f.extra.length){fitClose();
+    if(f.idle.length){fitWin('16 TO 12',plural(f.idle.length,'UNUSED PAD')+' in spots 13 to 16'+(f.idle.length===1?' stays':' stay')+' hidden in VBM-12 and come back in VBM-16.',
+      [['SAVE AS VBM FILE',()=>saveSession()],['OK',fitClose,true,'hl']]);return true;}
+    return false;}
+  if(playing)stop();
+  const over=f.used-NB*12,fits=f.extra.length<=f.room.length;
+  const msg=over>0?plural(f.used,'PAD')+(f.used===1?' is':' are')+' used in your beat and VBM-12 holds '+NB*12+'. '+plural(over,'PAD')+(over===1?' needs':' need')+' to go before VBM-12 can play. Purge, or go back to 16 to clear pads.'
+    :fits?plural(f.extra.length,'USED PAD')+(f.extra.length===1?' sits':' sit')+' in spots 13 to 16. REPACK moves them into empty spots and the beat follows.'
+    :plural(f.extra.length,'USED PAD')+(f.extra.length===1?' sits':' sit')+' in spots 13 to 16, but only '+plural(f.room.length,'EMPTY SPOT')+(f.room.length===1?' is':' are')+' free. PURGE UNUSED first to make room.';
+  fitWin('16 TO 12 CONFLICT',msg,[['SAVE AS VBM FILE',()=>saveSession()],['PURGE UNUSED',fitPurge,true],['REPACK',fitRepack,over<=0&&fits,'hl'],['BACK TO 16',()=>{fitClose();morph();}]]);
+  return true;}
+function fitPurge(){const {padsOut,srcOut}=purgeScan();if(!padsOut.length&&!srcOut.length){toast('Nothing unused to remove.',1800);return;}doPurge();fitCheck();}
+/* move a pad to an empty spot; patterns, ducking and the selected pad follow it */
+function fitMove(a,b){pads[b]=pads[a];pads[a]=null;for(const k in PAD_DEF){S[k][b]=S[k][a];S[k][a]=PAD_DEF[k];}
+  S.patterns.forEach(pat=>pat.forEach(row=>row.forEach((c,st)=>{if(!c)return;const ev=cellEvs(c);if(!ev.some(x=>x.pad===a))return;row[st]=packCell(ev.map(x=>x.pad===a?{...x,pad:b}:x));})));
+  if(S.duckBy)S.duckBy=S.duckBy.map(l=>(l||[]).map(i=>i===a?b:i));
+  if(selPad===a)selPad=b;}
+function fitRepack(){const f=fitScan();if(f.extra.length>f.room.length)return;pushUndo();
+  f.extra.forEach((a,k)=>fitMove(a,f.room[k]));
+  if(selPad%16>=12)selPad=bank*16;trim=null;trimLoad(selPad);save();padsChanged();renderAll();
+  toast('Repacked '+plural(f.extra.length,'pad').toLowerCase()+'. The beat follows.',2200);fitCheck();}
 function openInit(){$('saveWin').classList.add('hidden');$('initWin').classList.remove('hidden');}
 const closeInit=()=>$('initWin').classList.add('hidden');
 
