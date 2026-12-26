@@ -8,17 +8,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VBM-12">
 <meta name="theme-color" content="#313043">
-<link rel="apple-touch-icon" href="vbm12-te-icon-180.png">
-<link rel="icon" type="image/png" href="vbm12-te-icon-192.png">
+<link rel="apple-touch-icon" href="vbm12-icon12-180.png">
+<link rel="icon" type="image/png" href="vbm12-icon12-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>VBM-12</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{--ink:#313043;--slate:#424C60;--purple:#57556F;--earth:#7C5D48;--air:#ADCFDE;--fire:#DC7B78;--water:#7EB3D2;--w:#fff}
-header{display:flex;align-items:center;gap:6px;padding:2px 0 8px}
+header{display:flex;align-items:center;gap:6px;padding:2px 0 16px}/* room under the title for the version */
 .forge{flex:0 0 auto;font-weight:800;letter-spacing:.02em;font-size:clamp(24px,7.4vw,32px);line-height:1;color:var(--air);margin-right:4px}
 /* testing builds: the version, tiny, under the title */
-.forge{position:relative}.forge::after{content:attr(data-v);position:absolute;left:0;right:0;top:100%;margin-top:2px;text-align:center;font-size:8px;font-weight:600;letter-spacing:.14em;opacity:.4;pointer-events:none}
+.forge{position:relative}.forge::after{content:attr(data-v);position:absolute;left:0;right:0;top:100%;margin-top:4.5px;line-height:10px;text-align:center;font-size:8px;font-weight:600;letter-spacing:.14em;opacity:.4;pointer-events:none}
 .hic{background:var(--slate);color:var(--air)}
 .ur{font-size:18px;background:var(--slate)}
 #bExp{flex:1.7 1 0;font-size:12px;background:var(--fire);color:var(--ink);font-weight:700}
@@ -153,6 +153,7 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .eqt span{font-size:11px;font-weight:700;white-space:nowrap}
 .eqt em{font-style:normal;font-size:9px;opacity:.6;white-space:nowrap}
 .eqk.cut span{color:var(--fire)} .eqk.boost span{color:var(--air)}
+.eqk.tmode .knob i{background:var(--fire)} .eqk.tmode b{color:var(--fire)}
 #secBass .row button.on{background:var(--air);color:var(--ink)}
 #secBass .val{flex:1.4;background:var(--purple)}
 .bkeys{position:relative;display:flex;gap:3px;height:96px;margin-top:8px;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -177,8 +178,12 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 /* the bass's V and tuning fork sit in a column before LEVEL and TUNE; they light up like the sequencer's V */
 .bctl .bmode{flex:0 0 auto;width:42px;height:34px;padding:0;font-weight:800;display:grid;place-items:center}
 .bctl .bmode.on{background:var(--water);color:var(--ink)}
-.bctl label{width:50px}
+.bctl label{width:50px;white-space:nowrap}.bctl label.pk{color:var(--fire)}
 /* a retuned note gets a thin line along its top */
+.blane{overflow:hidden}
+/* SHIFT: a note slides off its step by its shift (in steps); picked notes get a red ring */
+.blane button.nt.sh{transform:translateX(calc(var(--o) * (100% + 2px)));z-index:1}
+.blane button.pk{box-shadow:inset 0 0 0 2px var(--fire)}
 .blane button.tn{background-image:linear-gradient(var(--fire),var(--fire));background-size:calc(100% - 6px) 3px;background-position:50% 3px;background-repeat:no-repeat}
 /* the horizontal slider in the TUNE window: 0 in the middle, fills toward sharp or flat */
 .hsl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:700}
@@ -227,7 +232,9 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 #tdWaveW{position:relative;height:122px}
 #ptWave.held{box-shadow:0 0 0 2px var(--fire)}
 .lpRow{display:grid;grid-template-columns:.8fr .8fr 1.2fr .8fr .8fr 26px;gap:4px;margin-top:5px}
-#lpGoS,#lpZo,#lpZi,#lpGoE{color:var(--air)}
+#lpGoS,#lpGoE{color:var(--air)}
+/* ZOOM, as in Loop Lock: earth, a little darker while held */
+#lpZoom{gap:6px;color:var(--w);background:rgba(124,93,72,.55);border:1px solid var(--earth)}#lpZoom.on{background:rgba(124,93,72,.85)}
 #lpLoop{padding:0;color:var(--air)}
 #lpLoop.on{background:var(--air)!important;color:var(--ink)!important}
 #lpGoS{color:var(--fire)}#lpGoE{color:var(--water)}
@@ -237,7 +244,11 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .fitM{font-size:12px;line-height:1.5;margin:8px 0 0;opacity:.85}
 #fitG button:disabled{opacity:.35}
 #pickG button,#fitG button{height:40px;font-size:11px}
-#secPads .est{margin:0 0 8px}
+#secPads{position:relative}
+.keepSp{height:0;pointer-events:none}
+/* the status box floats over the banks so showing or hiding it never moves the page */
+#secPads .est{position:absolute;left:10px;right:10px;top:84px;z-index:6;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#secPads.min .est{display:none}
 #ptHead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ptWave{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:10px;background:#313043;touch-action:none}
 .trimBar{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:10px;opacity:.9}
@@ -261,6 +272,8 @@ html.k12 .pad .n{font-size:13px;letter-spacing:.04em}
 .panel.min h3.grip{padding-left:14px!important}
 .panel.min>*:not(h3){display:none!important}
 .panel.tight{margin-top:8px;padding:8px 10px}
+/* BIG SCREEN: sends the video window to a computer */
+#bCast{margin-left:auto;width:44px;height:28px;padding:0;color:var(--air)}#bCast.on{color:var(--ink)}#bCast.wait{animation:castWait 1s ease-in-out infinite alternate}@keyframes castWait{to{background:var(--water);color:var(--ink)}}
 #vidBlock .transport{margin:0 0 10px}
 section.panel{scroll-margin-top:calc(var(--vbH,0px) + 8px)}
 /* title bar, video and transport stay locked at the top while the panels scroll under */
@@ -271,8 +284,9 @@ body.wide #vidBlock{position:sticky;top:0;margin-top:0;padding-top:0}
 .panel.tight .steps{margin-top:6px}
 #secVid{padding:6px}
 #secVid h3{padding:2px 4px 0}
-.banks{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:8px;padding-bottom:10px}
-.bank{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px;padding:3px;background:#313043;border-radius:6px;aspect-ratio:1;cursor:pointer;position:relative;touch-action:manipulation}
+/* each bank is held to exactly 1/8 of the row: on iPhone a square box can otherwise size itself from its height and push the row off screen */
+.banks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:8px;padding-bottom:10px}
+.bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-width:0;width:100%;gap:2px;padding:3px;background:#313043;border-radius:6px;aspect-ratio:1;cursor:pointer;position:relative;touch-action:manipulation}
 .bank.cur{box-shadow:0 0 0 2px var(--air);background:#313043}
 .bank i{display:block;border-radius:2px;background:var(--slate)}
 .bank i.hit{background:#fff!important}
@@ -481,6 +495,8 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 :where(html.k12) .hsl .mid{background:rgba(240,90,34,.35)}
 :where(html.k12) .panel{background:rgba(53,53,53,.45)}
 :where(html.k12) #psB .psh{border-top:1px solid rgba(240,90,34,.18)}
+:where(html.k12) #lpZoom{background:rgba(103,103,103,.55)}
+:where(html.k12) #lpZoom.on{background:rgba(103,103,103,.85)}
 :where(html.k12) #ptWave{background:#010101}
 :where(html.k12) .bank{background:#010101}
 :where(html.k12) .bank.cur{background:#010101}
@@ -499,6 +515,13 @@ a.guide i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;b
 :where(html.k12) #tfxAmts .tlvl{border-top:1px solid rgba(240,90,34,.18)}
 :where(html.k12) a.guide{border:1px solid rgba(240,90,34,.45);background:rgba(240,90,34,.1)}
 html.k12{--ink:#010101;--w:#CFCBCA}
+/* the BIG SCREEN window (cast.js is shared with MUM and VBM-16, so its colors are set here for VBM-12) */
+html.k12 #cast{background:rgba(1,1,1,.94);color:#CFCBCA}
+html.k12 #cast b,html.k12 #cast i,html.k12 #cast output{color:#F05A22}
+html.k12 #cast input{background:#010101;border-color:#F05A22;color:#CFCBCA}
+html.k12 #cast button{background:#353535;color:#CFCBCA}
+html.k12 #cast .go{background:#F05A22;color:#010101}
+html.k12 #cast .go.stop{background:#CFCBCA;color:#010101}
 html.k12 .ov-title{color:#CFCBCA}
 html.k12{--slate:#353535;--purple:#676767;--air:#F05A22;--water:#F05A22;--fire:#F05A22;--earth:#676767}
 html.k12,html.k12 body{background:#676767;color:#010101}
@@ -542,7 +565,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 <div class="cols"><div id="colL">
 <div id="vidBlock">
   <header>
-    <span class="forge" data-v="0.2.1">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
+    <span class="forge" data-v="0.3.0">VBM-<b class="tnum">16</b></span><button class="hic" id="bDisk" aria-label="Save and open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg></button><label class="btn hic" aria-label="Add video"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.2l5-3v9.6l-5-3"/><path d="M9 9.5v5M6.5 12h5"/></svg><input type="file" accept="video/*" class="fIn" hidden></label>
     <button class="ur" id="bUndo">↶</button><button class="ur" id="bRedo">↷</button><button id="bExp">EXPORT</button>
   </header>
 
@@ -556,7 +579,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <button id="bKill" class="kill" aria-label="Stop all sounds"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   </div>
 
-  <section class="panel tight" id="secVid"><h3>VIDEO</h3>
+  <section class="panel tight" id="secVid"><h3>VIDEO<button id="bCast" aria-label="Send the video to a big screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-6M3 13a6 6 0 0 1 6 6M3 17a2 2 0 0 1 2 2"/></svg></button></h3>
   <div id="stage">
     <canvas id="cv" width="720" height="720"></canvas>
     <canvas id="ovc" aria-hidden="true"></canvas>
@@ -615,8 +638,8 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <div class="psec" id="psA"><div class="psh">TRIM &amp; PLAY</div><div class="psb">
     <div id="tdWaveW"><canvas id="ptWave"></canvas><canvas id="ptHead"></canvas></div>
     <div id="lpCtl">
-      <div class="lpRow"><button id="lnA"></button><button id="lnB"></button><button id="lnStep" class="lpStep">1 FR</button><button id="lnC"></button><button id="lnD"></button><button id="lpLoop" aria-label="Loop the selection"></button></div>
-      <div class="lpRow"><button id="lpGoS" aria-label="Jump to start"></button><button id="lpZo" aria-label="Zoom out"></button><button id="lpDiv" class="lpStep" aria-label="Divisions">÷ 4</button><button id="lpZi" aria-label="Zoom in"></button><button id="lpGoE" aria-label="Jump to end"></button><button id="pTight" aria-label="Show fewer controls"></button></div>
+      <div class="lpRow"><button id="lnA"></button><button id="lnB"></button><button id="lnStep" class="lpStep">1 FR</button><button id="lnC"></button><button id="lnD"></button><button id="pTight" aria-label="Show fewer controls"></button></div>
+      <div class="lpRow"><button id="lpGoS" aria-label="Jump to start"></button><button id="lpDiv" class="lpStep" aria-label="Divisions">÷ 4</button><button id="lpZoom" aria-label="Zoom: hold to zoom in, tap to zoom out a step, double tap for all the way out"></button><button id="lpLoop" aria-label="Loop the selection"></button><button id="lpGoE" aria-label="Jump to end"></button><span></span></div>
     </div>
     <div class="trimBar"><span id="ptInfo"></span></div>
     <div class="ctl"><label>PITCH</label><input type="range" id="pPitch" min="-12" max="12" step="1" value="0"><output id="oPitch">0</output></div>
@@ -655,7 +678,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 
   <section class="panel" id="secGroove">
     <h3>GROOVE<i class="bStr" aria-hidden="true"><canvas id="bStrC"></canvas></i></h3>
-    <div class="ctl"><label>BPM</label><input type="range" id="gBpm" min="60" max="180" step="1" value="80"><output id="oBpm">80</output></div>
+    <div class="ctl"><label>BPM</label><input type="range" id="gBpm" min="40" max="240" step="1" value="80"><output id="oBpm">80</output></div>
     <div class="ctl"><label>SWING</label><input type="range" id="gSw" min="0" max="60" step="1" value="0"><output id="oSw">0%</output></div>
     <div class="row"><button id="gTap" class="tapB">TAP TEMPO</button><button id="gCount">COUNT IN</button></div>
   </section>
@@ -667,6 +690,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
     <div class="row"><button id="bBars">1 BAR</button><button id="bPg">1/1</button><button id="bMute">MUTE</button><button id="bClr">CLEAR</button></div>
     <div class="ctl bctl"><button id="bVel" class="bmode" aria-label="Note velocity">V</button><label>LEVEL</label><input type="range" id="bVol" min="0" max="100" step="1" value="80"><output id="oBVol">80</output></div>
     <div class="ctl bctl"><button id="bTn" class="bmode" aria-label="Tune a note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v5.5"/><circle cx="12" cy="20.5" r="1.4" fill="currentColor"/></svg></button><label>TUNE</label><input type="range" id="bTune" min="-50" max="50" step="1" value="0"><output id="oBTune">0</output></div>
+    <div class="ctl bctl"><button id="bSh" class="bmode" aria-label="Pick notes to shift"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><path d="M12 6.5v11"/></svg></button><label id="lBShift">SHIFT</label><input type="range" id="bShift" min="-200" max="200" step="1" value="0"><output id="oBShift">0</output></div>
   </section>
 
 
@@ -685,10 +709,12 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 </div>
 <div id="expWin" class="modal hidden">
   <div class="mbox sw">
-    <div class="swT"><span>EXPORT VIDEO</span></div>
+    <div class="swT"><span>EXPORT</span></div>
+    <div class="row seg" id="eMode" style="margin:0 0 8px"><button data-m="video">VIDEO</button><button data-m="stems">STEMS</button></div>
     <div class="ctl"><label>LENGTH</label><select id="eLen" style="flex:1"><option value="pat" selected>PATTERN</option><option value="1">1 BAR</option><option value="2">2 BARS</option><option value="4">4 BARS</option><option value="8">8 BARS</option><option value="chain">CHAIN</option></select></div>
     <div class="ctl"><label>LOOPS</label><div class="row seg" id="eLoops" style="flex:1;margin:0"><button data-l="1">1×</button><button data-l="2">2×</button><button data-l="4">4×</button><button data-l="8">8×</button><button data-l="16">16×</button></div></div>
-    <div class="ctl"><label>FORMAT</label><select id="eFmt" style="flex:1"><option value="9:16">9:16</option><option value="4:5">4:5</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="16:9">16:9</option><option value="auto">FIRST VIDEO</option></select></div>
+    <div class="ctl hidden" id="eTailRow"><label>TAIL</label><div class="row seg" id="eTail" style="flex:1;margin:0"><button data-t="0">OFF</button><button data-t="1">1 BAR</button></div></div>
+    <div class="ctl" id="eFmtRow"><label>FORMAT</label><select id="eFmt" style="flex:1"><option value="9:16">9:16</option><option value="4:5">4:5</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="16:9">16:9</option><option value="auto">FIRST VIDEO</option></select></div>
     <div class="help" id="eSum"></div>
     <div class="row"><button id="bExpGo" class="hl">RECORD</button><button id="expClose">CLOSE</button></div>
   </div>
@@ -757,10 +783,11 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
   <div class="mbox sw">
     <div class="swT"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="1"/></svg><span>SESSION</span></div>
     <a class="guide" href="https://brentwalker.github.io/VBM-12/manual.html" target="_blank" rel="noopener"><i>?</i><span>Getting started guide</span></a>
-    <div class="ver">VBM-12 · VERSION 0.2.1</div>
+    <div class="ver">VBM-12 · VERSION 0.3.0</div>
     <div class="row"><input id="sessName" class="txt" value="My session" maxlength="40" aria-label="Session name"></div>
     <div class="row"><button id="bSaveSess" class="hl">SAVE SESSION</button><label class="btn">OPEN<input type="file" id="fOpen" accept=".zip,.json,application/zip,application/json" hidden></label></div>
     <div class="row"><button id="bInclV">INCLUDE VIDEOS: ON</button></div>
+    <div class="row"><button id="bSmooth">SMOOTH: OFF</button></div>
     <div class="row"><button id="bSaveSamp">SAVE SAMPLES</button><label class="btn">LOAD SAMPLES<input type="file" id="fSamp" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.zip" multiple hidden></label></div>
     <div class="row"><button id="bPurge">PURGE UNUSED</button><button id="bNewSess" class="danger">INIT (CLEAR)</button></div>
       <div class="row"><button id="swClose">CLOSE</button></div>
@@ -776,6 +803,7 @@ html.k12 .modal .mbox{background:#8B8B8B;color:#010101;box-shadow:0 0 0 1px rgba
 <div id="vHold"></div>
 <div id="toast" class="hidden"></div>
 
+<script src="cast.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -857,13 +885,13 @@ const DUCK_PRE={tight:{depth:45,hold:0,rel:90},pump:{depth:85,hold:30,rel:260},b
 const fixDuck=()=>{S.duckBy=fit5(S.duckBy,()=>[]).map(x=>Array.isArray(x)?x:x==null?[]:[x]);
   S.duckCfg=fit5(S.duckCfg,()=>({preset:'pump',sync:null,...DUCK_PRE.pump}));};fixDuck();
 /* master: Loop Lock EQ (low shelf, mid bell, high shelf), subtle tape-style drive, glue bus compressor */
-const MST_DEF={lo:0,mi:0,hi:0,lof:150,mif:2500,hif:8000,drive:25,glue:35,pitch:0,pOut:[]};
-/* MASTER PITCH: moves the pitch down to 12 semitones and keeps the timing. It sits where the tracks meet, before the performance FX
-   and MASTER FX, so tracks can be left out (pOut): those wait the same 35 ms through a plain delay and stay in time */
+const MST_DEF={lo:0,mi:0,hi:0,lof:150,mif:2500,hif:8000,drive:25,glue:35,pitch:0,pOut:[],tempo:0};
+/* MASTER PITCH: moves the pitch up or down up to 12 semitones and keeps the timing. It sits where the tracks meet, before the performance FX
+   and MASTER FX, so tracks can be left out (pOut): those wait the same 2047 samples (about 43 ms) through a plain delay and stay in time */
 const PS_CODE=`/* VBM-16 master pitch shifter: a phase vocoder that moves the pitch and keeps the timing.
    2048 point frames, 4x overlap (hop 512); each bin's true frequency is measured from its phase step, moved by the ratio, and rebuilt. */
 class VbmPitch extends AudioWorkletProcessor{
-  static get parameterDescriptors(){return [{name:'ratio',defaultValue:1,minValue:0.25,maxValue:2,automationRate:'k-rate'}];}
+  static get parameterDescriptors(){return [{name:'ratio',defaultValue:1,minValue:0.25,maxValue:4,automationRate:'k-rate'}];}
   constructor(){super();const N=2048;this.N=N;this.os=4;this.hop=N/this.os;this.lat=N-this.hop;this.ch=[];
     this.win=new Float32Array(N);for(let k=0;k<N;k++)this.win[k]=0.5-0.5*Math.cos(2*Math.PI*k/N);
     /* FFT tables */
@@ -871,7 +899,7 @@ class VbmPitch extends AudioWorkletProcessor{
     this.cs=new Float32Array(N/2);this.sn=new Float32Array(N/2);for(let i=0;i<N/2;i++){this.cs[i]=Math.cos(2*Math.PI*i/N);this.sn[i]=Math.sin(2*Math.PI*i/N);}
     this.re=new Float32Array(N);this.im=new Float32Array(N);}
   mk(){const N=this.N,H=N/2+1;return {inF:new Float32Array(N),outF:new Float32Array(N),acc:new Float32Array(2*N),last:new Float32Array(H),sum:new Float32Array(H),
-    aM:new Float32Array(H),aF:new Float32Array(H),sM:new Float32Array(H),sF:new Float32Array(H),rov:this.lat};}
+    aM:new Float32Array(H),aF:new Float32Array(H),aP:new Float32Array(H),sM:new Float32Array(H),sF:new Float32Array(H),bm:new Float32Array(H),pl:new Int32Array(H),rov:this.lat};}
   fft(re,im,inv){const N=this.N,rev=this.rev;
     for(let i=0;i<N;i++){const j=rev[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t;}}
     for(let size=2;size<=N;size<<=1){const half=size>>1,step=N/size;
@@ -881,28 +909,36 @@ class VbmPitch extends AudioWorkletProcessor{
     for(let k=0;k<N;k++){re[k]=c.inF[k]*win[k];im[k]=0;}
     this.fft(re,im,false);
     for(let k=0;k<=H;k++){const mag=2*Math.hypot(re[k],im[k]),ph=Math.atan2(im[k],re[k]);let t=ph-c.last[k];c.last[k]=ph;t-=k*expct;
-      let q=Math.trunc(t/Math.PI);if(q>=0)q+=q&1;else q-=q&1;t-=Math.PI*q;c.aM[k]=mag;c.aF[k]=k+os*t/TP;}
-    c.sM.fill(0);c.sF.fill(0);
-    for(let k=0;k<=H;k++){const j=Math.round(k*ratio);if(j<=H){c.sM[j]+=c.aM[k];c.sF[j]=c.aF[k]*ratio;}}
-    for(let k=0;k<=H;k++){let t=c.sF[k]-k;t=TP*t/os+k*expct;c.sum[k]+=t;if(c.sum[k]>1e4||c.sum[k]<-1e4)c.sum[k]%=TP;re[k]=c.sM[k]*Math.cos(c.sum[k]);im[k]=c.sM[k]*Math.sin(c.sum[k]);}
+      let q=Math.trunc(t/Math.PI);if(q>=0)q+=q&1;else q-=q&1;t-=Math.PI*q;c.aM[k]=mag;c.aF[k]=k+os*t/TP;c.aP[k]=ph;}
+    /* phase locking: each peak (a note's strongest bin) moves on by its own frequency, and the bins around it keep the
+       same phase offsets they had going in, so each note stays in one piece. Without it shifting up loses a lot of level */
+    const aM=c.aM,pl=c.pl,bm=c.bm;let np=0;
+    for(let k=1;k<H;k++)if(aM[k]>aM[k-1]&&aM[k]>=aM[k+1])pl[np++]=k;
+    c.sM.fill(0);bm.fill(-1);
+    for(let n=0;n<np;n++){const kp=pl[n],jp=Math.round(kp*ratio);if(jp>H)break;c.sum[jp]+=TP*c.aF[kp]*ratio/os;if(c.sum[jp]>1e4||c.sum[jp]<-1e4)c.sum[jp]%=TP;}
+    for(let k=0,n=0;k<=H&&np;k++){while(n+1<np&&Math.abs(pl[n+1]-k)<Math.abs(pl[n]-k))n++;const kp=pl[n],jp=Math.round(kp*ratio),j=jp+k-kp;if(j<0||j>H||jp>H)continue;/* the bins around a peak move with it as a block, so each note keeps its shape */
+      c.sM[j]+=aM[k];if(aM[k]>bm[j]){bm[j]=aM[k];if(j!==jp)c.sF[j]=c.sum[jp]+c.aP[k]-c.aP[kp];else c.sF[j]=c.sum[jp];}}
+    for(let k=0;k<=H;k++){if(bm[k]>=0)c.sum[k]=c.sF[k];re[k]=c.sM[k]*Math.cos(c.sum[k]);im[k]=c.sM[k]*Math.sin(c.sum[k]);}
     for(let k=H+1;k<N;k++){re[k]=0;im[k]=0;}
     this.fft(re,im,true);
     const g=2/(H*os*1.5);/* 1.5: Hann windows overlapped 4 times sum to 1.5 */for(let k=0;k<N;k++)c.acc[k]+=g*win[k]*re[k];
     for(let k=0;k<this.hop;k++)c.outF[k]=c.acc[k];
     c.acc.copyWithin(0,this.hop,this.hop+N);c.acc.fill(0,N,2*N);
     c.inF.copyWithin(0,this.hop);}
-  process(ins,outs,P){const inp=ins[0],out=outs[0],ratio=P.ratio[0];
+  process(ins,outs,P){const inp=ins[0],out=outs[0],ratio=P.ratio[0],mg=inp.length===1?Math.SQRT1_2:1;/* a mono track comes out on both sides at 0.71, like the centered panner does with it */
     for(let ci=0;ci<out.length;ci++){const x=inp[ci]||inp[0],y=out[ci];if(!this.ch[ci])this.ch[ci]=this.mk();const c=this.ch[ci];
       if(!x){y.fill(0);continue;}
-      for(let i=0;i<y.length;i++){c.inF[c.rov]=x[i];y[i]=c.outF[c.rov-this.lat];c.rov++;
+      for(let i=0;i<y.length;i++){c.inF[c.rov]=x[i];y[i]=c.outF[c.rov-this.lat]*mg;c.rov++;
         if(c.rov>=this.N){c.rov=this.lat;this.frame(c,ratio);}}}
     return true;}}
 registerProcessor('vbm-pitch',VbmPitch);
 `;
-let PSN=null;const psOn=()=>!!(PSN&&S.mst&&S.mst.pitch),psLat=()=>psOn()?1536/ctx.sampleRate:0;
+/* TEMPO (hold the PITCH knob): the steps and the chops speed up or slow down together and the shifter puts the key back */
+const tRate=()=>1+((S.mst&&S.mst.tempo)||0)/100;
+let PSN=null;const psOn=()=>!!(PSN&&S.mst&&(S.mst.pitch||S.mst.tempo)),PS_LAT=2047,/* the shifter's real delay in samples (measured with noise at every ratio) */psLat=()=>psOn()?PS_LAT/ctx.sampleRate:0;
 const fixMst=()=>{S.mst=Object.assign({},MST_DEF,S.mst||{});};fixMst();
 /* secret bass track (E): sound, octave, key and scale, scale lock, level, mute; one note row per pattern, {n: midi note, l: steps held} */
-const BASS_DEF={on:false,snd:'sub',oct:2,root:0,scale:'minor',quant:true,vol:80,tune:0,keyFrom:null};/* tune: cents, to match samples that are a little sharp or flat */
+const BASS_DEF={on:false,snd:'sub',oct:2,root:0,scale:'minor',quant:true,vol:80,tune:0,shift:0,keyFrom:null};/* shift: whole-track timing, in steps (-2 to 2) *//* tune: cents, to match samples that are a little sharp or flat */
 const fixBass=()=>{S.bass=Object.assign({},BASS_DEF,S.bass||{});if(!['sub','808','rez','finger'].includes(S.bass.snd))S.bass.snd='rez';
   if(!Array.isArray(S.bassPat)||S.bassPat.length!==16)S.bassPat=Array.from({length:16},()=>[]);S.bassPat=S.bassPat.map(r=>Array.isArray(r)?r:[]);
   /* the bass has its own length per pattern (1, 2, 4 or 8 bars); a longer bass makes the pattern that long and the pads loop inside it */
@@ -940,7 +976,7 @@ const PPB=()=>UI.m12?12:16;/* pads in use per bank */
 function slotAfter(i,k){let j=i;while(k>0){j++;if(j%16>=PPB())j=Math.ceil(j/16)*16;if(j>=NP)return -1;k--;}return j;}
 let curPat=0,editPat=0,queued=null,chainOn=false,chainPos=0;
 let selTrack=0,selPad=0,keys=false,lastSemi=0,muted=[false,false,false,false,false];
-let playing=false,step=0,nextTime=0,timer=null,recArm=false,exporting=false;
+let playing=false,step=0,nextTime=0,timer=null,recArm=false,exporting=false,bouncing=false;
 const fx={},latched={},lastTap={};FXL.forEach(([k])=>{fx[k]=false;latched[k]=false;lastTap[k]=0;});
 let vq=[[],[],[],[]],voices=[[],[],[],[]],lastHit=[null,null,null,null],uiQ=[],sched=[];
 /* picture options (per device): fit or fill, MIX layout, picture FX, producer tag, waveform */
@@ -961,7 +997,14 @@ const playStep=()=>stepDur()*(fx.HALF?4/3:1);/* 1/2 button: tempo drops 25% whil
 function initAudio(){
   if(ctx){if(ctx.state!=='running')ctx.resume();return;}
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
-  ctx=new AC({latencyHint:'interactive'});
+  buildGraph(new AC({latencyHint:UI.smooth?'playback':'interactive'}));/* SMOOTH: a bigger buffer, fewer dropouts on older phones */
+  const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);
+  if(ctx.state!=='running')ctx.resume();
+}
+/* the whole sound engine, on the live context or on an offline one for STEMS. Offline, nothing goes to the speakers:
+   the bounce takes the master out and the point just before MASTER FX (MN.in) itself. Returns when the pitch shifter is ready */
+function buildGraph(c,off){
+  ctx=c;
   bus=ctx.createGain();
   lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=20000;lpf.Q.value=0.9;/* LOW: a gentle, round low pass (no sharp resonant peak) */
   hpf=ctx.createBiquadFilter();hpf.type='highpass';hpf.frequency.value=10;hpf.Q.value=3;
@@ -970,7 +1013,7 @@ function initAudio(){
   fb=ctx.createGain();fb.gain.value=0.45;
   /* MASTER FX: EQ -> glue compressor -> drive -> safety limiter (peaks held under 0 dB) */
   const mIn=ctx.createGain();
-  MN={};for(const k of ['lo','mi','hi']){const b=ctx.createBiquadFilter();b.type=MEQ[k].type;b.Q.value=MEQ[k].q;MN[k]=b;}
+  MN={in:mIn};for(const k of ['lo','mi','hi']){const b=ctx.createBiquadFilter();b.type=MEQ[k].type;b.Q.value=MEQ[k].q;MN[k]=b;}
   MN.glue=ctx.createDynamicsCompressor();MN.glue.ratio.value=2;MN.glue.knee.value=8;MN.glue.attack.value=0.01;MN.glue.release.value=0.2;
   MN.make=ctx.createGain();MN.drv=ctx.createWaveShaper();MN.drv.oversample='2x';MN.drvIn=ctx.createGain();MN.drvOut=ctx.createGain();
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-2;comp.knee.value=0;comp.ratio.value=20;comp.attack.value=0.002;comp.release.value=0.08;
@@ -979,10 +1022,10 @@ function initAudio(){
   hpf.connect(dlySend);dlySend.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(mIn);
   mIn.connect(MN.lo);MN.lo.connect(MN.mi);MN.mi.connect(MN.hi);MN.hi.connect(MN.glue);MN.glue.connect(MN.make);MN.make.connect(MN.drvIn);MN.drvIn.connect(MN.drv);MN.drv.connect(MN.drvOut);MN.drvOut.connect(comp);
   applyMst();
-  comp.connect(master);master.connect(ctx.destination);
-  if(ctx.audioWorklet&&window.AudioWorkletNode)ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([PS_CODE],{type:'application/javascript'}))).then(()=>{
-    PSN=true;applyMst();}).catch(()=>{PSN=null;});/* the shifters themselves are made per track, only when a track needs one */
-  try{recDest=ctx.createMediaStreamDestination();master.connect(recDest);}catch(e){recDest=null;}
+  comp.connect(master);if(!off)master.connect(ctx.destination);
+  const ready=ctx.audioWorklet&&window.AudioWorkletNode?ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([PS_CODE],{type:'application/javascript'}))).then(()=>{
+    PSN=true;applyMst();}).catch(()=>{PSN=null;}):Promise.resolve();/* the shifters themselves are made per track, only when a track needs one */
+  if(!off)try{recDest=ctx.createMediaStreamDestination();master.connect(recDest);}catch(e){recDest=null;}
   /* per-track chain: input -> low cut / high cut -> drive -> out, with its own echo and a shared reverb */
   verb=ctx.createConvolver();{const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}verb.buffer=ir;}
   vret=ctx.createGain();vret.gain.value=0.8;vret.connect(bus);verbOn=false;/* verb joins only while a track uses VERB, see verbLink */
@@ -993,7 +1036,7 @@ function initAudio(){
     lb.type='lowshelf';lb.frequency.value=110;lb.gain.value=0;hb.type='highshelf';hb.frequency.value=6000;hb.gain.value=0;
     const dk=ctx.createGain(),pn=ctx.createStereoPanner(),pl=ctx.createOscillator(),pd=ctx.createGain();pd.gain.value=0;pl.frequency.value=0.5;pl.connect(pd);pd.connect(pn.pan);pl.start();
     /* PITCH sits first in every track, before its effects: straight through (dir), through the shifter (toPs) or around it through a matching delay (toDry) */
-    const dir=ctx.createGain(),toPs=ctx.createGain(),toDry=ctx.createGain(),dd=ctx.createDelay(0.2);toPs.gain.value=0;toDry.gain.value=0;dd.delayTime.value=1536/ctx.sampleRate;
+    const dir=ctx.createGain(),toPs=ctx.createGain(),toDry=ctx.createGain(),dd=ctx.createDelay(0.2);toPs.gain.value=0;toDry.gain.value=0;dd.delayTime.value=PS_LAT/ctx.sampleRate;
     g.connect(dir);dir.connect(lo);g.connect(toPs);g.connect(toDry);toDry.connect(dd);dd.connect(lo);
     lo.connect(hi);hi.connect(lb);lb.connect(hb);hb.connect(dr);dr.connect(out);out.connect(pn);pn.connect(dk);dk.connect(bus);
     dr.connect(es);es.connect(de);de.connect(ef);ef.connect(de);/* de joins out only while DLY is on, see applyTrackFx */dr.connect(vs);vs.connect(verb);
@@ -1002,8 +1045,7 @@ function initAudio(){
   }
   for(let i=0;i<5;i++)applyTrackFx(i);
   bassAn=ctx.createAnalyser();bassAn.fftSize=2048;TN[4].dk.connect(bassAn);/* the bass picture reads this, plays nothing */
-  const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);
-  if(ctx.state!=='running')ctx.resume();
+  return ready;
 }
 document.addEventListener('pointerdown',initAudio,{passive:true});
 /* iPhone: recording from the camera turns on the mic and interrupts the audio engine. Wake it (or rebuild it) when we come back */
@@ -1054,7 +1096,7 @@ function applyTrackFx(t){
   clearTimeout(n.eT);if(on('DLY')){if(!n.eOn){n.de.connect(n.out);n.eOn=true;}}else if(n.eOn)n.eT=setTimeout(()=>{if(!tfxOn(t,'DLY')&&n.eOn){try{n.de.disconnect(n.out);}catch(e){}n.eOn=false;}},8000);
   n.de.delayTime.setValueAtTime(Math.min(1.9,stepDur()*3),now);n.es.gain.setTargetAtTime(on('DLY')?a('DLY')/100*0.8:0,now,0.02);
 }
-function trigger(tr,pi,semi,t,live,vel){if(S.tv[tr]&&S.tv[tr].z>1.5)wantHi(pi,S.tv[tr].z);
+function trigger(tr,pi,semi,t,live,vel){if(!bouncing)wantSharp(pi,true);
   const p=pads[pi];if(!p||!ctx)return null;
   /* secret ducker: this pad pushes down any track it is set to duck */
   if(S.duckBy)for(let d=0;d<5;d++)if(S.duckBy[d].includes(pi)&&d!==tr&&TN[d]&&TN[d].dk){const gn=TN[d].dk.gain,at=Math.max(t,ctx.currentTime);
@@ -1063,6 +1105,7 @@ function trigger(tr,pi,semi,t,live,vel){if(S.tv[tr]&&S.tv[tr].z>1.5)wantHi(pi,S.
   const src=ctx.createBufferSource();src.buffer=rev?p.rbuf:p.buf;
   let rate=Math.pow(2,(S.padSemi[pi]+(semi||0))/12);
   if(fx.OCT)rate*=0.5;/* OCT↓: an octave down, tape style (sound and picture play half as fast) */
+  if(tr!==4)rate*=tRate();/* TEMPO: chops (and their picture) keep up with the beat; the shifter keeps the key */
   src.playbackRate.setValueAtTime(rate,t);
   const vol=S.padVol[pi]*velGain(vel),fi=(S.padFi[pi]||0)/1000,fo=(S.padFo[pi]||0)/1000,dec=(S.padDecay[pi]||100)/100;
   const g=ctx.createGain();
@@ -1090,7 +1133,7 @@ function trigger(tr,pi,semi,t,live,vel){if(S.tv[tr]&&S.tv[tr].z>1.5)wantHi(pi,S.
   const v={src,g,start:t,vis,fo,pad:pi,grp,p};vs.push(v);src.onended=()=>{const i=vs.indexOf(v);if(i>=0)vs.splice(i,1);};
   src.start(t);if(end!=null){try{src.stop(end+0.02);}catch(e){}}
   const q=vq[tr];let i=q.length;while(i>0&&q[i-1].start>t)i--;q.splice(i,0,vis);
-  setTimeout(()=>flash(pi,tr),Math.max(0,(t-ctx.currentTime)*1000));
+  if(!bouncing)setTimeout(()=>flash(pi,tr),Math.max(0,(t-ctx.currentTime)*1000));
   return v;
 }
 function release(v,t,tc){
@@ -1175,8 +1218,11 @@ function scheduleStep(s,t){
     const evs=cellEvs(pat[tr][ts]);evs.forEach(ev=>{trigger(tr,ev.pad,ev.semi,Math.max(ctx.currentTime,t+(ev.n||0)*playStep()),false,ev.v);lastHit[tr]=ev;});
   }
   /* secret bass track: a note can hold for several steps; the one being played live right now is not played twice */
-  if(S.bass.on&&!muted[4]){const bs=s%blen(curPat),c=S.bassPat[curPat][bs];
-    if(c&&!(bassRec&&bassRec.p===curPat&&bassRec.s===bs))bassNote(c.n,t,Math.max(0.03,c.l*playStep()-0.004),c.v,c.t);}
+  if(S.bass.on&&!muted[4]){const L=blen(curPat),bs=s%L,row=S.bassPat[curPat],g=S.bass.shift||0,ps=playStep();
+    /* SHIFT: a note plays at its step plus its own shift plus the whole track's, wrapping round the bass length */
+    for(let i=0;i<L;i++){const c=row[i];if(!c)continue;const o=(c.o||0)+g,e=o?(((i+o)%L)+L)%L:i,st=Math.floor(e+1e-6);if(st!==bs)continue;
+      if(!o&&bassRec&&bassRec.p===curPat&&bassRec.s===bs)continue;
+      bassNote(c.n,t+Math.max(0,e-st)*ps,Math.max(0.03,c.l*ps-0.004),c.v,c.t);}}
   if(eraseDirty){eraseDirty=false;save();if(curPat===editPat)renderSteps();renderPats();}
   const e={s,t,p:curPat};uiQ.push(e);sched.push(e);if(sched.length>48)sched.shift();
 }
@@ -1345,8 +1391,12 @@ function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j
 /* key reading in two steps: chromaOf() listens and counts the 12 notes, keyFromChroma() matches that to a key */
 function readKey(m,sr){const c=chromaOf(m,sr);return c?keyFromChroma(c):null;}
 function chromaOf(m,sr){
-  const N=4096,hop=4096,maxF=Math.min(600,Math.floor((m.length-N)/hop));if(maxF<4)return null;
-  const step=Math.max(1,Math.floor(((m.length-N)/hop)/maxF)),chroma=new Float64Array(12),win=new Float32Array(N);
+  /* a long window (about 0.37 s) so neighbouring low notes, like D and C# around 140 Hz, land in different bins;
+     material shorter than one window (a short chop) is repeated to fill it */
+  const N=16384,hop=4096;if(!m||m.length<sr*0.05)return null;
+  if(m.length<N){const t=new Float32Array(N);for(let i=0;i<N;i++)t[i]=m[i%m.length];m=t;}
+  const nF=Math.floor((m.length-N)/hop)+1,maxF=Math.min(300,nF);
+  const step=Math.max(1,Math.floor(nF/maxF)),chroma=new Float64Array(12),win=new Float32Array(N);
   for(let i=0;i<N;i++)win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
   /* harmonic summation: each note (C2 to C6) scores its own partials, so overtones do not fake extra notes */
   const re=new Float32Array(N),im=new Float32Array(N),mag=new Float32Array(N/2),HW=[1,0.6,0.4,0.3,0.25];
@@ -1382,6 +1432,9 @@ function readNote(buf){
   if(!L)return null;const f=fs/L;return 69+12*Math.log2(f/440);
 }
 function keyMsg(src){const k=src.key;if(!k)return ' Could not read a key.';return ' Key: '+k.long+(k.conf==='strong'?'.':k.conf==='likely'?' (likely, maybe '+k.alt+').':' (rough guess).');}
+/* pads linked to a video take that video's key, read fresh each time it loads, so labels saved by an older key reader update */
+function syncPadKeys(){let ch=false;pads.forEach(p=>{if(!p||p.srcId==null)return;const src=sources.find(x=>x.id===p.srcId);
+  const k=src&&src.key?src.key.long:null;if(k&&p.srcKey!==k){p.srcKey=k;ch=true;}});if(ch)renderPadPanel();return ch;}
 /* a video added again links back the pads that were cut from it */
 function relinkPads(src){let n=0;
   /* match by sound: the pad's first samples must line up with the video's audio where it was cut */
@@ -1391,7 +1444,7 @@ function relinkPads(src){let n=0;
     const b=p.buf.numberOfChannels>1?p.buf.getChannelData(1):a;let xy=0,xx=0,yy=0;
     for(let i=0;i<N;i++){const x=(a[i]+b[i])/2,y=m[o+i];xy+=x*y;xx+=x*x;yy+=y*y;}
     if(xx>1e-6&&yy>1e-6&&xy/Math.sqrt(xx*yy)>0.9){p.srcId=src.id;n++;}});
-  if(n){padsChanged();setTimeout(()=>estFlash('Linked '+n+' pad'+(n>1?'s':'')+' back to '+src.name+'.',3000),50);}
+  if(n){syncPadKeys();padsChanged();setTimeout(()=>estFlash('Linked '+n+' pad'+(n>1?'s':'')+' back to '+src.name+'.',3000),50);}
 }
 /* a pad's key: its video's key moved by the pad's pitch */
 function padKey(i){const p=pads[i],k=p&&p.srcKey;if(!k)return null;const [r,md]=k.split(' '),r0=NOTE.indexOf(r);if(r0<0)return null;
@@ -1928,7 +1981,10 @@ function loop(){
   /* the video canvas: at most about 60 frames a second (120 Hz screens would draw it twice for nothing), and about 10 a second
      when nothing is playing, sounding or being touched, since the picture is not changing then */
   {const tn=performance.now(),busy=playing||exporting||tn-lastInput<1500||voices.some(l=>l.length)||(bassAll&&bassAll.length);
-    if(tn-lastStage<(busy?14:100))return;lastStage=tn;}
+    /* a phone that keeps missing frames while playing drops the window to 30 a second for the rest of the visit */
+    if(busy&&!exporting&&!slowStage){const dt=tn-(loop.t||tn);loop.t=tn;if(dt>0&&dt<250){loop.ema=(loop.ema||16)*0.9+dt*0.1;loop.slow=loop.ema>21?(loop.slow||0)+dt:0;if(loop.slow>2500)slowStage=true;}}else loop.t=tn;/* missing frames for 2.5 s */
+    const half=!exporting&&(UI.smooth||slowStage||air);
+    if(tn-lastStage<(busy?(half?31:14):100))return;lastStage=tn;}
   const W=cv.width,H=cv.height;
   g2.globalAlpha=1;
   if(fx.ECHO){g2.fillStyle=rg('ink')+'0.16)';g2.fillRect(0,0,W,H);g2.globalAlpha=0.5;}
@@ -2090,7 +2146,7 @@ function frameMode(){return hasPads()&&(view==='focus'||view===4);}
     else{T.x=Math.max(-1.5,Math.min(1.5,fg.x0+(e.clientX-fg.px)/c.w));T.y=Math.max(-1.5,Math.min(1.5,fg.y0+(e.clientY-fg.py)/c.h));}
   });
   const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
-    if(pts.size===0){if(fg&&fg.undo){save();renderTv();const t=fg.t,z=S.tv[t].z;if(z>1.5)S.patterns.forEach(P=>(P[t]||[]).forEach(c=>cellEvs(c).forEach(e=>wantHi(e.pad,z))));}fg=null;st.style.touchAction='pan-y';}
+    if(pts.size===0){if(fg&&fg.undo){save();renderTv();}fg=null;st.style.touchAction='pan-y';}
     else if(fg){const [p]=[...pts.values()],T=S.tv[fg.t];fg.px=p.x;fg.py=p.y;fg.x0=T.x;fg.y0=T.y;fg.d0=0;}};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 }
@@ -2201,13 +2257,16 @@ function strDraw(){
   g.globalAlpha=tv;g.strokeStyle=COL.white;g.lineWidth=1.4*dpr;g.lineCap='round';g.lineJoin='round';strPath(g,x0,x1,m,H*0.4);
   g.stroke();g.fillStyle=COL.air;[x0,x1].forEach(x=>{g.beginPath();g.arc(x,m,2.2*dpr,0,7);g.fill();});g.globalAlpha=1;
 }
-/* key from a track: every pad that track plays, weighted by how often, read with the same key reader the videos use */
-function bassDetect(tr){
-  /* pads are grouped by how far they are pitched (pad pitch plus the step's own pitch); each group is read,
+/* key from a track (0 to 3: every pad that track plays, weighted by how often) or from a bank ('b0', 'b1'...: every pad
+   in that bank with a sound, each once), read with the same key reader the videos use */
+const bankHasPads=b=>pads.slice(b*16,b*16+PPB()).some(Boolean);
+const keySrcName=f=>typeof f==='string'?'BANK '+bankLabel(+f.slice(1)):'TRACK '+TL[f];
+function bassDetect(from){
+  /* pads are grouped by how far they are pitched (pad pitch plus, on a track, the step's own pitch); each group is read,
      its notes moved by that pitch, and everything added up, so the key is the one you actually hear */
-  const groups=new Map();
-  S.patterns.forEach(P=>(P[tr]||[]).forEach(c=>cellEvs(c).forEach(e=>{if(!pads[e.pad])return;
-    const sh=Math.round((S.padSemi[e.pad]||0)+(e.semi||0));let g=groups.get(sh);if(!g)groups.set(sh,g=new Map());g.set(e.pad,(g.get(e.pad)||0)+1);})));
+  const groups=new Map(),add=(pi,sh)=>{let g=groups.get(sh);if(!g)groups.set(sh,g=new Map());g.set(pi,(g.get(pi)||0)+1);};
+  if(typeof from==='string'){const b=+from.slice(1);for(let pi=b*16;pi<b*16+16;pi++)if(pads[pi])add(pi,Math.round(S.padSemi[pi]||0));}
+  else S.patterns.forEach(P=>(P[from]||[]).forEach(c=>cellEvs(c).forEach(e=>{if(pads[e.pad])add(e.pad,Math.round((S.padSemi[e.pad]||0)+(e.semi||0)));})));
   if(!groups.size)return null;
   const tot=new Float64Array(12);let any=false,top=null,topN=0;
   for(const [sh,g] of groups){const list=[...g].sort((a,b)=>b[1]-a[1]);const sr=pads[list[0][0]].buf.sampleRate;
@@ -2238,10 +2297,13 @@ function bassFollow(){clearTimeout(bassFollowT);bassFollowT=setTimeout(()=>{
   if(d)S.bassPat.forEach(r=>r.forEach(c=>{if(c)c.n+=d;}));
   S.bass.root=k.root;S.bass.scale=sc;save();renderBass();renderBassLane();if(S.bass.on)toast('BASS KEY '+bassKeyName(),1100);},300);}
 function openBassKey(){
-  const tr=[0,1,2,3].filter(t=>S.patterns.some(P=>P[t].some(c=>cellEvs(c).length)));
-  openPick('KEY',[...tr.map(t=>['FROM '+TL[t],()=>{const k=bassDetect(t);if(!k){toast('NO KEY FOUND ON '+TL[t],1400);return;}
-      pushUndo();S.bass.root=k.root;S.bass.scale=k.mode==='major'?'major':'minor';S.bass.keyFrom=t;save();renderBass();toast('KEY '+bassKeyName(),1400);}]),
-    ...NOTE.map((nm,r)=>[nm,()=>openPick('SCALE',SCALE_L.map(([k,l])=>[l,()=>{pushUndo();S.bass.root=r;S.bass.scale=k;S.bass.keyFrom=null;save();renderBass();}]))])]);
+  const tr=[0,1,2,3].filter(t=>S.patterns.some(P=>P[t].some(c=>cellEvs(c).length))),bk=[...Array(NB).keys()].filter(bankHasPads).map(b=>'b'+b);
+  const from=f=>[keySrcName(f),()=>{const k=bassDetect(f);if(!k){toast('NO KEY FOUND ON '+keySrcName(f),1400);return;}
+      pushUndo();S.bass.root=k.root;S.bass.scale=k.mode==='major'?'major':'minor';S.bass.keyFrom=f;save();renderBass();toast('KEY '+bassKeyName(),1400);}];
+  /* two columns so tracks, banks and all 12 keys fit on one screen; an odd count leaves a gap so each group starts its own row */
+  const odd=l=>l.length%2?[...l,null]:l;
+  openPick('KEY',[...odd(tr.map(from)),...odd(bk.map(from)),
+    ...NOTE.map((nm,r)=>[nm,()=>openPick('SCALE',SCALE_L.map(([k,l])=>[l,()=>{pushUndo();S.bass.root=r;S.bass.scale=k;S.bass.keyFrom=null;save();renderBass();}]),2)])],2);
 }
 /* live: hold a key to play; with REC on and the beat playing the note lands on the nearest step and lasts as long as it is held */
 const bassHeld=new Map();
@@ -2288,14 +2350,17 @@ function renderBassLane(){
   /* which steps are held by an earlier note */
   const tail=new Array(L).fill(false);for(let i=0;i<L;i++){const c=row[i];if(c)for(let k=1;k<c.l&&i+k<L;k++){if(row[i+k])break;tail[i+k]=true;}}
   [...lane.children].forEach((b,k)=>{const i=bassPage*16+k,c=row[i];b.className=c?'nt':tail[i]?'tl':'';b.textContent=c?noteName(c.n):'';b.classList.toggle('ph',i===bassPH);
-    const lo=c&&c.v!=null&&c.v<100?c.v:100;b.classList.toggle('vl',lo<100);b.classList.toggle('tn',!!(c&&c.t));if(lo<100)b.style.setProperty('--v',lo/100);});
+    const lo=c&&c.v!=null&&c.v<100?c.v:100;b.classList.toggle('vl',lo<100);b.classList.toggle('tn',!!(c&&c.t));if(lo<100)b.style.setProperty('--v',lo/100);
+    /* drawn where it plays: a note that wraps shows at the other end of the bar (on this page; otherwise at the page edge) */
+    const o=c?(c.o||0)+(S.bass.shift||0):0;let d=o;if(o){const e=(((i+o)%L)+L)%L,k=i%16;d=Math.floor(e/16)===Math.floor(i/16)?e-i:Math.max(-k,Math.min(15-k,o));}
+    b.classList.toggle('sh',!!d);if(d)b.style.setProperty('--o',d);b.classList.toggle('pk',!!c&&bassPicks.has(c));});
 }
 function renderBass(){
   const on=!!S.bass.on;$('secBass').classList.toggle('hidden',!on);renderTfx();if($('trkE'))$('trkE').classList.toggle('hidden',!on);if(!on)return;
   $('bassName').textContent=bassKeyName();$('bKey').textContent=bassKeyName();placeBassStr();
   [...$('bSnd').children].forEach(b=>b.classList.toggle('on',b.dataset.k===S.bass.snd));
   $('bOct').textContent='C'+S.bass.oct;$('bQuant').classList.toggle('on',S.bass.quant);$('bMute').classList.toggle('on',!!muted[4]);
-  $('bVol').value=S.bass.vol;$('oBVol').textContent=S.bass.vol;$('bTune').value=S.bass.tune;$('oBTune').textContent=tuneTxt();
+  $('bVol').value=S.bass.vol;$('oBVol').textContent=S.bass.vol;$('bTune').value=S.bass.tune;$('oBTune').textContent=tuneTxt();showShift();
   [...$('bsKeys').children].forEach(k=>{const n=bassLow()+(+k.dataset.i);k.textContent=NOTE[((n%12)+12)%12];k.classList.toggle('out',S.bass.quant&&!inScale(n));k.classList.toggle('root',(((n-S.bass.root)%12)+12)%12===0);});
   renderBassLane();
 }
@@ -2333,13 +2398,16 @@ function buildBass(){
   $('bTune').oninput=e=>{pushUndo('btune');S.bass.tune=+e.target.value;save();$('oBTune').textContent=tuneTxt();
     if(ctx&&bassV&&!bassV.done){const f=440*Math.pow(2,(bassV.n-69+S.bass.tune/100)/12);bassV.src.forEach(o=>{if(o.frequency&&o.frequency.value>20)o.frequency.setTargetAtTime(o.type==='triangle'?f*2:f,ctx.currentTime,0.02);});}};
   holdToClear($('bClr'),700,()=>{pushUndo();S.bassPat[editPat]=[];save();renderBassLane();});
-  const setBassMode=m=>{bassMode=bassMode===m?null:m;$('bVel').classList.toggle('on',bassMode==='vel');$('bTn').classList.toggle('on',bassMode==='tune');$('secBass').classList.toggle('vMode',!!bassMode);};
-  $('bVel').onclick=()=>setBassMode('vel');$('bTn').onclick=()=>setBassMode('tune');
+  const setBassMode=m=>{bassMode=bassMode===m?null:m;$('bVel').classList.toggle('on',bassMode==='vel');$('bTn').classList.toggle('on',bassMode==='tune');$('bSh').classList.toggle('on',bassMode==='shift');
+    $('secBass').classList.toggle('vMode',!!bassMode);if(bassMode==='shift')bassPickNew=true;};
+  $('bVel').onclick=()=>setBassMode('vel');$('bTn').onclick=()=>setBassMode('tune');$('bSh').onclick=()=>setBassMode('shift');
+  $('bShift').oninput=e=>{pushUndo('bshift');const v=+e.target.value/100,pk=livePicks();
+    if(pk.length)pk.forEach(c=>{if(v)c.o=v;else delete c.o;});else S.bass.shift=v;save();showShift();renderBassLane();};
   /* steps: tap an empty step to put the last note there, tap a note to remove it, hold a note to change its note and length */
   const lane=$('bLane');
   for(let k=0;k<16;k++){const b=document.createElement('button');let tm=null,held=false;
     b.onpointerdown=e=>{e.preventDefault();held=false;clearTimeout(tm);const i=bassPage*16+k;
-      if(bassMode){held=true;(bassMode==='vel'?openBassVel:openBassTune)(i);return;}
+      if(bassMode){held=true;if(bassMode==='shift')pickBass(i);else (bassMode==='vel'?openBassVel:openBassTune)(i);return;}
       if(S.bassPat[editPat][i])tm=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}bassEditStep(i);},450);};
     b.onpointerup=()=>{clearTimeout(tm);if(held)return;const i=bassPage*16+k,row=S.bassPat[editPat];pushUndo();
       if(row[i])row[i]=null;else{const n=bassLastN!=null?bassLastN:quantNote(bassLow()+S.bass.root);row[i]={n,l:1};
@@ -2354,7 +2422,18 @@ function buildBass(){
   renderBass();
 }
 /* bass velocity: the same VELOCITY window as the sequencer, one slider for the note on that step */
-let bassMode=null;/* 'vel' or 'tune': a tap on a note opens its window */
+let bassMode=null;/* 'vel' or 'tune': a tap on a note opens its window; 'shift': a tap picks it */
+/* SHIFT picks: with notes picked the SHIFT slider moves only them, otherwise every note. They stay picked until you pick
+   others: the first note tapped after turning SHIFT on starts a new pick, later taps add or remove; an empty step clears them */
+let bassPicks=new Set(),bassPickNew=false;
+const livePicks=()=>{const row=S.bassPat[editPat]||[];const live=[...bassPicks].filter(c=>row.includes(c));if(live.length!==bassPicks.size)bassPicks=new Set(live);return live;};
+function showShift(){const pk=livePicks(),v=pk.length?(pk[0].o||0):(S.bass.shift||0);$('bShift').value=Math.round(v*100);
+  $('oBShift').textContent=(v>0?'+':'')+(Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'');$('lBShift').textContent=pk.length?'SHIFT '+pk.length:'SHIFT';$('lBShift').classList.toggle('pk',pk.length>0);}
+function pickBass(i){const c=S.bassPat[editPat][i];
+  if(!c){bassPicks.clear();bassPickNew=false;}
+  else if(bassPickNew&&!bassPicks.has(c)){bassPicks=new Set([c]);bassPickNew=false;}
+  else{bassPickNew=false;if(bassPicks.has(c))bassPicks.delete(c);else bassPicks.add(c);}
+  showShift();renderBassLane();try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}}
 function openBassVel(i){const c=S.bassPat[editPat][i];if(!c)return;
   const box=velPop('VELOCITY · BASS STEP '+(i%16+1)+(S.bassLen[editPat]>1?' BAR '+(Math.floor(i/16)+1):''));
   velSlider(box,noteName(c.n),COL.air,()=>c.v==null?100:c.v,v=>{if(v==null)delete c.v;else c.v=v;renderBassLane();});}
@@ -2398,23 +2477,33 @@ function applyMst(){if(!MN||!ctx)return;const m=S.mst,t=ctx.currentTime;
   {const {mix}=driveAmt(m.drive);MN.drvOut.gain.setTargetAtTime(1+0.45*mix*mix,t,0.02);}
   /* PITCH: the shifter is only in the path while it is not at 0, so at 0 it costs nothing and adds no delay */
   if(PSN)routePitch();}
-/* each included track gets its own shifter while PITCH is not 0; left-out tracks go around through the matching delay; at 0 everything goes straight through */
+/* each track that needs it gets its own shifter while PITCH or TEMPO is not 0; left-out tracks go around through the matching delay; at 0 everything goes straight through */
 const psOffT=[];
-function routePitch(){if(!PSN||!TN.length)return;const t=ctx.currentTime,on=!!S.mst.pitch,out=S.mst.pOut||[],ratio=Math.pow(2,(S.mst.pitch||0)/12),set=(g,v)=>g.gain.setTargetAtTime(v,t,0.006);
-  TN.forEach((n,i)=>{const inc=on&&!out.includes(i);
+/* how far a track gets shifted: PITCH on the tracks it includes, times the TEMPO correction on every chop track (the bass is played, not stretched) */
+const trackShift=i=>{const p=S.mst.pitch&&!(S.mst.pOut||[]).includes(i)?Math.pow(2,S.mst.pitch/12):1;return p/(i===4?1:tRate());};
+function routePitch(){if(!PSN||!TN.length)return;const t=ctx.currentTime,on=!!(S.mst.pitch||S.mst.tempo),set=(g,v)=>g.gain.setTargetAtTime(v,t,0.006);
+  TN.forEach((n,i)=>{const ratio=trackShift(i),inc=on&&Math.abs(ratio-1)>1e-4;
     if(inc&&!n.ps){try{n.ps=new AudioWorkletNode(ctx,'vbm-pitch',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});n.ps.connect(n.lo);}catch(e){n.ps=null;}}
     if(n.ps)n.ps.parameters.get('ratio').setValueAtTime(ratio,t);
     set(n.dir,on?0:1);set(n.toPs,inc&&n.ps?1:0);set(n.toDry,on&&!(inc&&n.ps)?1:0);
     clearTimeout(psOffT[i]);
     if(inc&&n.ps&&!n.psOn){n.toPs.connect(n.ps);n.psOn=true;}
-    else if(!inc&&n.psOn)psOffT[i]=setTimeout(()=>{if(n.psOn&&(!S.mst.pitch||(S.mst.pOut||[]).includes(i))){try{n.toPs.disconnect(n.ps);}catch(e){}n.psOn=false;}},120);});}
+    else if(!inc&&n.psOn)psOffT[i]=setTimeout(()=>{if(n.psOn&&Math.abs(trackShift(i)-1)<=1e-4){try{n.toPs.disconnect(n.ps);}catch(e){}n.psOn=false;}},120);});}
 function renderMst(){document.querySelectorAll('#secMst .eqk').forEach(el=>{const k=el.dataset.k,v=S.mst[k]||0,eq=k in MEQ,R=eq?MEQ[k].r:100;
-  if(k==='pitch'){el.querySelector('span').textContent=(v?'-':'')+Math.abs(v).toFixed(2)+' st';/* always 2 decimals, so st never moves */const po=S.mst.pOut||[];el.querySelector('em').textContent=po.length?'NOT '+po.map(i=>TL[i]).join(' '):'ALL';el.classList.toggle('cut',v<0);el.querySelector('i').style.transform='rotate('+(135+v/12*270)+'deg)';return;}
+  if(k==='pitch'&&UI.tk){const tv=S.mst.tempo||0,pv=S.mst.pitch||0;el.classList.add('tmode');el.querySelector('b').textContent='TEMPO';
+    el.querySelector('span').textContent=(tv>0?'+':tv<0?'-':'')+Math.abs(tv).toFixed(1)+' %';
+    el.querySelector('em').textContent=pv?'P '+(pv>0?'+':'-')+Math.abs(pv)+' st':'KEY LOCK';/* shows when PITCH is also on */
+    el.classList.toggle('cut',tv<0);el.classList.toggle('boost',tv>0);el.querySelector('i').style.transform='rotate('+(tv/50*135)+'deg)';return;}
+  if(k==='pitch'){el.classList.remove('tmode');el.querySelector('b').textContent='PITCH';const tv=S.mst.tempo||0;el.querySelector('span').textContent=(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(2)+' st';/* always 2 decimals, so st never moves */const po=S.mst.pOut||[];el.querySelector('em').textContent=(po.length?'NOT '+po.map(i=>TL[i]).join(' '):'ALL')+(tv?' T '+(tv>0?'+':'-')+Math.abs(tv)+'%':'');/* shows when TEMPO is also on */el.classList.toggle('cut',v<0);el.classList.toggle('boost',v>0);el.querySelector('i').style.transform='rotate('+(v/12*135)+'deg)';/* 0 points straight up */return;}
   el.querySelector('span').textContent=eq?(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(2)+' dB':v+'%';/* fixed 2 decimals like PITCH, so dB never moves */
   if(eq)el.querySelector('em').textContent=fmtHz(S.mst[k+'f']);
   el.classList.toggle('cut',eq&&v<0);el.classList.toggle('boost',eq&&v>0);
   el.querySelector('i').style.transform='rotate('+(eq?v/R*135:(v/100*270-135))+'deg)';});}
-function mstSet(k,v){if(k==='pitch'){v=Math.max(-12,Math.min(0,v));const w=Math.round(v);if(Math.abs(v-w)<0.12)v=w;/* whole semitones are a little sticky */v=Math.round(v*20)/20;if(v>-0.025)v=0;}
+let tBase=0;/* the BPM at TEMPO 0, caught when a drag starts so rounding never drifts */
+function mstSet(k,v){if(k==='tempo'){const base=tBase||S.bpm/tRate();v=Math.round(Math.max(-50,Math.min(50,v))*2)/2;if(Math.abs(v)<0.25)v=0;
+    v=Math.max((40/base-1)*100,Math.min((240/base-1)*100,v));/* stops where the BPM would leave 40 to 240 */
+    if(S.mst.tempo===v)return;S.mst.tempo=v;setBpm(Math.round(base*(1+v/100)*10)/10);applyMst();renderMst();save();return;}
+  if(k==='pitch'){v=Math.max(-12,Math.min(12,v));const w=Math.round(v);if(Math.abs(v-w)<0.12)v=w;/* whole semitones are a little sticky */v=Math.round(v*20)/20;if(Math.abs(v)<0.025)v=0;}
   else if(k in MEQ){const R=MEQ[k].r;v=Math.round(Math.max(-R,Math.min(R,v))*2)/2;if(Math.abs(v)<0.25)v=0;}
   else v=Math.round(Math.max(0,Math.min(100,v)));
   if(S.mst[k]===v)return;S.mst[k]=v;applyMst();renderMst();save();}
@@ -2427,14 +2516,18 @@ function openPitchTracks(){const box=$('pitchTr');box.innerHTML='';
 function buildMst(){
   /* drag up or down on a knob (160 px is the full range), double tap resets, hold an EQ knob to pick its frequency */
   document.querySelectorAll('#secMst .eqk').forEach(el=>{const k=el.dataset.k,eq=k in MEQ;let y0=0,v0=0,id=null,lastTap=0,holdT=null;
-    el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id);}catch(_){}y0=e.clientY;v0=S.mst[k];
-      const now=performance.now();if(now-lastTap<300){mstSet(k,eq?0:MST_DEF[k]);/* PITCH resets to 0 */id=null;lastTap=0;return;}lastTap=now;
-      clearTimeout(holdT);if(k==='pitch'&&e.target.closest('.eqt'))holdT=setTimeout(()=>{id=null;lastTap=0;try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}openPitchTracks();},480);
+    let kk=k;
+    el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id);}catch(_){}y0=e.clientY;kk=k==='pitch'&&UI.tk?'tempo':k;v0=S.mst[kk]||0;tBase=S.bpm/tRate();
+      const now=performance.now();if(now-lastTap<300){mstSet(kk,eq?0:MST_DEF[kk]);/* PITCH and TEMPO reset to 0 */id=null;lastTap=0;return;}lastTap=now;
+      clearTimeout(holdT);
+      /* hold the PITCH knob itself: it flips to TEMPO and back */
+      if(k==='pitch'&&e.target.closest('.knob'))holdT=setTimeout(()=>{id=null;lastTap=0;try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}UI.tk=!UI.tk;saveUI();renderMst();toast(UI.tk?'TEMPO, KEY LOCKED':'PITCH',900);},480);
+      else if(k==='pitch'&&!UI.tk&&e.target.closest('.eqt'))holdT=setTimeout(()=>{id=null;lastTap=0;try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}openPitchTracks();},480);
       else if(eq)holdT=setTimeout(()=>{id=null;lastTap=0;try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}
         openPick(({lo:'LOW',mi:'MID',hi:'HIGH'})[k]+' FREQUENCY',MEQ[k].ch.map(f=>[fmtHz(f),()=>{S.mst[k+'f']=f;applyMst();renderMst();save();}]));},480);});
     el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(Math.abs(e.clientY-y0)>6)clearTimeout(holdT);
-      mstSet(k,v0+(y0-e.clientY)/(k==='pitch'?320:160)*(k==='pitch'?12:eq?2*MEQ[k].r:100));});
-    const up=()=>{clearTimeout(holdT);id=null;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+      mstSet(kk,v0+(y0-e.clientY)/(k==='pitch'?320:160)*(kk==='tempo'?50:k==='pitch'?12:eq?2*MEQ[k].r:100));});
+    const up=()=>{clearTimeout(holdT);id=null;tBase=0;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
   renderMst();}
 /* M buttons: tap mutes or unmutes that track. Hold one to SOLO it (every other track muted); tap (or hold) the S again to put
    every mute back the way it was. Holding another M while soloed moves the solo there */
@@ -3026,15 +3119,42 @@ function slicePad(old,src,a,b){let np;
 /* a grab that could not reach the video keeps the pad's old pictures rather than blank ones */
 /* sharper frames for zoomed tracks: a pad played on a track framed past 1.5x gets its frames taken again at 2 to 2.5 times the detail.
    Only those pads, and only up to a memory budget, so iPhone Safari stays safe. Long pads already play the real video. */
-const HI_BUDGET=160e6;let hiBusy=new Set(),hiPend=0;
-const hiBytes=()=>pads.reduce((a,p)=>a+(p&&p.fres?p.frames.reduce((b,f)=>b+(f.width||0)*(f.height||0)*4,0):0),0);
-function wantHi(i,z){const p=pads[i];if(!p||z<=1.5||p.fps<10||hiBusy.has(i))return;const M=z>2.5?800:640;if((p.fres||FRAME_M)>=M)return;
+/* SHARP FRAMES. A pad keeps its pictures small (FRAME_M, 320 on the long side) until it plays; then its frames are grabbed
+   again from the video at the video window's size (SHARP_M, 720), one pad at a time. All sharp frames share one memory
+   budget: when it is full, the pad that played longest ago goes back to small first (pads not in any pattern before those
+   that are), so memory never grows past the cap (hiCap) however many pads play */
+const SHARP_M=720,hiCap=()=>UI.smooth?60e6:160e6;let hiBusy=new Set(),hiPend=0,sharpQ=Promise.resolve();
+const frLong=p=>{const f=p&&p.frames&&p.frames[0];return f?Math.max(f.width||0,f.height||0):0;};
+const isSharp=p=>frLong(p)>FRAME_M+8;
+const frBytes=fr=>fr.reduce((b,f)=>b+(f.width||0)*(f.height||0)*4,0);
+const hiBytes=()=>{const seen=new Set();let n=0;pads.forEach(p=>{if(isSharp(p)&&!seen.has(p.frames)){seen.add(p.frames);n+=frBytes(p.frames);}});return n;};
+const usedPads=()=>{const u=new Set();S.patterns.forEach(P=>P.forEach(row=>row.forEach(c=>cellEvs(c).forEach(e=>u.add(e.pad)))));return u;};
+/* back to small, straight away: every pad sharing these frames (copies share them) gets the small ones */
+function shrinkPad(p){const old=p.frames,small=old.map(f=>{const w=f.width||1,h=f.height||1,k=FRAME_M/Math.max(w,h),c=document.createElement('canvas');
+    c.width=Math.max(2,Math.round(w*k));c.height=Math.max(2,Math.round(h*k));try{c.getContext('2d').drawImage(f,0,0,c.width,c.height);}catch(e){}return c;});
+  pads.forEach(q=>{if(q&&q.frames===old){q.frames=small;recCache.delete(q);}});old.forEach(f=>{try{f.close&&f.close();}catch(e){}});}
+/* make room for `add` bytes. Only pads no pattern plays, or that have not played for a minute, give their room up:
+   pads in use never trade places (that meant grabbing frames from the video over and over while playing, which starved
+   the sound on older phones). With the cap full, the extra pads just stay soft */
+function freeFor(add,keep){const used=usedPads(),now=performance.now(),cap=hiCap();
+  const list=[...new Set(pads.filter(p=>isSharp(p)&&p!==keep&&(!keep||p.frames!==keep.frames)))]
+    .filter(p=>!used.has(pads.indexOf(p))||now-(p.lastHit||0)>60000)
+    .sort((a,b)=>(used.has(pads.indexOf(a))-used.has(pads.indexOf(b)))||((a.lastHit||0)-(b.lastHit||0)));
+  while(hiBytes()+hiPend+add>cap&&list.length)shrinkPad(list.shift());
+  if(!add)while(hiBytes()>cap){const q=[...new Set(pads.filter(isSharp))].sort((a,b)=>(a.lastHit||0)-(b.lastHit||0))[0];if(!q)break;shrinkPad(q);}
+  return hiBytes()+hiPend+add<=cap;}
+function wantSharp(i,hit){const p=pads[i];if(!p)return;if(hit)p.lastHit=performance.now();
+  if(isSharp(p)||hiBusy.has(i)||exporting)return;
   const src=sources.find(x=>x.id===p.srcId);if(!src||!src.video)return;
-  const [FW,FH]=frameSize(src.aspect,M),add=p.frames.length*FW*FH*4,was=p.fres?p.frames.reduce((b,f)=>b+(f.width||0)*(f.height||0)*4,0):0;
-  if(hiBytes()+hiPend+add-was>HI_BUDGET)return;
-  hiBusy.add(i);hiPend+=add;(async()=>{try{const fr=await grabFrames(src,p.start,p.len,p.slip,null,M);
-    if(pads[i]===p&&fr.length&&!fr.bad){const old=p.frames;p.frames=fr;p.fres=M;recCache.delete(p);if(!pads.some(q=>q&&q!==p&&q.frames===old))old.forEach(b=>{try{b.close&&b.close();}catch(e){}});/* copies share frames */}}
-    catch(e){}finally{hiBusy.delete(i);hiPend-=add;}})();}
+  const [FW,FH]=frameSize(src.aspect,SHARP_M),add=Math.max(1,Math.min(MAXF,Math.ceil(p.len*FPS)))*FW*FH*4;
+  if(!freeFor(add,p))return;
+  hiBusy.add(i);hiPend+=add;
+  sharpQ=sharpQ.then(async()=>{try{if(pads[i]!==p||exporting)return;const fr=await grabFrames(src,p.start,p.len,p.slip,null,SHARP_M);
+      if(pads[i]===p&&fr.length&&!fr.bad){const old=p.frames;pads.forEach(q=>{if(q&&q.frames===old){q.frames=fr;recCache.delete(q);}});old.forEach(b=>{try{b.close&&b.close();}catch(e){}});padsChanged();}
+      else fr.forEach(b=>{try{b.close&&b.close();}catch(e){}});}
+    catch(e){}finally{hiBusy.delete(i);hiPend-=add;}});}
+/* every pad a pattern plays, sharpened in the background (after a session opens, and before an export) */
+function sharpenUsed(){freeFor(0,null);usedPads().forEach(i=>wantSharp(i,false));return sharpQ;}
 function framesLater(np,src,i){if(!src)return;
   (async()=>{await src._gq;if(pads[i]!==np)return;
     let fr=await grabFrames(src,np.start,np.len,np.slip);if(fr.bad&&pads[i]===np)fr=await grabFrames(src,np.start,np.len,np.slip);
@@ -3055,7 +3175,7 @@ function trimLoopStop(){clearTimeout(tLoopT);tLoopT=null;if(ctx&&tLoopPad>=0)for
 function trimLoopGo(){if(!trim||!pads[trim.pad]){trimLoopStop();return;}const i=trim.pad;
   if(ctx)for(const list of voices)for(const o of list.slice())if(o.pad===i)release(o,ctx.currentTime,0.006);
   tLoopPad=i;playTrim();const p=pads[i];if(!p){trimLoopStop();return;}
-  const rate=Math.pow(2,(S.padSemi[i]||0)/12)*(fx.OCT?0.5:1),dur=Math.max(0.05,p.len*((S.padDecay[i]||100)/100)/rate);
+  const rate=Math.pow(2,(S.padSemi[i]||0)/12)*(fx.OCT?0.5:1)*tRate(),dur=Math.max(0.05,p.len*((S.padDecay[i]||100)/100)/rate);
   tLoopT=setTimeout(trimLoopGo,dur*1000);}
 function playTrim(){if(!trim||!pads[trim.pad])return;initAudio();const i=trim.pad;
   clearTimeout(commitT);commitT=null;trimCommit();
@@ -3114,14 +3234,29 @@ const DIVS=[2,4,6,8],tDiv=()=>DIVS.includes(UI.tDiv)?UI.tDiv:4;
 /* zoom around the selection, and jump the view to its start or end */
 const ICO_Z=p=>'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.2 10.2 14 14M4.6 6.8h4.4'+(p?'M6.8 4.6v4.4':'')+'"/></svg>';
 const ICO_J=e=>'<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="'+(e?11:1)+'" y="2" width="2" height="10" rx="1"/><path d="'+(e?'M2.5 2.5 9.5 7l-7 4.5z':'M11.5 2.5 4.5 7l7 4.5z')+'"/></svg>';
-function zoomView(f){const t=trim;if(!t)return;const sp=(t.v1-t.v0)*f,c=(t.s>=t.v0&&t.e<=t.v1)?(t.s+t.e)/2:(t.v0+t.v1)/2;setView(c-sp/2,c+sp/2);}
+/* ZOOM, as in Loop Lock. Hold: zoom in on the line you moved last (S or L), or the middle of the loop if neither,
+   faster the longer you hold. Tap: out one step. Double tap: all the way out */
+/* which line moved last, kept per pad: an edit rebuilds the trim view, this survives it */
+let zLast={pad:-1,lm:null};const zMoved=lm=>{if(trim)zLast={pad:trim.pad,lm};};
+const zAim=()=>{const t=trim,lm=zLast.pad===t.pad?zLast.lm:null;return lm==='S'?t.s:lm==='L'?t.e:(t.s+t.e)/2;};
+{const el=$('lpZoom');let raf=null,t0=0,last=0,held=false,lastTap=0,hT=0;
+  const stepIn=now=>{if(!trim)return;const dt=Math.min(0.05,(now-last)/1000);last=now;const rate=0.7+(now-t0)/1000*0.9;/* about 3x in 1 s, 25x in 2 s */
+    const c=zAim(),w=(trim.v1-trim.v0)*Math.exp(-rate*dt);setView(c-w/2,c+w/2);raf=requestAnimationFrame(stepIn);};
+  el.addEventListener('pointerdown',()=>{if(!trim)return;held=false;t0=last=performance.now();
+    hT=setTimeout(()=>{held=true;el.classList.add('on');const c=zAim(),w=trim.v1-trim.v0;setView(c-w/2,c+w/2);raf=requestAnimationFrame(stepIn);},220);});
+  const end=()=>{clearTimeout(hT);if(raf){cancelAnimationFrame(raf);raf=null;}el.classList.remove('on');};
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,end));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.onclick=()=>{if(held){held=false;return;}const t=trim;if(!t)return;const now=performance.now();
+    if(now-lastTap<320){lastTap=0;setView(vLo(),vHi());return;}
+    lastTap=now;const c=(t.v0+t.v1)/2,sp=(t.v1-t.v0)*2;setView(c-sp/2,c+sp/2);};}
 function jumpView(end){const t=trim;if(!t)return;const sp=t.v1-t.v0,x=end?t.e:t.s;setView(x-sp/2,x+sp/2);}
-function renderLoopCtl(){$('lpLoop').innerHTML='<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V7a3 3 0 0 1 3-3h8.5M12 1.5 14.5 4 12 6.5M15 5.5V7a3 3 0 0 1-3 3H3.5M6 12.5 3.5 10 6 7.5"/></svg>';$('lpZo').innerHTML=ICO_Z(false);$('lpZi').innerHTML=ICO_Z(true);$('lpGoS').innerHTML=ICO_J(false);$('lpGoE').innerHTML=ICO_J(true);
+function renderLoopCtl(){$('lpLoop').innerHTML='<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V7a3 3 0 0 1 3-3h8.5M12 1.5 14.5 4 12 6.5M15 5.5V7a3 3 0 0 1-3 3H3.5M6 12.5 3.5 10 6 7.5"/></svg>';$('lpZoom').innerHTML=ICO_Z(true)+'ZOOM';$('lpGoS').innerHTML=ICO_J(false);$('lpGoE').innerHTML=ICO_J(true);
   $('lnA').innerHTML=CHEV(-1);$('lnB').innerHTML=CHEV(1);$('lnC').innerHTML=CHEV(-1);$('lnD').innerHTML=CHEV(1);
   $('lnA').style.color=SCOL;$('lnB').style.color=SCOL;$('lnC').style.color=LCOL;$('lnD').style.color=LCOL;
   $('lnStep').textContent=STEPS[UI.tStep||0][1];$('lpDiv').textContent='÷ '+tDiv();}
 const CHEV=d=>'<svg width="10" height="12" viewBox="0 0 10 12"><path d="'+(d<0?'M7.5 1.5 3 6l4.5 4.5':'M2.5 1.5 7 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function loopNudge(btn){if(!trim)return;const st=STEPS[UI.tStep||0][0];
+function loopNudge(btn){if(!trim)return;const st=STEPS[UI.tStep||0][0];zMoved(btn==='A'||btn==='B'?'S':'L');
   if(btn==='A')setLoop(trim.s-st,trim.e);else if(btn==='B')setLoop(trim.s+st,trim.e);else if(btn==='C')setLoop(trim.s,trim.e-st);else setLoop(trim.s,trim.e+st);
   keepInView();commitSoon();}
 function keepInView(){const t=trim,sp=t.v1-t.v0;if(t.s<t.v0||t.e>t.v1){if(t.e-t.s<sp*0.9){const c=(t.s+t.e)/2;setView(c-sp/2,c+sp/2);}}}
@@ -3131,7 +3266,7 @@ function keepInView(){const t=trim,sp=t.v1-t.v0;if(t.s<t.v0||t.e>t.v1){if(t.e-t.
 $('lnStep').onclick=()=>{UI.tStep=((UI.tStep||0)+1)%STEPS.length;saveUI();renderLoopCtl();};
 $('pitchDone').onclick=()=>$('pitchWin').classList.add('hidden');$('pitchWin').addEventListener('click',e=>{if(e.target.id==='pitchWin')$('pitchWin').classList.add('hidden');});
 $('lpLoop').onclick=()=>{if(tLoopT){trimLoopStop();return;}$('lpLoop').classList.add('on');trimLoopGo();};
-$('lpZo').onclick=()=>zoomView(2);$('lpZi').onclick=()=>zoomView(0.5);$('lpGoS').onclick=()=>jumpView(false);$('lpGoE').onclick=()=>jumpView(true);
+$('lpGoS').onclick=()=>{zMoved('S');jumpView(false);};$('lpGoE').onclick=()=>{zMoved('L');jumpView(true);};
 $('lpDiv').onclick=()=>{UI.tDiv=DIVS[(DIVS.indexOf(tDiv())+1)%DIVS.length];saveUI();renderLoopCtl();drawTrim();};
 /* BARS: set the loop to a number of bars at VBM's tempo */
 /* SPLIT: the loop cut into equal chops on this pad and the ones after it, into the next bank if needed */
@@ -3146,7 +3281,7 @@ async function splitLoop(n){if(!trim||edBusy)return;trimCommit();const t=trim;if
   edBusy=false;save();padsChanged();const b2=Math.floor(t.pad/16);if(b2!==bank)setBank(b2);renderAll();trim=null;trimLoad(selPad);
   toast('Loop split into '+made+' chops on pads '+padLabel(t.pad)+' to '+padLabel(slotAfter(t.pad,made-1))+'.',2600);}
 /* a small chooser popup */
-function openPick(title,items){$('pickT').textContent=title;const g=$('pickG');g.innerHTML='';items.forEach(([lb,fn])=>{const b=document.createElement('button');b.textContent=lb;b.onclick=()=>{$('pickWin').classList.add('hidden');fn();};g.appendChild(b);});$('pickWin').classList.remove('hidden');}
+function openPick(title,items,cols){$('pickT').textContent=title;const g=$('pickG');g.innerHTML='';g.style.gridTemplateColumns=cols?'repeat('+cols+',1fr)':'';items.forEach(it=>{if(!it){g.appendChild(document.createElement('span'));return;}const [lb,fn]=it,b=document.createElement('button');b.textContent=lb;b.onclick=()=>{$('pickWin').classList.add('hidden');fn();};g.appendChild(b);});$('pickWin').classList.remove('hidden');}
 $('pickX').onclick=()=>$('pickWin').classList.add('hidden');$('pickWin').addEventListener('click',e=>{if(e.target.id==='pickWin')$('pickWin').classList.add('hidden');});
 /* touch on the wave:
    drag S or L (24 px either side, anywhere up the line), or pull in from an edge to grab a line that is off screen;
@@ -3181,7 +3316,7 @@ $('pickX').onclick=()=>$('pickWin').classList.add('hidden');$('pickWin').addEven
       /* the lines can cross: whichever is on the left is the start, whichever is on the right is the end */
       const tt=Math.max(0,Math.min(D,t)),other=dr.mode==='s'?trim.e:trim.s;
       if(dr.mode==='s'&&tt>other)dr.mode='e';else if(dr.mode==='e'&&tt<other)dr.mode='s';
-      if(dr.mode==='s')setLoop(Math.max(0,Math.min(tt,other-0.02)),other);else setLoop(other,Math.min(D,Math.max(tt,other+0.02)));
+      if(dr.mode==='s')setLoop(Math.max(0,Math.min(tt,other-0.02)),other);else setLoop(other,Math.min(D,Math.max(tt,other+0.02)));zMoved(dr.mode==='s'?'S':'L');
       const lo=vLo(),hi=vHi(),edge=sp*0.04,xx=dr.mode==='s'?trim.s:trim.e;
       if(xx<trim.v0+edge&&trim.v0>lo){setView(trim.v0-sp*0.02,trim.v1-sp*0.02);}else if(xx>trim.v1-edge&&trim.v1<hi){setView(trim.v0+sp*0.02,trim.v1+sp*0.02);}
       return;}
@@ -3280,8 +3415,21 @@ function renderPadPanel(){
 }
 function renderAll(){layoutStage();if(tfxEls.length)renderTfx();if(tvEls.length)renderTv();renderTracks();renderSteps();renderPads();renderFx();renderPats();renderChain();renderTransport();renderPadPanel();if($('bsKeys').childElementCount)renderBass();}
 
+/* ---------- big screen ---------- */
+/* a copy of the video window goes to the page at brentwalker.github.io/MUM/screen, picture only. cast.js is shared with MUM */
+let air=null,slowStage=false;
+function beam(t){if(!air)return;requestAnimationFrame(beam);if(t-(air.t||0)<30||air.ls===lastStage)return;air.t=t;air.ls=lastStage;if(air.width!==cv.width||air.height!==cv.height){air.width=cv.width;air.height=cv.height;}air.getContext('2d').drawImage(cv,0,0);}
+for(const e of['pointerdown','click'])$('bCast').addEventListener(e,x=>x.stopPropagation());
+if(!window.BeatCast)$('bCast').hidden=true;/* cast.js missing (a copy of the page on its own): no big screen, nothing else breaks */
+else BeatCast({app:'VBM-16',button:$('bCast'),bitrate:()=>UI.smooth?3e6:8e6,stream:{start(){air=document.createElement('canvas');air.width=cv.width;air.height=cv.height;const g=air.getContext('2d');g.drawImage(cv,0,0);const s=air.captureStream(30);requestAnimationFrame(beam);return s;},stop(){if(air)air.width=air.height=0;air=null;}}});
+
 /* ---------- controls ---------- */
 $('bPlay').onclick=()=>{playing?stop():start();};
+/* SMOOTH, for older phones: bigger audio buffer (pads answer a little later when tapped live; the sequencer keeps time),
+   video window at 30 a second, a smaller memory cap for sharp frames, a lighter big screen stream. Kept on this phone */
+const showSmooth=()=>{$('bSmooth').textContent='SMOOTH: '+(UI.smooth?'ON':'OFF');$('bSmooth').classList.toggle('on',!!UI.smooth);};showSmooth();
+$('bSmooth').onclick=()=>{UI.smooth=!UI.smooth;saveUI();showSmooth();const was=playing;if(was)stop();if(ctx){resetAudio();}freeFor(0,null);
+  toast(UI.smooth?'SMOOTH on: steadier sound, a little slower to tap.':'SMOOTH off.',1800);if(was)start();};
 $('snM1').onclick=()=>nudge(-1);$('snP1').onclick=()=>nudge(1);$('snV').onclick=()=>setStepMode('nudge');
 $('snVel').onclick=()=>setStepMode('vel');$('snErase').onclick=()=>setStepMode('erase');
 $('velDone').onclick=()=>$('velWin').classList.add('hidden');$('velWin').addEventListener('click',e=>{if(e.target.id==='velWin')$('velWin').classList.add('hidden');});
@@ -3305,7 +3453,7 @@ $('bKeys').onclick=()=>{keys=!keys;renderPads();renderTransport();renderChords()
 $('bView').onclick=()=>{view=view==='mix'?'focus':view==='focus'?1:view===1?4:view===4?'rand':'mix';if(view==='rand')randView(true);UI.view=view;saveUI();renderTransport();
   toast(view==='mix'?'MIX: every sound that is playing gets its own piece of the screen.':view==='focus'?'FOCUS: video follows the selected track ('+TL[selTrack]+').':view===1?'LATEST: only the most recent hit.':view===4?'TRACKS: one quarter per track.':'RANDOM: jumps between the views on the beat.',1800);};
 
-const setBpm=v=>{S.bpm=Math.max(60,Math.min(180,v));save();for(let t=0;t<5;t++)applyTrackFx(t);renderTransport();drawTrim();if(ctx&&fx.ECHO)dly.delayTime.setValueAtTime(Math.min(1.9,stepDur()*3),ctx.currentTime);};
+const setBpm=v=>{S.bpm=Math.round(Math.max(40,Math.min(240,v))*10)/10;save();for(let t=0;t<5;t++)applyTrackFx(t);renderTransport();drawTrim();if(ctx&&fx.ECHO)dly.delayTime.setValueAtTime(Math.min(1.9,stepDur()*3),ctx.currentTime);};
 $('bpmDn').onclick=()=>setBpm(S.bpm-1);$('bpmUp').onclick=()=>setBpm(S.bpm+1);
 $('gBpm').oninput=e=>setBpm(+e.target.value);
 /* TAP TEMPO: tap the BPM number (or TAP TEMPO in GROOVE) on the beat; it averages your last taps */
@@ -3522,7 +3670,7 @@ async function saveFile(name,blob){
     return;
   }
   $('toast').classList.add('hidden');$('saveWin').classList.add('hidden');
-  modal(name+' is ready.',false,true,/\.vbm16\.zip$/i.test(name)?'SAVE SESSION':/samples\.zip$/i.test(name)?'SAVE SAMPLES':'SAVE FILE');
+  modal(name+' is ready.',false,true,/\.vbm16\.zip$/i.test(name)?'SAVE SESSION':/samples\.zip$/i.test(name)?'SAVE SAMPLES':/stems\.zip$/i.test(name)?'SAVE STEMS':'SAVE FILE');
 }
 /* outside Claude: share sheet on phones (Save to Files), plain download elsewhere. Needs a fresh tap, so it runs from the SAVE button */
 async function saveStandalone(name,blob){
@@ -3643,12 +3791,12 @@ async function openFile(file){
           try{
             const vb=new Blob([await vz.async('arraybuffer')]),file=new File([vb],vm.video.split('/').pop(),{type:vm.mime||'video/mp4'});
             const ns=await restoreSource(file,await az.async('arraybuffer'),vm);
-            if(ns)pads.forEach((p,i)=>{const m=d.pads[i];if(p&&m&&m.srcRef===vm.id)p.srcId=ns.id;});
+            if(ns){pads.forEach((p,i)=>{const m=d.pads[i];if(p&&m&&m.srcRef===vm.id)p.srcId=ns.id;});syncPadKeys();}
           }catch(e){}
         }
         curSrc=sources.length-1;
       }
-      $('empty').classList.add('hidden');renderAll();padsChanged();toast('Session loaded.');
+      $('empty').classList.add('hidden');renderAll();padsChanged();toast('Session loaded.');setTimeout(sharpenUsed,1500);
     }else{
       const files=[];z.forEach((path,f)=>{if(!f.dir&&/\.(wav|mp3|m4a|aif|aiff)$/i.test(path))files.push(f);});
       files.sort((a,b)=>a.name.localeCompare(b.name));
@@ -3696,6 +3844,7 @@ function clearEverything(){
   S.bass={...BASS_DEF};S.bassPat=null;S.bassLen=null;fixBass();bassPage=0;bassLastN=null;
   S.trackFx=null;S.trackFxOn=null;S.trackFxAmt=null;fixTrackFx();S.duckBy=null;S.duckCfg=null;fixDuck();S.rnd=null;fixRnd();if(favOpen)favEnd();
   for(let t=0;t<5;t++)applyTrackFx(t);renderTfx();
+  if(S.mst.tempo)setBpm(S.bpm/tRate());/* TEMPO goes back to 0, so the BPM goes back too */
   S.mst={...MST_DEF};applyMst();renderMst();
   muted.fill(false);solo=null;renderTracks();renderBass();
   /* every panel folds for a clean start, except VIDEO, which holds the import screen */
@@ -3796,7 +3945,7 @@ async function loadSavedVids(first){
       const keepSeq=srcSeq;if(!sources.some(x=>x.id===id))srcSeq=id-1;let ns=null;try{ns=await restoreSource(file,wab.slice(0),v.vm||{});}finally{srcSeq=Math.max(keepSeq,srcSeq);}if(!ns)continue;
       ns.stored=true;n++;waitVids=waitVids.filter(x=>x!==id);
       if(ns.id!==id){await idb.put('v:'+ns.id,v.fab?v:{fab:await file.arrayBuffer(),ftype:file.type,fname:file.name,wab,vm:v.vm||{}});await idb.del('v:'+id);}
-      pads.forEach(p=>{if(p&&p.srcId==null&&p._pref===id){p.srcId=ns.id;delete p._pref;}});}catch(e){}}
+      pads.forEach(p=>{if(p&&p.srcId==null&&p._pref===id){p.srcId=ns.id;delete p._pref;}});syncPadKeys();}catch(e){}}
   if(n){if(curSrc<0)curSrc=sources.length-1;await idb.put('vids',[...sources.filter(x=>x.stored).map(x=>x.id),...waitVids]);trim=null;trimLoad(selPad);toast(first?'Your last session is back, videos too.':'Full videos are back.',1600);}
   else if(total)estDone();
   if(waitVids.length&&first){const retry=()=>{document.removeEventListener('pointerdown',retry,true);loadSavedVids(false);};document.addEventListener('pointerdown',retry,true);}
@@ -3808,7 +3957,7 @@ async function restoreAutosave(){
     const np=Array(NP).fill(null);
     for(let i=0;i<d.recs.length&&i<NP;i++)if(d.recs[i])np[i]=await padFromRecord(d.recs[i]);
     if(hasPads())return;
-    pads=np;if(d.name)$('sessName').value=d.name;$('empty').classList.add('hidden');renderAll();toast('Your last session is back.');
+    pads=np;if(d.name)$('sessName').value=d.name;$('empty').classList.add('hidden');renderAll();toast('Your last session is back.');setTimeout(sharpenUsed,2500);
     const ids=(await idb.get('vids'))||[];srcSeq=Math.max(srcSeq,...ids.map(Number).filter(isFinite),0);
     if(Array.isArray(d.refs))d.refs.forEach((r,i)=>{if(r!=null&&pads[i])pads[i]._pref=r;});
     waitVids=ids.slice();await loadSavedVids(true);
@@ -3840,6 +3989,7 @@ function pickMime(){
 function modal(txt,showVid,showSave,label){$('modal').classList.remove('hidden');$('mTxt').textContent=txt;$('mVid').classList.toggle('hidden',!showVid);$('mSave').classList.toggle('hidden',!showSave);$('mSave').textContent=label||'SAVE VIDEO';}
 async function exportClip(){
   initAudio();if(!hasPads()){modal('LOAD A VIDEO FIRST');return;}
+  if(usedPads().size&&[...usedPads()].some(i=>pads[i]&&!isSharp(pads[i]))){modal('SHARPENING VIDEO…',false,false);await sharpenUsed();}
   const mime=pickMime();
   if(mime===null||!cv.captureStream||!recDest){modal('THIS BROWSER CAN\'T RECORD VIDEO');return;}
   if(playing)stop();
@@ -3862,6 +4012,60 @@ async function exportClip(){
   start(ctx.currentTime+0.06);
   setTimeout(()=>{stop();setTimeout(()=>{try{rec.stop();}catch(e){}},40);},(durS+0.06)*1000);
 }
+/* STEMS: an offline bounce, faster than real time and silent. One render per file on the same engine as playback:
+   MIX is the master out (with MASTER FX, as heard, mutes kept); each stem is one track alone, taken just before MASTER FX,
+   so it keeps its own effects, ducking and its share of reverb and echo. Every file starts on the first beat and has the same length */
+const stemPats=()=>$('eLen').value==='chain'&&S.chain.length?[...new Set(S.chain)]:[queued!=null?queued:curPat];
+function stemTracks(){const ps=stemPats(),out=[0,1,2,3].filter(t=>ps.some(p=>S.patterns[p][t].some(c=>cellEvs(c).length)));
+  if(S.bass.on&&ps.some(p=>(S.bassPat[p]||[]).some(Boolean)))out.push(4);return out;}
+function wav24(L,R,sr){const n=L.length,bytes=n*6,v=new DataView(new ArrayBuffer(44+bytes)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+bytes,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*6,true);v.setUint16(32,6,true);v.setUint16(34,24,true);w(36,'data');v.setUint32(40,bytes,true);
+  let o=44;for(let i=0;i<n;i++)for(const d of [L,R]){let x=Math.round(Math.max(-1,Math.min(1,d[i]))*8388607);if(x<0)x+=16777216;v.setUint8(o,x&255);v.setUint8(o+1,(x>>8)&255);v.setUint8(o+2,(x>>16)&255);o+=3;}
+  return new Blob([v.buffer],{type:'audio/wav'});}
+async function bounceStems(){
+  initAudio();if(!hasPads()){modal('LOAD A VIDEO FIRST');return;}
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC){modal('THIS BROWSER CAN\'T BOUNCE');return;}
+  if(playing)stop();
+  const keep={curPat,chainPos,queued,chainOn,lastHit:lastHit.slice(),muted:muted.slice()},sr=ctx.sampleRate,liveCtx=ctx;
+  if($('eLen').value==='chain'&&S.chain.length)chainOn=true;
+  const tracks=stemTracks(),files=['MIX',...tracks],ps=playStep(),steps=expSteps()*expLoops,T0=0.25,
+    len=Math.round((steps+(expTail?16:0))*ps*sr),total=Math.ceil((T0+0.1)*sr)+len;
+  exporting=true;bouncing=true;holdAwake(true);const out=[];
+  try{
+    for(let f=0;f<files.length;f++){const k=files[f],lab=k==='MIX'?'MIX':k===4?'BASS':TL[k];
+      modal('BOUNCING '+lab+' · '+(f+1)+' OF '+files.length,false,false);
+      const oc=new OAC(4,total,sr);
+      trackG=[];TN=[];vret=null;verbOn=false;voices=[[],[],[],[]];vq=[[],[],[],[]];bassV=null;bassAll=[];clicks=[];
+      await buildGraph(oc,true);
+      /* master out on channels 1 and 2, the point before MASTER FX on 3 and 4 */
+      const mg=oc.createChannelMerger(4);[[master,0],[MN.in,2]].forEach(([n,ch])=>{const st2=oc.createGain(),sp=oc.createChannelSplitter(2);st2.channelCount=2;st2.channelCountMode='explicit';st2.channelInterpretation='speakers';n.connect(st2);st2.connect(sp);sp.connect(mg,0,ch);sp.connect(mg,1,ch+1);});
+      mg.connect(oc.destination);
+      /* MASTER FX looks ahead a few ms, so MIX comes out a little late: a very quiet click before the beat measures by how much */
+      if(k==='MIX'){const ib=oc.createBuffer(1,1,sr),is=oc.createBufferSource();ib.getChannelData(0)[0]=0.01;is.buffer=ib;is.connect(MN.in);is.start(0.05);}
+      /* a stem: the other tracks still play (so their pads still duck), but nothing of theirs reaches the mix */
+      if(k!=='MIX'){for(let d=0;d<5;d++)if(d!==k){try{TN[d].dk.disconnect(bus);}catch(e){}try{TN[d].vs.disconnect(verb);}catch(e){}}muted[k]=false;}
+      chainPos=keep.chainPos;curPat=keep.curPat;queued=keep.queued;lastHit.fill(null);
+      if(chainOn&&S.chain.length){chainPos=0;curPat=S.chain[0];}else if(queued!==null){curPat=queued;queued=null;}
+      let st=nextLive(curPat,0);if(st>=plen(curPat))st=0;
+      for(let i=0;i<steps;i++){scheduleStep(st,T0+i*ps+(st%2?S.swing*ps*0.5:0));
+        st=nextLive(curPat,st+1);if(st>=plen(curPat)){advance();st=nextLive(curPat,0);if(st>=plen(curPat))st=0;}}
+      uiQ.length=0;sched.length=0;muted.splice(0,muted.length,...keep.muted);
+      const buf=await oc.startRendering(),ch=k==='MIX'?0:2;
+      /* line every file up on the first beat: MIX by the measured look-ahead, all of them by the pitch shifter's delay while PITCH is on */
+      let lat=0;if(k==='MIX'){const d=buf.getChannelData(0),a=Math.round(0.05*sr);let mx=0;for(let i=a;i<a+Math.round(0.08*sr);i++){const v=Math.abs(d[i]);if(v>mx){mx=v;lat=i-a;}}}
+      const s0=Math.round(T0*sr)+lat+(psOn()?Math.round(psLat()*sr):0);
+      out.push({name:lab+'.wav',data:wav24(buf.getChannelData(ch).subarray(s0,s0+len),buf.getChannelData(ch+1).subarray(s0,s0+len),sr)});
+    }
+  }catch(e){modal('BOUNCE FAILED ('+((e&&(e.name||e.message))||'error')+')',false,false);}
+  finally{
+    exporting=false;bouncing=false;holdAwake(false);
+    curPat=keep.curPat;chainPos=keep.chainPos;queued=keep.queued;chainOn=keep.chainOn;keep.lastHit.forEach((x,i)=>lastHit[i]=x);muted.splice(0,muted.length,...keep.muted);
+    try{liveCtx.close();}catch(e){}ctx=null;resetAudio();renderChain();
+  }
+  if(out.length!==files.length)return;
+  const blob=await makeZip(out);await saveFile(safe($('sessName').value)+'-'+S.bpm+'bpm-stems.zip',blob);
+}
 /* keep the screen awake while exporting: a locked or dimmed screen stops drawing the video while the audio keeps going */
 let wakeLock=null,expHidden=false;
 async function holdAwake(on){
@@ -3872,17 +4076,24 @@ document.addEventListener('visibilitychange',()=>{if(!exporting)return;if(docume
 let expLoops=1;
 function expSteps(){const v=$('eLen').value;return v==='chain'?(S.chain.length?S.chain.reduce((a,p)=>a+actSteps(p),0):actSteps(curPat)):v==='pat'?actSteps(queued!=null?queued:curPat):+v*16;}
 function expBars(){const v=$('eLen').value;return v==='chain'?(S.chain.length?S.chain.reduce((a,p)=>a+S.patLen[p],0):S.patLen[curPat]):v==='pat'?S.patLen[queued!=null?queued:curPat]:+v;}
+let expMode='video',expTail=0;
 function renderExp(){
   document.querySelectorAll('#eLoops button').forEach(b=>b.classList.toggle('on',+b.dataset.l===expLoops));
-  const b=expBars(),tot=b*expLoops,sec=expSteps()*expLoops*stepDur(),sk=expSteps()!==b*16;
-  $('eSum').innerHTML='<p><b>'+(sk?expSteps()*expLoops+' STEPS':tot+(tot>1?' BARS':' BAR'))+'</b> · '+(sec<60?sec.toFixed(1)+' s':Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0'))+'</p>';
+  document.querySelectorAll('#eMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===expMode));
+  document.querySelectorAll('#eTail button').forEach(b=>b.classList.toggle('on',+b.dataset.t===expTail));
+  const st=expMode==='stems';$('eFmtRow').classList.toggle('hidden',st);$('eTailRow').classList.toggle('hidden',!st);$('bExpGo').textContent=st?'BOUNCE':'RECORD';
+  const b=expBars(),tot=b*expLoops,sec=expSteps()*expLoops*stepDur()+(st&&expTail?16*stepDur():0),sk=expSteps()!==b*16;
+  $('eSum').innerHTML='<p><b>'+(sk?expSteps()*expLoops+' STEPS':tot+(tot>1?' BARS':' BAR'))+'</b> · '+(sec<60?sec.toFixed(1)+' s':Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0'))+'</p>'
+    +(st?'<p>'+['MIX',...stemTracks().map(t=>t===4?'BASS':TL[t])].join(' · ')+' · 24-bit WAV</p>':'');
 }
+document.querySelectorAll('#eMode button').forEach(b=>b.onclick=()=>{expMode=b.dataset.m;renderExp();});
+document.querySelectorAll('#eTail button').forEach(b=>b.onclick=()=>{expTail=+b.dataset.t;renderExp();});
 document.querySelectorAll('#eLoops button').forEach(b=>b.onclick=()=>{expLoops=+b.dataset.l;renderExp();});
 $('eLen').onchange=renderExp;
 $('bExp').onclick=()=>{renderExp();$('expWin').classList.remove('hidden');};
 $('expClose').onclick=()=>$('expWin').classList.add('hidden');
 $('expWin').addEventListener('click',e=>{if(e.target.id==='expWin')$('expWin').classList.add('hidden');});
-$('bExpGo').onclick=()=>{$('expWin').classList.add('hidden');exportClip();};
+$('bExpGo').onclick=()=>{$('expWin').classList.add('hidden');if(expMode==='stems')bounceStems();else exportClip();};
 $('mSave').onclick=async()=>{
   if(!lastBlob)return;
   if(!downloads){$('mTxt').textContent=await saveStandalone(lastName,lastBlob);return;}
@@ -3895,7 +4106,18 @@ const panelsEl=$('panels');
 ['order','wideL','wideR'].forEach(k=>{if(Array.isArray(UI[k]))UI[k]=UI[k].filter(x=>x!=='secWave');});
 if(Array.isArray(UI.order))UI.order.forEach(id=>{const el=$(id);if(el&&el.parentNode===panelsEl)panelsEl.appendChild(el);});
 let pDrag=null;
-document.addEventListener('touchmove',e=>{if((pDrag&&pDrag.lifted)||(pd&&pd.armed))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if((pDrag&&pDrag.lifted)||(pd&&pd.armed)||(bDrag&&bDrag.lifted))e.preventDefault();},{passive:false});
+/* no automatic scrolling: when something gets shorter (a pad deleted, a box closing) the browser would pull the page down to fill the gap.
+   Instead the screen stays put and blank room is left at the bottom, which goes away as you scroll back up. */
+(()=>{const keep=(sc,host,win)=>{const sp=document.createElement('div');sp.className='keepSp';host.appendChild(sp);let y=0,h=0,H=0;
+    const top=()=>win?scrollY:sc.scrollTop,full=()=>win?document.documentElement.scrollHeight:sc.scrollHeight,max=()=>full()-(win?innerHeight:sc.clientHeight),
+      on=()=>win||document.body.classList.contains('wide'),
+      /* the page got shorter and the browser pulled it down: put the room back and go back to where it was */
+      check=()=>{if(host.lastElementChild!==sp)host.appendChild(sp);if(!on())return;const gap=y-max();
+        if(full()<H&&gap>0.5){h+=gap;sp.style.height=h+'px';if(win)window.scrollTo(0,y);else sc.scrollTop=y;}H=full();};
+    (win?window:sc).addEventListener('scroll',()=>{check();y=top();if(h){const cut=Math.min(h,max()-y);if(cut>0){h-=cut;sp.style.height=h+'px';}}H=full();},{passive:true});
+    const ro=new ResizeObserver(check);ro.observe(host);[...host.children].forEach(c=>ro.observe(c));document.querySelectorAll('section.panel').forEach(c=>ro.observe(c));H=full();};
+  keep(null,document.body,true);['colL','colR'].forEach(id=>keep($(id),$(id),false));})();
 document.querySelectorAll('section.panel[id]').forEach(sec=>{
   /* first open: every panel but VIDEO starts folded */
   sec.classList.toggle('min',sec.id in UI?!!UI[sec.id]:sec.id!=='secVid');
